@@ -3,7 +3,6 @@
 namespace App\Providers\Filament;
 
 use Filament\Enums\ThemeMode;
-use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -27,7 +26,7 @@ class PimpinanPanelProvider extends PanelProvider
             ->path('pimpinan')
             ->spa()
             ->brandName('SIFAK Pimpinan')
-            ->login()
+            ->login(\App\Filament\Pages\Auth\Login::class)
             ->defaultThemeMode(ThemeMode::Light)
             ->font('Montserrat')
             ->colors([
@@ -141,6 +140,6 @@ class PimpinanPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->authMiddleware([Authenticate::class, \App\Http\Middleware\EnforceRoleFeatures::class]);
+            ->authMiddleware([\App\Http\Middleware\AuthenticateRolePanel::class, \App\Http\Middleware\EnforceRoleFeatures::class]);
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Providers\Filament;
 
 use Filament\Enums\ThemeMode;
-use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -27,7 +26,7 @@ class MahasiswaPanelProvider extends PanelProvider
             ->path('mahasiswa')
             ->spa()
             ->brandName('SIFAK Mahasiswa')
-            ->login()
+            ->login(\App\Filament\Pages\Auth\Login::class)
             ->defaultThemeMode(ThemeMode::Light)
             ->font('Montserrat')
             ->colors([
@@ -108,6 +107,6 @@ class MahasiswaPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->authMiddleware([Authenticate::class, \App\Http\Middleware\EnforceRoleFeatures::class]);
+            ->authMiddleware([\App\Http\Middleware\AuthenticateRolePanel::class, \App\Http\Middleware\EnforceRoleFeatures::class]);
     }
 }

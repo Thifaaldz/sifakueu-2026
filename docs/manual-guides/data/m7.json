@@ -1,0 +1,1345 @@
+{
+  "code": "M7",
+  "title": "Manajemen Dokumen TA & Repositori Digital",
+  "purpose": "Mengelola dokumen tugas akhir per bab dengan versioning, review dan permintaan revisi dari pembimbing, approval bab, perhitungan progres, checklist finalisasi, kompilasi dokumen final, hingga publikasi ke repositori digital dengan metadata dan hak akses.",
+  "actors": [
+    "Mahasiswa",
+    "Dosen Pembimbing",
+    "Admin Fakultas / TU",
+    "BAAK"
+  ],
+  "testCase": "Budi Demo QA (NIM 2026001003) mengunggah Bab 1 versi 1, pembimbing Dr. Dosen FASILKOM meminta revisi, Budi mengunggah versi 2 dan disetujui. Bagian TA lain diunggah dan disetujui dengan langkah yang sama, lalu Admin Fakultas memfinalisasi TA dan mempublikasikannya ke repositori.",
+  "id": "m7",
+  "roles": [
+    "mahasiswa_demo2",
+    "dosen",
+    "admin_fakultas",
+    "baak"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa (Budi Demo QA))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m7-001.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.demo2@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m7-002.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa (Budi Demo QA). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m7-003.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu Dokumen TA › Tugas Akhir Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Tugas Akhir Saya\". Metadata TA: judul, pembimbing, status.",
+      "file": "m7-004.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Data tugas akhir",
+      "desc": "Judul, pembimbing, dan status TA mahasiswa.",
+      "file": "m7-005.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Buka menu Dokumen TA › Dokumen per Bab",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Dokumen per Bab\". Dokumen TA per bab (Halaman Awal, Bab 1–5, Daftar Pustaka, Lampiran).",
+      "file": "m7-006.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Struktur dokumen TA",
+      "desc": "Setiap bab memiliki status dan versi sendiri.",
+      "file": "m7-007.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Klik Upload Versi pada Bab 1",
+      "desc": "Unggah file bab. Klik tombol \"Upload Versi\" pada baris \"Bab 1\" (kotak merah).",
+      "file": "m7-008.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-009.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "bab1_v1.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft awal latar belakang dan rumusan masalah.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "File Bab 1 terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-010.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Klik Submit pada Bab 1",
+      "desc": "Bab dikirim ke pembimbing untuk direview; pembimbing menerima notifikasi. Cari baris \"Bab 1\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-011.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Bab 1 berstatus submitted (versi 1)",
+      "desc": "Menunggu review pembimbing.",
+      "file": "m7-012.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 13,
+      "title": "Buka halaman login Panel Dosen (Dosen (PA, Pembimbing, Penguji))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/dosen/login pada address bar. Halaman login Panel Dosen akan tampil.",
+      "file": "m7-013.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 14,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dosen.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m7-014.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 15,
+      "title": "Beranda Panel Dosen setelah login",
+      "desc": "Login berhasil sebagai Dosen (PA, Pembimbing, Penguji). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m7-015.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": true
+    },
+    {
+      "n": 16,
+      "title": "Buka menu Bimbingan TA › Review Dokumen TA",
+      "desc": "Pada sidebar kiri, buka grup \"Bimbingan TA\" lalu klik \"Review Dokumen TA\". Dokumen mahasiswa bimbingan.",
+      "file": "m7-016.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 17,
+      "title": "Klik Minta Revisi",
+      "desc": "Tuliskan poin revisi. Cari baris \"2026001003 / Bab 1\" pada tabel, lalu klik tombol \"Minta Revisi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-017.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 18,
+      "title": "Dialog konfirmasi \"Minta Revisi\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-018.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Summary",
+          "Tambahkan data pendukung pada latar belakang dan perjelas batasan masalah.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Hasil: Minta Revisi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-019.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Buka menu Bimbingan TA › Riwayat Review",
+      "desc": "Pada sidebar kiri, buka grup \"Bimbingan TA\" lalu klik \"Riwayat Review\". Riwayat review/revisi.",
+      "file": "m7-020.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Review revisi tersimpan",
+      "desc": "Status review revision_required beserta catatan.",
+      "file": "m7-021.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-reviews",
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Beralih ke akun Mahasiswa (Budi Demo QA)",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa (Budi Demo QA). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.demo2@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m7-022.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 23,
+      "title": "Buka menu Dokumen TA › Dokumen per Bab",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Dokumen per Bab\". Kembali ke halaman daftar menu ini.",
+      "file": "m7-023.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 24,
+      "title": "Bab 1 berstatus revision_required",
+      "desc": "Mahasiswa melihat permintaan revisi.",
+      "file": "m7-024.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 25,
+      "title": "Upload Versi 2 (revisi)",
+      "desc": "Unggah file hasil revisi. Klik tombol \"Upload Versi\" pada baris \"Bab 1\" (kotak merah).",
+      "file": "m7-025.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 26,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-026.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "bab1_v2.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Revisi: data pendukung & batasan masalah ditambahkan.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 27,
+      "title": "File Bab 1 terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-027.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 28,
+      "title": "Submit versi 2",
+      "desc": "Versi 2 dikirim ke pembimbing. Cari baris \"Bab 1\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-028.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-029.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Buka menu Dokumen TA › Riwayat Versi",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Riwayat Versi\". Histori versi dokumen.",
+      "file": "m7-030.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Histori versi",
+      "desc": "Versi 1 dan versi 2 tersimpan lengkap (versioning).",
+      "file": "m7-031.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-document-versions",
+      "login": false
+    },
+    {
+      "n": 32,
+      "title": "Beralih ke akun Dosen (PA, Pembimbing, Penguji)",
+      "desc": "Langkah berikut dikerjakan oleh Dosen (PA, Pembimbing, Penguji). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/dosen/login dengan email dosen.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Dosen.",
+      "file": "m7-032.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 33,
+      "title": "Buka menu Bimbingan TA › Review Dokumen TA",
+      "desc": "Pada sidebar kiri, buka grup \"Bimbingan TA\" lalu klik \"Review Dokumen TA\". Kembali ke halaman daftar menu ini.",
+      "file": "m7-033.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 34,
+      "title": "Pembimbing klik Approve Bab 1",
+      "desc": "Bab 1 disetujui. Cari baris \"2026001003 / Bab 1\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-034.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 35,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-035.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Bab 1 sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 36,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-036.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 37,
+      "title": "Buka menu Bimbingan TA › Approval Bab",
+      "desc": "Pada sidebar kiri, buka grup \"Bimbingan TA\" lalu klik \"Approval Bab\". Riwayat approval bab.",
+      "file": "m7-037.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Approval bab",
+      "desc": "Bab 1 approved oleh pembimbing.",
+      "file": "m7-038.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-approvals",
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Beralih ke akun Mahasiswa (Budi Demo QA)",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa (Budi Demo QA). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.demo2@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m7-039.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "Buka menu Dokumen TA › Dokumen per Bab",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Dokumen per Bab\". Ulangi upload & submit untuk setiap bagian TA lainnya.",
+      "file": "m7-040.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Upload Versi Halaman Awal",
+      "desc": "Unggah file Halaman Awal. Klik tombol \"Upload Versi\" pada baris \"Halaman Awal\" (kotak merah).",
+      "file": "m7-041.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-042.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "halaman_awal.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Halaman Awal.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "File Halaman Awal terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-043.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Klik Submit pada Halaman Awal",
+      "desc": "Halaman Awal dikirim ke pembimbing. Cari baris \"Halaman Awal\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-044.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 45,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-045.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 46,
+      "title": "Upload Versi Bab 2",
+      "desc": "Unggah file Bab 2. Klik tombol \"Upload Versi\" pada baris \"Bab 2\" (kotak merah).",
+      "file": "m7-046.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 47,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-047.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "bab_2.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Bab 2.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 48,
+      "title": "File Bab 2 terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-048.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 49,
+      "title": "Klik Submit pada Bab 2",
+      "desc": "Bab 2 dikirim ke pembimbing. Cari baris \"Bab 2\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-049.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 50,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-050.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 51,
+      "title": "Upload Versi Bab 3",
+      "desc": "Unggah file Bab 3. Klik tombol \"Upload Versi\" pada baris \"Bab 3\" (kotak merah).",
+      "file": "m7-051.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 52,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-052.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "bab_3.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Bab 3.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 53,
+      "title": "File Bab 3 terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-053.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 54,
+      "title": "Klik Submit pada Bab 3",
+      "desc": "Bab 3 dikirim ke pembimbing. Cari baris \"Bab 3\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-054.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 55,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-055.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 56,
+      "title": "Upload Versi Bab 4",
+      "desc": "Unggah file Bab 4. Klik tombol \"Upload Versi\" pada baris \"Bab 4\" (kotak merah).",
+      "file": "m7-056.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 57,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-057.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "bab_4.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Bab 4.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 58,
+      "title": "File Bab 4 terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-058.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 59,
+      "title": "Klik Submit pada Bab 4",
+      "desc": "Bab 4 dikirim ke pembimbing. Cari baris \"Bab 4\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-059.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 60,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-060.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 61,
+      "title": "Upload Versi Bab 5",
+      "desc": "Unggah file Bab 5. Klik tombol \"Upload Versi\" pada baris \"Bab 5\" (kotak merah).",
+      "file": "m7-061.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 62,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-062.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "bab_5.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Bab 5.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 63,
+      "title": "File Bab 5 terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-063.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 64,
+      "title": "Klik Submit pada Bab 5",
+      "desc": "Bab 5 dikirim ke pembimbing. Cari baris \"Bab 5\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-064.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 65,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-065.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 66,
+      "title": "Upload Versi Daftar Pustaka",
+      "desc": "Unggah file Daftar Pustaka. Klik tombol \"Upload Versi\" pada baris \"Daftar Pustaka\" (kotak merah).",
+      "file": "m7-066.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 67,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-067.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "daftar_pustaka.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Daftar Pustaka.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 68,
+      "title": "File Daftar Pustaka terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-068.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 69,
+      "title": "Klik Submit pada Daftar Pustaka",
+      "desc": "Daftar Pustaka dikirim ke pembimbing. Cari baris \"Daftar Pustaka\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-069.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 70,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-070.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 71,
+      "title": "Upload Versi Lampiran",
+      "desc": "Unggah file Lampiran. Klik tombol \"Upload Versi\" pada baris \"Lampiran\" (kotak merah).",
+      "file": "m7-071.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 72,
+      "title": "Dialog upload: pilih file & isi ringkasan",
+      "desc": "Klik area unggah lalu pilih file dari komputer (format PDF/DOC/DOCX, maksimal 10 MB), isi ringkasan perubahan, lalu klik tombol konfirmasi (kotak merah).",
+      "file": "m7-072.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "fields": [
+        [
+          "File",
+          "lampiran.pdf",
+          "Unggah file"
+        ],
+        [
+          "Ringkasan perubahan",
+          "Draft Lampiran.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 73,
+      "title": "File Lampiran terunggah",
+      "desc": "Versi baru tersimpan; status bab tetap draft sampai di-Submit.",
+      "file": "m7-073.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 74,
+      "title": "Klik Submit pada Lampiran",
+      "desc": "Lampiran dikirim ke pembimbing. Cari baris \"Lampiran\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-074.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "login": false
+    },
+    {
+      "n": 75,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-075.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 76,
+      "title": "Beralih ke akun Dosen (PA, Pembimbing, Penguji)",
+      "desc": "Langkah berikut dikerjakan oleh Dosen (PA, Pembimbing, Penguji). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/dosen/login dengan email dosen.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Dosen.",
+      "file": "m7-076.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 77,
+      "title": "Buka menu Bimbingan TA › Review Dokumen TA",
+      "desc": "Pada sidebar kiri, buka grup \"Bimbingan TA\" lalu klik \"Review Dokumen TA\". Pembimbing menyetujui setiap bagian yang sudah disubmit.",
+      "file": "m7-077.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 78,
+      "title": "Pembimbing klik Approve Halaman Awal",
+      "desc": "Halaman Awal disetujui. Cari baris \"2026001003 / Halaman Awal\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-078.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 79,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-079.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Halaman Awal sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 80,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-080.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 81,
+      "title": "Pembimbing klik Approve Bab 2",
+      "desc": "Bab 2 disetujui. Cari baris \"2026001003 / Bab 2\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-081.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 82,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-082.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Bab 2 sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 83,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-083.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 84,
+      "title": "Pembimbing klik Approve Bab 3",
+      "desc": "Bab 3 disetujui. Cari baris \"2026001003 / Bab 3\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-084.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 85,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-085.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Bab 3 sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 86,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-086.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 87,
+      "title": "Pembimbing klik Approve Bab 4",
+      "desc": "Bab 4 disetujui. Cari baris \"2026001003 / Bab 4\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-087.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 88,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-088.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Bab 4 sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 89,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-089.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 90,
+      "title": "Pembimbing klik Approve Bab 5",
+      "desc": "Bab 5 disetujui. Cari baris \"2026001003 / Bab 5\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-090.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 91,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-091.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Bab 5 sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 92,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-092.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 93,
+      "title": "Pembimbing klik Approve Daftar Pustaka",
+      "desc": "Daftar Pustaka disetujui. Cari baris \"2026001003 / Daftar Pustaka\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-093.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 94,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-094.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Daftar Pustaka sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 95,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-095.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 96,
+      "title": "Pembimbing klik Approve Lampiran",
+      "desc": "Lampiran disetujui. Cari baris \"2026001003 / Lampiran\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-096.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 97,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m7-097.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "fields": [
+        [
+          "Catatan",
+          "Lampiran sudah baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 98,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-098.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 99,
+      "title": "Semua bagian TA approved",
+      "desc": "Seluruh bagian TA (Halaman Awal, Bab 1–5, Daftar Pustaka, Lampiran) berstatus approved; TA siap difinalisasi.",
+      "file": "m7-099.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/ta-documents",
+      "login": false
+    },
+    {
+      "n": 100,
+      "title": "Buka halaman login Panel Admin (Admin Fakultas / TU)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m7-100.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 101,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m7-101.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 102,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Fakultas / TU. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m7-102.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 103,
+      "title": "Buka menu Dokumen TA › Tugas Akhir",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Tugas Akhir\". Kelola finalisasi TA.",
+      "file": "m7-103.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 104,
+      "title": "Klik Hitung Progress",
+      "desc": "Progres dihitung dari jumlah bab wajib yang sudah approved. Cari baris \"2026001003\" pada tabel, lalu klik tombol \"Hitung Progress\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-104.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 105,
+      "title": "Hasil: Hitung Progress",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-105.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 106,
+      "title": "Klik Checklist",
+      "desc": "Checklist finalisasi: judul, pembimbing, semua bab wajib approved, metadata, tidak ada komentar terbuka. Cari baris \"2026001003\" pada tabel, lalu klik tombol \"Checklist\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-106.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 107,
+      "title": "Hasil checklist",
+      "desc": "Semua item checklist terpenuhi.",
+      "file": "m7-107.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "notif": [
+        "Siap finalisasi judul: OK pembimbing: OK required_sections_approved: OK metadata: OK unresolved_comments: OK"
+      ],
+      "login": false
+    },
+    {
+      "n": 108,
+      "title": "Klik Finalisasi",
+      "desc": "Dokumen final dikompilasi; status TA finalized. Cari baris \"2026001003\" pada tabel, lalu klik tombol \"Finalisasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-108.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 109,
+      "title": "Hasil: Finalisasi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-109.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "notif": [
+        "Siap finalisasi judul: OK pembimbing: OK required_sections_approved: OK metadata: OK unresolved_comments: OK"
+      ],
+      "login": false
+    },
+    {
+      "n": 110,
+      "title": "Klik Buat Repository",
+      "desc": "Item repositori dibuat dari dokumen final beserta metadata. Cari baris \"2026001003\" pada tabel, lalu klik tombol \"Buat Repository\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-110.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 111,
+      "title": "Hasil: Buat Repository",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m7-111.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 112,
+      "title": "Buka menu Dokumen TA › Repositori TA",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Repositori TA\". Daftar item repositori digital.",
+      "file": "m7-112.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/tugas-akhirs",
+      "login": false
+    },
+    {
+      "n": 113,
+      "title": "Klik Publish",
+      "desc": "Item repositori dipublikasikan sesuai hak akses. Cari baris \"Budi Demo QA\" pada tabel, lalu klik tombol \"Publish\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m7-113.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/repository-items",
+      "login": false
+    },
+    {
+      "n": 114,
+      "title": "Repositori terpublikasi",
+      "desc": "Status published.",
+      "file": "m7-114.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/repository-items",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 115,
+      "title": "Buka menu Dokumen TA › Progres TA",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Progres TA\". Log progres TA.",
+      "file": "m7-115.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/repository-items",
+      "login": false
+    },
+    {
+      "n": 116,
+      "title": "Log progres TA",
+      "desc": "Setiap perubahan status tercatat (audit).",
+      "file": "m7-116.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/ta-progress-logs",
+      "login": false
+    },
+    {
+      "n": 117,
+      "title": "Beralih ke akun Mahasiswa (Budi Demo QA)",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa (Budi Demo QA). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.demo2@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m7-117.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 118,
+      "title": "Buka menu Dokumen TA › Repositori TA",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Repositori TA\". Kembali ke halaman daftar menu ini.",
+      "file": "m7-118.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 119,
+      "title": "Mahasiswa melihat repositori TA",
+      "desc": "TA sudah terpublikasi di repositori.",
+      "file": "m7-119.png",
+      "role": "mahasiswa_demo2",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/repository-items",
+      "login": false
+    },
+    {
+      "n": 120,
+      "title": "Buka halaman login Panel Pimpinan (BAAK)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m7-120.png",
+      "role": "baak",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 121,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: baak.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m7-121.png",
+      "role": "baak",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 122,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai BAAK. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m7-122.png",
+      "role": "baak",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 123,
+      "title": "Buka menu Dokumen TA › Repositori Final",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Repositori Final\". Rekap repositori final untuk keperluan yudisium.",
+      "file": "m7-123.png",
+      "role": "baak",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 124,
+      "title": "Repositori final (BAAK)",
+      "desc": "BAAK memverifikasi TA mahasiswa sudah masuk repositori.",
+      "file": "m7-124.png",
+      "role": "baak",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/repository-items",
+      "login": false
+    }
+  ],
+  "issues": []
+}

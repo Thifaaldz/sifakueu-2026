@@ -3,9 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Admin\Resources\TenantResource;
-use App\Filament\Admin\Resources\UserResource;
+use App\Filament\Platform\Resources\PlatformUserResource;
 use Filament\Enums\ThemeMode;
-use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -31,7 +30,7 @@ class SuperAdminPanelProvider extends PanelProvider
             ->domain(config('sifak.base_domain'))
             ->spa()
             ->brandName('SIFAK Platform')
-            ->login()
+            ->login(\App\Filament\Pages\Auth\Login::class)
             ->passwordReset()
             ->defaultThemeMode(ThemeMode::Light)
             ->font('Montserrat')
@@ -49,7 +48,7 @@ class SuperAdminPanelProvider extends PanelProvider
             ])
             ->resources([
                 TenantResource::class,
-                UserResource::class,
+                PlatformUserResource::class,
                 config('filament-logger.activity_resource'),
             ])
             ->middleware([
@@ -64,6 +63,6 @@ class SuperAdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->authMiddleware([Authenticate::class]);
+            ->authMiddleware([\App\Http\Middleware\AuthenticateRolePanel::class]);
     }
 }

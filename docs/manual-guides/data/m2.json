@@ -1,0 +1,645 @@
+{
+  "code": "M2",
+  "title": "Surat Menyurat",
+  "purpose": "Mengelola pengajuan surat secara digital: jenis surat & form dinamis, verifikasi, approval berjenjang, penomoran otomatis, pembuatan dokumen, distribusi, arsip, serta verifikasi keaslian surat melalui token/QR.",
+  "actors": [
+    "Mahasiswa",
+    "Admin Prodi",
+    "Kaprodi",
+    "Admin Fakultas / TU"
+  ],
+  "testCase": "Mahasiswa FASILKOM mengajukan Surat Keterangan Aktif Kuliah untuk keperluan beasiswa; surat diverifikasi, disetujui Kaprodi, diberi nomor, dibuat dokumennya, didistribusikan, diarsipkan, lalu dicek keasliannya.",
+  "id": "m2",
+  "roles": [
+    "admin_fakultas",
+    "mahasiswa",
+    "admin_prodi",
+    "kaprodi"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Admin (Admin Fakultas / TU)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m2-001.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m2-002.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Fakultas / TU. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m2-003.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu Surat › Jenis Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Jenis Surat\". Master jenis surat beserta alur approval yang dipakai.",
+      "file": "m2-004.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Daftar jenis surat",
+      "desc": "Contoh: Surat Keterangan Aktif Kuliah (pemohon mahasiswa) terhubung ke Flow Surat Mahasiswa.",
+      "file": "m2-005.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/jenis-surats",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Buka menu Surat › Form Field Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Form Field Surat\". Field form dinamis per jenis surat.",
+      "file": "m2-006.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/jenis-surats",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Field form dinamis",
+      "desc": "Field Nama, NIM, Program Studi, Semester, Keperluan — otomatis tampil saat mahasiswa memilih jenis surat.",
+      "file": "m2-007.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/letter-form-fields",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Buka menu Surat › Langkah Approval",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Langkah Approval\". Urutan verifikasi/approval surat.",
+      "file": "m2-008.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/letter-form-fields",
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Urutan approval",
+      "desc": "1) Admin Prodi verifikasi → 2) Kaprodi approval → 3) Admin Fakultas acknowledgement.",
+      "file": "m2-009.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/approval-flow-steps",
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Buka menu Surat › Template Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Template Surat\". Template isi surat dengan placeholder.",
+      "file": "m2-010.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/approval-flow-steps",
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Template surat",
+      "desc": "Template dipakai saat generate dokumen.",
+      "file": "m2-011.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/letter-templates",
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m2-012.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 13,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m2-013.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 14,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m2-014.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 15,
+      "title": "Buka menu Surat › Pengajuan Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Pengajuan Surat\". Daftar pengajuan surat milik mahasiswa.",
+      "file": "m2-015.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 16,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Buat pengajuan surat baru. Tombol berada di kanan atas halaman daftar.",
+      "file": "m2-016.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats",
+      "login": false
+    },
+    {
+      "n": 17,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Jenis surat, Requester, Tipe Pemohon, Program Studi, Perihal, Nomor Pengajuan, Nomor surat, Lampiran, Seret & Jatuhkan berkas Anda atau Jelajahi, Catatan Revisi/Penolakan. Field bertanda * wajib diisi.",
+      "file": "m2-017.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats/create",
+      "login": false
+    },
+    {
+      "n": 18,
+      "title": "Pilih jenis surat, lengkapi form dinamis, lalu klik Buat",
+      "desc": "Setelah jenis surat dipilih, form dinamis tampil dan data mahasiswa (nama, NIM, prodi, semester) terisi otomatis. Isi Perihal dan Keperluan. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m2-018.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats/create",
+      "fields": [
+        [
+          "Jenis surat",
+          "Surat Keterangan Aktif Kuliah",
+          "Pilih"
+        ],
+        [
+          "Perihal",
+          "Surat Aktif Kuliah - Beasiswa QA 99864",
+          "Ketik"
+        ],
+        [
+          "Keperluan",
+          "Persyaratan pengajuan beasiswa Bank Indonesia 2026.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m2-019.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats/6/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Buka menu Surat › Pengajuan Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Pengajuan Surat\". Kembali ke halaman daftar menu ini.",
+      "file": "m2-020.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats/6/edit",
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Pengajuan tersimpan sebagai Draft",
+      "desc": "Surat masih Draft dan bisa diubah sebelum diajukan.",
+      "file": "m2-021.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats",
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Klik Submit untuk mengajukan",
+      "desc": "Sistem memvalidasi field wajib & lampiran, membuat nomor pengajuan (REQ-…) dan antrian approval. Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-022.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats",
+      "login": false
+    },
+    {
+      "n": 23,
+      "title": "Status: Verifikasi",
+      "desc": "Pengajuan masuk tahap verifikasi Admin Prodi.",
+      "file": "m2-023.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats",
+      "notif": [
+        "Pengajuan surat dikirim"
+      ],
+      "login": false
+    },
+    {
+      "n": 24,
+      "title": "Buka halaman login Panel Admin (Admin Prodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m2-024.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 25,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.prodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m2-025.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 26,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Prodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m2-026.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 27,
+      "title": "Buka menu Surat › Verifikasi Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Verifikasi Surat\". Daftar pengajuan surat yang perlu diverifikasi.",
+      "file": "m2-027.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 28,
+      "title": "Klik Verifikasi",
+      "desc": "Admin Prodi memeriksa kebenaran data pengajuan. Alternatif: Minta Revisi atau Tolak. Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Verifikasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-028.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Dialog konfirmasi \"Verifikasi\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m2-029.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "fields": [
+        [
+          "Catatan",
+          "Data mahasiswa valid, status aktif semester berjalan.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Status: Menunggu Approval",
+      "desc": "Setelah verifikasi, surat menunggu approval Kaprodi.",
+      "file": "m2-030.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "notif": [
+        "Surat terverifikasi"
+      ],
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Buka halaman login Panel Pimpinan (Kaprodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m2-031.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 32,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: kaprodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m2-032.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 33,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai Kaprodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m2-033.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 34,
+      "title": "Buka menu Surat › Approval Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Approval Surat\". Kaprodi melihat surat yang menunggu persetujuannya.",
+      "file": "m2-034.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 35,
+      "title": "Kaprodi klik Approve",
+      "desc": "Approval step ke-2 (Kaprodi). Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-035.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/surats",
+      "login": false
+    },
+    {
+      "n": 36,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m2-036.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/surats",
+      "fields": [
+        [
+          "Catatan",
+          "Disetujui.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 37,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m2-037.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/surats",
+      "notif": [
+        "Approval diproses"
+      ],
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Buka menu Surat › Riwayat Approval",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Riwayat Approval\". Riwayat approval per step.",
+      "file": "m2-038.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/surats",
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Riwayat approval",
+      "desc": "Step Kaprodi berstatus APPROVED, step Admin Fakultas masih PENDING.",
+      "file": "m2-039.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/surat-approvals",
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "Beralih ke akun Admin Fakultas / TU",
+      "desc": "Langkah berikut dikerjakan oleh Admin Fakultas / TU. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/admin/login dengan email admin.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Admin.",
+      "file": "m2-040.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Buka menu Surat › Pengajuan Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Pengajuan Surat\". Kembali ke halaman daftar menu ini.",
+      "file": "m2-041.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Admin Fakultas klik Approve (acknowledgement)",
+      "desc": "Step terakhir; status surat menjadi Disetujui. Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-042.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m2-043.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "fields": [
+        [
+          "Catatan",
+          "Diterima TU.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Hasil: Approve",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m2-044.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "notif": [
+        "Approval diproses"
+      ],
+      "login": false
+    },
+    {
+      "n": 45,
+      "title": "Klik Nomor",
+      "desc": "Nomor surat dibuat otomatis dari sequence (format nomor/kode/fakultas/bulan romawi/tahun). Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Nomor\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-045.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 46,
+      "title": "Hasil: Nomor",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m2-046.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "notif": [
+        "Approval diproses",
+        "Nomor surat dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 47,
+      "title": "Klik Generate",
+      "desc": "Dokumen surat dibuat dari template beserta token verifikasi (QR). Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Generate\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-047.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 48,
+      "title": "Status: Generated dan nomor surat terisi",
+      "desc": "Kolom Nomor sudah terisi dan tombol Download tersedia.",
+      "file": "m2-048.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "notif": [
+        "Nomor surat dibuat",
+        "Dokumen surat dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 49,
+      "title": "Klik Distribusi",
+      "desc": "Surat dikirim ke pemohon (kanal download/notifikasi). Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Distribusi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-049.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 50,
+      "title": "Hasil: Distribusi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m2-050.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "notif": [
+        "Dokumen surat dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 51,
+      "title": "Klik Arsip",
+      "desc": "Surat masuk arsip digital. Cari baris \"Surat Aktif Kuliah - Beasiswa QA 99864\" pada tabel, lalu klik tombol \"Arsip\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m2-051.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 52,
+      "title": "Status: Arsip",
+      "desc": "Seluruh siklus surat selesai.",
+      "file": "m2-052.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 53,
+      "title": "Buka menu Surat › Dokumen Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Dokumen Surat\". Daftar file surat yang dibuat sistem.",
+      "file": "m2-053.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/surats",
+      "login": false
+    },
+    {
+      "n": 54,
+      "title": "Dokumen generated",
+      "desc": "File surat dan versinya.",
+      "file": "m2-054.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/generated-letters",
+      "login": false
+    },
+    {
+      "n": 55,
+      "title": "Buka menu Surat › Arsip Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Arsip Surat\". Arsip digital surat beserta klasifikasi.",
+      "file": "m2-055.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/generated-letters",
+      "login": false
+    },
+    {
+      "n": 56,
+      "title": "Arsip surat",
+      "desc": "Arsip dapat dicari dan difilter.",
+      "file": "m2-056.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/letter-archives",
+      "login": false
+    },
+    {
+      "n": 57,
+      "title": "Buka menu Surat › Token Verifikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Token Verifikasi\". Token yang dipakai untuk QR verifikasi keaslian surat.",
+      "file": "m2-057.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/letter-archives",
+      "login": false
+    },
+    {
+      "n": 58,
+      "title": "Token verifikasi",
+      "desc": "Setiap dokumen surat memiliki token unik.",
+      "file": "m2-058.png",
+      "role": "admin_fakultas",
+      "url": "https://fasilkom.sifakueu.test/admin/letter-verification-tokens",
+      "login": false
+    },
+    {
+      "n": 59,
+      "title": "Beralih ke akun Mahasiswa",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m2-059.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 60,
+      "title": "Buka menu Surat › Pengajuan Surat",
+      "desc": "Pada sidebar kiri, buka grup \"Surat\" lalu klik \"Pengajuan Surat\". Kembali ke halaman daftar menu ini.",
+      "file": "m2-060.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 61,
+      "title": "Mahasiswa melihat surat selesai",
+      "desc": "Status Arsip, nomor surat tersedia dan tombol Download aktif.",
+      "file": "m2-061.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/surats",
+      "login": false
+    },
+    {
+      "n": 62,
+      "title": "Halaman verifikasi publik (scan QR)",
+      "desc": "Siapa pun dapat membuka https://fasilkom.sifakueu.test:8443/verify/letter/{token} (dari QR pada surat) untuk memastikan surat asli dan masih berlaku.",
+      "file": "m2-062.png",
+      "role": "publik",
+      "url": "https://fasilkom.sifakueu.test/verify/letter/o3hrBcZ71JyGimdpt0I5fUpT5pEAxkY6L9xb1PwXYSM0bJGe",
+      "login": false
+    }
+  ],
+  "issues": []
+}

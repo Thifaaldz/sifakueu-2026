@@ -1,0 +1,258 @@
+{
+  "code": "MT",
+  "title": "Platform Multi-Tenant Fakultas",
+  "purpose": "Mengelola fakultas sebagai tenant terpisah: membuat tenant baru (nama, kode, slug/subdomain, status), provisioning database tenant, membuat admin awal, mengaktifkan/menonaktifkan tenant, serta memantau audit. Dikerjakan oleh Super Admin di domain pusat; operasional harian dilakukan oleh admin di subdomain masing-masing fakultas.",
+  "actors": [
+    "Super Admin",
+    "Admin Fakultas (tenant baru)"
+  ],
+  "testCase": "Super Admin membuat tenant \"Fakultas Teknik\" (slug teknik) dengan admin awal admin.teknik@sifak.local, lalu admin tersebut login di https://teknik.sifakueu.test/admin.",
+  "id": "mt",
+  "roles": [
+    "superadmin",
+    "admin_teknik"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Admin (Super Admin)",
+      "desc": "Buka browser lalu ketik alamat https://sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "mt-001.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin@admin.com · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "mt-002.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Super Admin. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "mt-003.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu Platform › Fakultas / Tenant",
+      "desc": "Pada sidebar kiri, buka grup \"Platform\" lalu klik \"Fakultas / Tenant\". Halaman daftar fakultas/tenant yang terdaftar di platform.",
+      "file": "mt-004.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Daftar tenant",
+      "desc": "Kolom: Fakultas, Kode, slug, subdomain, Database, status, dan waktu provisioning. Tombol aksi per baris: Buka lokal, Buat admin, Provision DB, Aktifkan/Nonaktifkan, Edit.",
+      "file": "mt-005.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Membuat fakultas/tenant baru. Tombol berada di kanan atas halaman daftar.",
+      "file": "mt-006.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Nama fakultas, Kode, Slug, Status, Subdomain, Settings, Nama admin, Email admin, Password awal. Field bertanda * wajib diisi.",
+      "file": "mt-007.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants/create",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Isi identitas fakultas & admin awal lalu klik Buat",
+      "desc": "Slug menjadi subdomain (teknik → teknik.sifakueu.test). Bagian \"Admin Tenant Awal\" membuat akun admin pertama tenant. Proses provisioning (membuat database tenant + migrasi) berjalan otomatis dan memerlukan beberapa detik. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "mt-008.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants/create",
+      "fields": [
+        [
+          "Nama fakultas",
+          "Fakultas Teknik",
+          "Ketik"
+        ],
+        [
+          "Kode",
+          "FT",
+          "Ketik"
+        ],
+        [
+          "Slug",
+          "teknik",
+          "Ketik"
+        ],
+        [
+          "Status",
+          "Aktif",
+          "Pilih"
+        ],
+        [
+          "Nama admin",
+          "Admin Fakultas Teknik",
+          "Ketik"
+        ],
+        [
+          "Email admin",
+          "admin.teknik@sifak.local",
+          "Ketik"
+        ],
+        [
+          "Password awal",
+          "Teknik#2026",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Tenant baru tersimpan",
+      "desc": "Tenant Fakultas Teknik muncul di daftar dengan subdomain teknik.sifakueu.test dan status Aktif.",
+      "file": "mt-009.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Tombol \"Buka lokal\" pada tenant baru",
+      "desc": "Tombol \"Buka lokal\" membuka https://teknik.sifakueu.test/admin di tab baru. Di komputer lokal, jalankan ./scripts/sifak-local-setup.sh terlebih dahulu agar subdomain baru terdaftar di /etc/hosts.",
+      "file": "mt-010.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Buka halaman login Panel Admin (Admin Fakultas Teknik (tenant baru))",
+      "desc": "Buka browser lalu ketik alamat https://teknik.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "mt-011.png",
+      "role": "admin_teknik",
+      "url": "https://teknik.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 12,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.teknik@sifak.local · Password: Teknik#2026. Klik tombol masuk (kotak merah).",
+      "file": "mt-012.png",
+      "role": "admin_teknik",
+      "url": "https://teknik.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 13,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Fakultas Teknik (tenant baru). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "mt-013.png",
+      "role": "admin_teknik",
+      "url": "https://teknik.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 14,
+      "title": "Beralih ke akun Super Admin",
+      "desc": "Langkah berikut dikerjakan oleh Super Admin. Jika akun ini sudah logout, login ulang di https://sifakueu.test/admin/login dengan email admin@admin.com. Setelah login, Anda berada di Beranda Panel Admin.",
+      "file": "mt-014.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 15,
+      "title": "Buka menu Platform › Fakultas / Tenant",
+      "desc": "Pada sidebar kiri, buka grup \"Platform\" lalu klik \"Fakultas / Tenant\". Kembali ke daftar tenant.",
+      "file": "mt-015.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 16,
+      "title": "Menonaktifkan tenant (opsional)",
+      "desc": "Tenant yang dinonaktifkan tidak dapat diakses penggunanya. Gunakan bila fakultas belum siap/ditangguhkan. Cari baris \"Fakultas Teknik\" pada tabel, lalu klik tombol \"Nonaktifkan\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "mt-016.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 17,
+      "title": "Dialog konfirmasi \"Nonaktifkan\"",
+      "desc": "Muncul dialog konfirmasi. Klik tombol \"Konfirmasi\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "mt-017.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 18,
+      "title": "Tenant nonaktif",
+      "desc": "Status tenant berubah; tombol \"Aktifkan\" muncul untuk mengaktifkan kembali.",
+      "file": "mt-018.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Mengaktifkan kembali tenant",
+      "desc": "Klik Aktifkan agar tenant dapat dipakai lagi. Cari baris \"Fakultas Teknik\" pada tabel, lalu klik tombol \"Aktifkan\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "mt-019.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Tenant aktif kembali",
+      "desc": "Status tenant kembali Aktif.",
+      "file": "mt-020.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Buka menu Administration › Pengguna",
+      "desc": "Pada sidebar kiri, buka grup \"Administration\" lalu klik \"Pengguna\". Daftar pengguna tingkat platform.",
+      "file": "mt-021.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/tenants",
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Daftar user platform",
+      "desc": "Menu ini hanya berisi pengguna tingkat platform (Super Admin). Akun pengguna fakultas, termasuk admin.teknik@sifak.local, tersimpan di database tenant masing-masing dan dikelola dari Panel Admin tenant (mis. https://teknik.sifakueu.test/admin).",
+      "file": "mt-022.png",
+      "role": "superadmin",
+      "url": "https://sifakueu.test/admin/users",
+      "login": false
+    }
+  ],
+  "issues": []
+}

@@ -1,61 +1,45 @@
-# Manual Guide PDF SIFAK
+# Manual Guide SIFAK (v3 — 13 Oktober 2026)
 
-## Versi 2 (9 Oktober 2026) — Manual langkah demi langkah + QA
+Satu PDF per modul. Setiap PDF berisi:
 
-Folder `v2/pdf/` berisi hasil uji end-to-end otomatis lewat browser dengan screenshot di setiap langkah:
-
-| File | Isi |
-|---|---|
-| `v2/pdf/SIFAK_Manual_Guide_QA_M1-M7.pdf` | Gabungan: cara menjalankan, ringkasan QA, M1–M7, fitur per role |
-| `v2/pdf/SIFAK_M1_Sidang_Sempro_TA.pdf` … `SIFAK_M7_Dokumen_TA_Repositori.pdf` | Manual per modul (terpisah) |
-| `v2/pdf/SIFAK_Fitur_Per_Role.pdf` | Menu & aksi tiap role (diambil dari aplikasi) |
-| `v2/pdf/SIFAK_Laporan_QA.pdf` | Ringkasan QA, bug yang diperbaiki, catatan terbuka |
-
-Regenerate (aplikasi harus berjalan):
-
-```bash
-docker compose exec php php artisan db:seed --class=QaDemoSeeder   # akun data uji Rina & Budi
-node scripts/qa/crawl-roles.cjs                                     # cek semua menu per role
-node scripts/qa/m1.cjs   # ... sampai m7.cjs, alur modul + screenshot
-node scripts/qa/build-pdf.cjs                                       # susun PDF
-```
-
-## Versi 1
-
-Tanggal generate: 9 Oktober 2026
-
-Folder ini berisi manual guide PDF terpisah untuk modul SIFAK. Setiap PDF memuat tujuan modul, panel/aktor yang memakai modul, alur proses, contoh 1 case, output yang diharapkan, dan screenshot contoh halaman.
-
-## Daftar PDF
+1. **Tentang modul** — tujuan, akun yang terlibat, contoh kasus.
+2. **Di mana login?** — alamat login per jenis akun, akun contoh (email & password), cara login/logout, screenshot halaman login, contoh pesan bila password salah.
+3. **Langkah demi langkah** — dikelompokkan per akun; *setiap* langkah punya screenshot (login, buka menu, buka form, isi form, klik tombol, dialog konfirmasi, dan hasilnya). Kotak merah menandai tombol/menu yang diklik, tabel *Field / Isian / Cara* menunjukkan nilai yang diisi, kotak hijau menunjukkan notifikasi yang muncul.
+4. **Troubleshooting**.
 
 | Modul | PDF |
 |---|---|
-| Platform Multi-Tenant | `pdf/00-platform-multitenant.pdf` |
-| Master Data | `pdf/00-master-data.pdf` |
-| Shared Services | `pdf/00-shared-services.pdf` |
-| M1 Sidang Sempro dan TA | `pdf/m1-sidang-sempro-ta.pdf` |
-| M2 Surat Menyurat | `pdf/m2-surat-menyurat.pdf` |
-| M3 Monitoring dan Alert | `pdf/m3-monitoring-alert.pdf` |
-| M4 KRS dan Penjadwalan | `pdf/m4-krs-penjadwalan.pdf` |
-| M5 Profiling Dosen | `pdf/m5-profiling-dosen.pdf` |
-| M6 Profiling Mahasiswa | `pdf/m6-profiling-mahasiswa.pdf` |
-| M7 Dokumen TA dan Repository | `pdf/m7-dokumen-ta-repository.pdf` |
+| MT Platform Multi-Tenant (Super Admin) | `pdf/SIFAK_Manual_MT_Platform_Multi_Tenant.pdf` |
+| M1 Sidang Sempro & TA | `pdf/SIFAK_Manual_M1_Sidang_Sempro_TA.pdf` |
+| M2 Surat Menyurat | `pdf/SIFAK_Manual_M2_Surat_Menyurat.pdf` |
+| M3 Monitoring & Alert | `pdf/SIFAK_Manual_M3_Monitoring_Alert.pdf` |
+| M4 KRS & Penjadwalan | `pdf/SIFAK_Manual_M4_KRS_Penjadwalan.pdf` |
+| M5 Profiling Dosen | `pdf/SIFAK_Manual_M5_Profiling_Dosen.pdf` |
+| M6 Profiling Mahasiswa | `pdf/SIFAK_Manual_M6_Profiling_Mahasiswa.pdf` |
+| M7 Dokumen TA & Repositori | `pdf/SIFAK_Manual_M7_Dokumen_TA_Repositori.pdf` |
 
-## Screenshot Pendukung
+## Di mana login?
 
-Screenshot yang dipakai di PDF tersedia di folder `screenshots/`.
+| Akun | URL login |
+|---|---|
+| Super Admin | https://sifakueu.test/admin |
+| Admin Fakultas / TU, Admin Prodi | https://fasilkom.sifakueu.test/admin |
+| Dosen | https://fasilkom.sifakueu.test/dosen |
+| Mahasiswa | https://fasilkom.sifakueu.test/mahasiswa |
+| Pimpinan (Kaprodi, Dekan, WD, KBK, LPM, BAAK, Kepala Lab) | https://fasilkom.sifakueu.test/pimpinan |
+
+Password semua akun contoh: `password`.
 
 ## Regenerate
 
-Jika aplikasi lokal sedang berjalan, generator dapat mengambil screenshot langsung dari halaman modul:
+Aplikasi harus berjalan. Seluruh alur dijalankan otomatis lewat browser (Chrome headless) lalu PDF disusun ulang:
 
 ```bash
-node scripts/generate-manual-guides.cjs
+./scripts/qa/run-all.sh          # reset data uji, jalankan mt + m1..m7, susun PDF
+node scripts/qa/login-pages.cjs  # screenshot halaman login per panel & cara logout
+node scripts/qa/build-pdf.cjs    # hanya menyusun ulang PDF (bisa: build-pdf.cjs m1 m2)
 ```
 
-Jika aplikasi lokal sedang tidak bisa diakses, generator dapat memakai screenshot QA sebagai fallback:
+Bila Nginx SIFAK berjalan di port selain 443 (mis. port 443 dipakai proyek lain), set `SIFAK_PORT=8443`. URL di manual tetap ditulis tanpa port.
 
-```bash
-node scripts/generate-manual-guides.cjs --offline
-```
-
+File: `screenshots/` (PNG per langkah), `data/` (JSON langkah per modul), `pdf/` (hasil).

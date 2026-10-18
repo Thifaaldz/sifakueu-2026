@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Policies\ActivityPolicy;
+use App\Policies\PanelPolicy;
 use App\Support\Livewire\ReportBusinessValidationErrors;
 use App\Support\Tenancy\TenantContext;
 use Filament\Actions\MountableAction;
@@ -38,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Activity::class, ActivityPolicy::class);
+        Gate::define('access-panel', [PanelPolicy::class, 'access']);
         Page::formActionsAlignment(Alignment::Right);
         Notifications::alignment(Alignment::End);
         Notifications::verticalAlignment(VerticalAlignment::End);

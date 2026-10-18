@@ -1,0 +1,729 @@
+{
+  "code": "M4",
+  "title": "KRS & Penjadwalan",
+  "purpose": "Mengelola periode KRS, penawaran mata kuliah, perhitungan peminat, pembentukan kelas, plotting dosen (rekomendasi M5), penjadwalan dan pengecekan konflik, serta pengisian KRS mahasiswa dengan validasi otomatis dan approval Dosen PA.",
+  "actors": [
+    "Admin Prodi",
+    "Mahasiswa",
+    "Dosen PA",
+    "Kaprodi"
+  ],
+  "testCase": "Admin Prodi menyiapkan penawaran semester 2026-GANJIL; Rina Demo QA (NIM 2026001002) mengisi KRS 2 mata kuliah (6 SKS), Dr. Dosen FASILKOM sebagai Dosen PA menyetujui, lalu Admin Prodi memfinalkan KRS.",
+  "id": "m4",
+  "roles": [
+    "admin_prodi",
+    "mahasiswa_demo",
+    "dosen",
+    "kaprodi"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Admin (Admin Prodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m4-001.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.prodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m4-002.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Prodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m4-003.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu KRS & Penjadwalan › Periode KRS",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Periode KRS\". Periode pengisian KRS per semester.",
+      "file": "m4-004.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Periode KRS aktif",
+      "desc": "Periode 2026-GANJIL berstatus open — mahasiswa dapat mengisi KRS.",
+      "file": "m4-005.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/periode-krs",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Klik Edit untuk mengatur tanggal periode",
+      "desc": "Pastikan rentang tanggal pengisian KRS mencakup hari ini. (Temuan QA: periode seed berakhir 30 Sep 2026 sehingga KRS tidak bisa disubmit.) Klik tombol \"Edit\" pada baris \"2026-GANJIL\" (kotak merah).",
+      "file": "m4-006.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/periode-krs",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Form edit terbuka",
+      "desc": "Form berisi data saat ini. Ubah field yang diperlukan saja.",
+      "file": "m4-007.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/periode-krs/1/edit",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Perpanjang periode lalu klik Simpan perubahan",
+      "desc": "Tanggal selesai diubah menjadi 31 Okt 2026; masa revisi 1–7 Nov 2026. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Simpan\" (kotak merah) di bagian bawah form.",
+      "file": "m4-008.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/periode-krs/1/edit",
+      "fields": [
+        [
+          "Tanggal selesai",
+          "2026-10-31T23:59",
+          "Ketik"
+        ],
+        [
+          "Tanggal revisi mulai",
+          "2026-11-01T00:00",
+          "Ketik"
+        ],
+        [
+          "Tanggal revisi selesai",
+          "2026-11-07T23:59",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m4-009.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/periode-krs/1/edit",
+      "notif": [
+        "Data berhasil disimpan"
+      ],
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Buka menu KRS & Penjadwalan › Penawaran Mata Kuliah",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Penawaran Mata Kuliah\". Mata kuliah yang ditawarkan pada semester.",
+      "file": "m4-010.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/periode-krs/1/edit",
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Klik Hitung Peminat",
+      "desc": "Sistem menghitung jumlah peminat dari KRS mahasiswa. Cari baris \"IF101\" pada tabel, lalu klik tombol \"Hitung Peminat\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-011.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/penawaran-mata-kuliahs",
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Hasil: Hitung Peminat",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m4-012.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/penawaran-mata-kuliahs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 13,
+      "title": "Klik Generate Kelas",
+      "desc": "Kelas dibentuk otomatis berdasarkan peminat dan kuota. Cari baris \"IF101\" pada tabel, lalu klik tombol \"Generate Kelas\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-013.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/penawaran-mata-kuliahs",
+      "login": false
+    },
+    {
+      "n": 14,
+      "title": "Penawaran setelah dihitung",
+      "desc": "Peminat & jumlah kelas terbarui.",
+      "file": "m4-014.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/penawaran-mata-kuliahs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 15,
+      "title": "Buka menu KRS & Penjadwalan › Kelas Kuliah",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Kelas Kuliah\". Daftar kelas kuliah.",
+      "file": "m4-015.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/penawaran-mata-kuliahs",
+      "login": false
+    },
+    {
+      "n": 16,
+      "title": "Klik M5 Kandidat",
+      "desc": "Meminta rekomendasi dosen pengampu dari modul M5 (kecocokan keahlian, beban, preferensi). Cari baris \"IF101-A\" pada tabel, lalu klik tombol \"M5 Kandidat\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-016.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/kelas-kuliahs",
+      "login": false
+    },
+    {
+      "n": 17,
+      "title": "Kandidat dosen dari M5",
+      "desc": "Rekomendasi tersimpan dan dapat dipakai untuk plotting.",
+      "file": "m4-017.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/kelas-kuliahs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 18,
+      "title": "Buka menu KRS & Penjadwalan › Plotting Dosen",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Plotting Dosen\". Penetapan dosen pengampu per kelas.",
+      "file": "m4-018.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/kelas-kuliahs",
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Plotting dosen pengampu",
+      "desc": "Dosen pengampu yang ditetapkan untuk setiap kelas.",
+      "file": "m4-019.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/plotting-dosens",
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Buka menu KRS & Penjadwalan › Jadwal Kuliah",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Jadwal Kuliah\". Jadwal kuliah per kelas (hari, jam, ruang, dosen).",
+      "file": "m4-020.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/plotting-dosens",
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Klik Cek Konflik",
+      "desc": "Sistem memeriksa bentrok ruang, dosen, dan kelas. Cari baris \"IF101\" pada tabel, lalu klik tombol \"Cek Konflik\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-021.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/jadwal-kuliahs",
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Hasil cek konflik",
+      "desc": "Jika ada bentrok, tercatat di menu Jadwal Conflicts.",
+      "file": "m4-022.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/jadwal-kuliahs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 23,
+      "title": "Buka menu KRS & Penjadwalan › Konflik Jadwal",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Konflik Jadwal\". Daftar konflik jadwal & tombol Resolve.",
+      "file": "m4-023.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/jadwal-kuliahs",
+      "login": false
+    },
+    {
+      "n": 24,
+      "title": "Daftar konflik jadwal",
+      "desc": "Konflik yang sudah diselesaikan ditandai resolved.",
+      "file": "m4-024.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/jadwal-conflicts",
+      "login": false
+    },
+    {
+      "n": 25,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa (Rina Demo QA))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m4-025.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 26,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.demo@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m4-026.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 27,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa (Rina Demo QA). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m4-027.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 28,
+      "title": "Buka menu Akademik › KRS Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"KRS Saya\". Halaman KRS mahasiswa.",
+      "file": "m4-028.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Buat KRS untuk semester berjalan. Tombol berada di kanan atas halaman daftar.",
+      "file": "m4-029.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Mahasiswa, Semester, Tahun akademik, Dosen PA, Term, Total sks, Catatan. Field bertanda * wajib diisi.",
+      "file": "m4-030.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs/create",
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Isi semester & Dosen PA lalu klik Buat",
+      "desc": "Mahasiswa otomatis sesuai akun login. Status, SKS total, dan approval tidak dapat diubah mahasiswa. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m4-031.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs/create",
+      "fields": [
+        [
+          "Semester",
+          "2026-GANJIL",
+          "Pilih"
+        ],
+        [
+          "Tahun akademik",
+          "2026/2027",
+          "Pilih"
+        ],
+        [
+          "Dosen PA",
+          "Dr. Dosen FASILKOM",
+          "Pilih"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 32,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m4-032.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs/4/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 33,
+      "title": "Buka menu Akademik › KRS Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"KRS Saya\". Kembali ke halaman daftar menu ini.",
+      "file": "m4-033.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs/4/edit",
+      "login": false
+    },
+    {
+      "n": 34,
+      "title": "Klik Tambah MK (IF101)",
+      "desc": "Pilih mata kuliah dari daftar penawaran semester ini. Cari baris \"2026001002\" pada tabel, lalu klik tombol \"Tambah MK\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-034.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 35,
+      "title": "Dialog konfirmasi \"Tambah MK\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m4-035.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "fields": [
+        [
+          "Mata kuliah ditawarkan",
+          "IF101 - Pengantar Sistem Informasi (3 SKS)",
+          "Pilih"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 36,
+      "title": "Hasil: Tambah MK",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m4-036.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "notif": [
+        "Mata kuliah ditambahkan ke KRS"
+      ],
+      "login": false
+    },
+    {
+      "n": 37,
+      "title": "Klik Tambah MK (SI201)",
+      "desc": "Pilih mata kuliah dari daftar penawaran semester ini. Cari baris \"2026001002\" pada tabel, lalu klik tombol \"Tambah MK\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-037.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Dialog konfirmasi \"Tambah MK\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m4-038.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "fields": [
+        [
+          "Mata kuliah ditawarkan",
+          "SI201 - Analisis dan Perancangan Sistem (3 SKS)",
+          "Pilih"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Hasil: Tambah MK",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m4-039.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "notif": [
+        "Mata kuliah ditambahkan ke KRS"
+      ],
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "KRS berisi 2 MK (6 SKS)",
+      "desc": "Total SKS dihitung otomatis.",
+      "file": "m4-040.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Klik Validasi",
+      "desc": "Validasi otomatis: batas SKS, prasyarat, kurikulum, dan bentrok jadwal. Cari baris \"2026001002\" pada tabel, lalu klik tombol \"Validasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-041.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Hasil: Validasi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m4-042.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "notif": [
+        "Mata kuliah ditambahkan ke KRS"
+      ],
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "Buka menu Akademik › Hasil Validasi KRS",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"Hasil Validasi KRS\". Hasil validasi per aturan.",
+      "file": "m4-043.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Hasil validasi KRS",
+      "desc": "Setiap aturan berstatus valid/warning/invalid beserta pesan.",
+      "file": "m4-044.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs-validation-results",
+      "login": false
+    },
+    {
+      "n": 45,
+      "title": "Buka menu Akademik › KRS Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"KRS Saya\". Ajukan KRS setelah valid.",
+      "file": "m4-045.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs-validation-results",
+      "login": false
+    },
+    {
+      "n": 46,
+      "title": "Klik Submit",
+      "desc": "KRS dikirim ke Dosen PA (status Menunggu PA) dan Dosen PA menerima notifikasi. Cari baris \"2026001002\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-046.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 47,
+      "title": "Status: waiting_pa",
+      "desc": "KRS menunggu persetujuan Dosen PA.",
+      "file": "m4-047.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 48,
+      "title": "Buka halaman login Panel Dosen (Dosen (PA, Pembimbing, Penguji))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/dosen/login pada address bar. Halaman login Panel Dosen akan tampil.",
+      "file": "m4-048.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 49,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dosen.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m4-049.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 50,
+      "title": "Beranda Panel Dosen setelah login",
+      "desc": "Login berhasil sebagai Dosen (PA, Pembimbing, Penguji). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m4-050.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": true
+    },
+    {
+      "n": 51,
+      "title": "Buka menu Perwalian (PA) › Approval KRS",
+      "desc": "Pada sidebar kiri, buka grup \"Perwalian (PA)\" lalu klik \"Approval KRS\". KRS mahasiswa bimbingan akademik.",
+      "file": "m4-051.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 52,
+      "title": "Klik Approve",
+      "desc": "Dosen PA menyetujui KRS (atau Minta Revisi dengan catatan). Cari baris \"2026001002\" pada tabel, lalu klik tombol \"Approve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-052.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/krs",
+      "login": false
+    },
+    {
+      "n": 53,
+      "title": "Dialog konfirmasi \"Approve\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m4-053.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/krs",
+      "fields": [
+        [
+          "Catatan",
+          "Beban studi sesuai, disetujui.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 54,
+      "title": "KRS disetujui",
+      "desc": "Status KRS approved.",
+      "file": "m4-054.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/krs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 55,
+      "title": "Beralih ke akun Admin Prodi",
+      "desc": "Langkah berikut dikerjakan oleh Admin Prodi. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/admin/login dengan email admin.prodi.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Admin.",
+      "file": "m4-055.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 56,
+      "title": "Buka menu KRS & Penjadwalan › KRS Mahasiswa",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"KRS Mahasiswa\". Kembali ke halaman daftar menu ini.",
+      "file": "m4-056.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 57,
+      "title": "Admin Prodi klik Final",
+      "desc": "KRS dikunci (final) dan menjadi dasar kelas & monitoring. Cari baris \"2026001002\" pada tabel, lalu klik tombol \"Final\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m4-057.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/krs",
+      "login": false
+    },
+    {
+      "n": 58,
+      "title": "KRS final",
+      "desc": "Status final.",
+      "file": "m4-058.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/krs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 59,
+      "title": "Beralih ke akun Mahasiswa (Rina Demo QA)",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa (Rina Demo QA). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.demo@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m4-059.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 60,
+      "title": "Buka menu Akademik › KRS Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"KRS Saya\". Kembali ke halaman daftar menu ini.",
+      "file": "m4-060.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 61,
+      "title": "Mahasiswa melihat KRS final",
+      "desc": "KRS sudah final.",
+      "file": "m4-061.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 62,
+      "title": "Buka menu Akademik › Mata Kuliah Diambil",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"Mata Kuliah Diambil\". Rincian mata kuliah yang diambil.",
+      "file": "m4-062.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs",
+      "login": false
+    },
+    {
+      "n": 63,
+      "title": "Rincian KRS",
+      "desc": "Daftar MK, SKS, dan status approved.",
+      "file": "m4-063.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs-details",
+      "login": false
+    },
+    {
+      "n": 64,
+      "title": "Buka menu Akademik › Jadwal Kuliah",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"Jadwal Kuliah\". Jadwal kuliah mahasiswa.",
+      "file": "m4-064.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/krs-details",
+      "login": false
+    },
+    {
+      "n": 65,
+      "title": "Jadwal kuliah",
+      "desc": "Hari, jam, ruang, dan dosen pengampu.",
+      "file": "m4-065.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/jadwal-kuliahs",
+      "login": false
+    },
+    {
+      "n": 66,
+      "title": "Buka halaman login Panel Pimpinan (Kaprodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m4-066.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 67,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: kaprodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m4-067.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 68,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai Kaprodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m4-068.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 69,
+      "title": "Buka menu KRS & Penjadwalan › Monitoring KRS",
+      "desc": "Pada sidebar kiri, buka grup \"KRS & Penjadwalan\" lalu klik \"Monitoring KRS\". Rekap status KRS seluruh mahasiswa prodi.",
+      "file": "m4-069.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 70,
+      "title": "Monitoring KRS oleh Kaprodi",
+      "desc": "Kaprodi melihat status KRS (draft/menunggu PA/final).",
+      "file": "m4-070.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/krs",
+      "login": false
+    }
+  ],
+  "issues": []
+}

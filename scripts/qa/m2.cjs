@@ -28,7 +28,6 @@ run('m2', meta, async (f) => {
 
   // ---- Mahasiswa: ajukan ----
   await f.as('mahasiswa');
-  await f.shot('Beranda Mahasiswa', 'Menu M2 Surat ada di sidebar.');
   await f.clickMenu('Surats', 'Buka menu M2 Surat > Surats', 'Daftar pengajuan surat milik mahasiswa.');
   await f.create('Klik New surat', 'Buat pengajuan surat baru.');
   await f.select('jenis_surat_id', 'Surat Keterangan Aktif Kuliah');
@@ -38,14 +37,12 @@ run('m2', meta, async (f) => {
   await f.submitForm('Pilih jenis surat, lengkapi form dinamis, lalu klik Buat', 'Setelah jenis surat dipilih, form dinamis tampil dan data mahasiswa (nama, NIM, prodi, semester) terisi otomatis. Isi Perihal dan Keperluan.');
   await f.open('/surats');
   await f.shot('Pengajuan tersimpan sebagai Draft', 'Surat masih Draft dan bisa diubah sebelum diajukan.');
-  await f.rowAction(subject, 'Submit', 'Klik Submit untuk mengajukan', 'Sistem memvalidasi field wajib & lampiran, membuat nomor pengajuan (REQ-…) dan antrian approval.');
-  await f.shot('Status: Verifikasi', 'Pengajuan masuk tahap verifikasi Admin Prodi.');
+  await f.rowAction(subject, 'Submit', 'Klik Submit untuk mengajukan', 'Sistem memvalidasi field wajib & lampiran, membuat nomor pengajuan (REQ-…) dan antrian approval.', { result: ['Status: Verifikasi', 'Pengajuan masuk tahap verifikasi Admin Prodi.'] });
 
   // ---- Admin Prodi: verifikasi ----
   await f.as('admin_prodi');
   await f.clickMenu('Surats', 'Admin Prodi membuka M2 Surat > Surats', 'Daftar pengajuan surat yang perlu diverifikasi.');
-  await f.rowAction(subject, 'Verifikasi', 'Klik Verifikasi', 'Admin Prodi memeriksa kebenaran data pengajuan. Alternatif: Minta Revisi atau Tolak.', { modal: { note: 'Data mahasiswa valid, status aktif semester berjalan.' } });
-  await f.shot('Status: Menunggu Approval', 'Setelah verifikasi, surat menunggu approval Kaprodi.');
+  await f.rowAction(subject, 'Verifikasi', 'Klik Verifikasi', 'Admin Prodi memeriksa kebenaran data pengajuan. Alternatif: Minta Revisi atau Tolak.', { modal: { note: 'Data mahasiswa valid, status aktif semester berjalan.' }, result: ['Status: Menunggu Approval', 'Setelah verifikasi, surat menunggu approval Kaprodi.'] });
 
   // ---- Kaprodi: approve ----
   await f.as('kaprodi');
@@ -55,15 +52,13 @@ run('m2', meta, async (f) => {
   await f.shot('Riwayat approval', 'Step Kaprodi berstatus APPROVED, step Admin Fakultas masih PENDING.');
 
   // ---- Admin Fakultas: acknowledge, nomor, generate, distribusi, arsip ----
-  await f.as('admin_fakultas', { showLogin: false });
+  await f.as('admin_fakultas');
   await f.open('/surats');
   await f.rowAction(subject, 'Approve', 'Admin Fakultas klik Approve (acknowledgement)', 'Step terakhir; status surat menjadi Disetujui.', { modal: { note: 'Diterima TU.' } });
   await f.rowAction(subject, 'Nomor', 'Klik Nomor', 'Nomor surat dibuat otomatis dari sequence (format nomor/kode/fakultas/bulan romawi/tahun).');
-  await f.rowAction(subject, 'Generate', 'Klik Generate', 'Dokumen surat dibuat dari template beserta token verifikasi (QR).');
-  await f.shot('Status: Generated dan nomor surat terisi', 'Kolom Nomor sudah terisi dan tombol Download tersedia.');
+  await f.rowAction(subject, 'Generate', 'Klik Generate', 'Dokumen surat dibuat dari template beserta token verifikasi (QR).', { result: ['Status: Generated dan nomor surat terisi', 'Kolom Nomor sudah terisi dan tombol Download tersedia.'] });
   await f.rowAction(subject, 'Distribusi', 'Klik Distribusi', 'Surat dikirim ke pemohon (kanal download/notifikasi).');
-  await f.rowAction(subject, 'Arsip', 'Klik Arsip', 'Surat masuk arsip digital.');
-  await f.shot('Status: Arsip', 'Seluruh siklus surat selesai.');
+  await f.rowAction(subject, 'Arsip', 'Klik Arsip', 'Surat masuk arsip digital.', { result: ['Status: Arsip', 'Seluruh siklus surat selesai.'] });
   await f.clickMenu('Dokumen Generated', 'Buka Dokumen Generated', 'Daftar file surat yang dibuat sistem.');
   await f.shot('Dokumen generated', 'File surat dan versinya.');
   await f.clickMenu('Arsip Surat', 'Buka Arsip Surat', 'Arsip digital surat beserta klasifikasi.');
@@ -72,7 +67,7 @@ run('m2', meta, async (f) => {
   await f.shot('Token verifikasi', 'Setiap dokumen surat memiliki token unik.');
 
   // ---- Mahasiswa: lihat & download ----
-  await f.as('mahasiswa', { showLogin: false });
+  await f.as('mahasiswa');
   await f.open('/surats');
   await f.shot('Mahasiswa melihat surat selesai', 'Status Arsip, nomor surat tersedia dan tombol Download aktif.', { highlight: f.row(subject).locator('a', { hasText: 'Download' }) });
 

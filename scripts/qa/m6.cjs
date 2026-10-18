@@ -70,13 +70,12 @@ run('m6', meta, async (f) => {
   await f.submitForm('Isi data MBKM lalu klik Buat', 'Pengalaman industri memperkuat profil lulusan.');
 
   // ---- Admin Prodi: recalculate ----
-  await f.as('admin_prodi', { showLogin: false });
+  await f.as('admin_prodi');
   await f.open('/mahasiswa-profiles');
-  await f.rowAction('Mahasiswa FASILKOM', 'Recalculate', 'Admin Prodi klik Recalculate', 'Sistem menghitung ulang skor CPL/PLO, profil lulusan, gap kompetensi, dan rekomendasi.');
-  await f.shot('Profil terhitung ulang', 'Status calculated dan waktu recalculated terbarui.');
+  await f.rowAction('Mahasiswa FASILKOM', 'Recalculate', 'Admin Prodi klik Recalculate', 'Sistem menghitung ulang skor CPL/PLO, profil lulusan, gap kompetensi, dan rekomendasi.', { result: ['Profil terhitung ulang', 'Status calculated dan waktu recalculated terbarui.'] });
 
   // ---- Mahasiswa: lihat hasil ----
-  await f.as('mahasiswa', { showLogin: false });
+  await f.as('mahasiswa');
   await f.open('/mahasiswa-cpl-scores');
   await f.shot('Skor CPL mahasiswa', 'Capaian per CPL.');
   await f.clickMenu('Skor Profil Lulusan', 'Buka Skor Profil Lulusan', 'Kecocokan terhadap tiap profil lulusan.');
@@ -85,8 +84,6 @@ run('m6', meta, async (f) => {
   await f.shot('Gap kompetensi', 'Kompetensi yang masih kurang dibanding target profil lulusan.');
   await f.clickMenu('Student Recommendations', 'Buka Student Recommendations', 'Rekomendasi personal.');
   await f.shot('Rekomendasi mahasiswa', 'Rekomendasi MK, karier, topik TA, dan pembimbing beserta alasan (explainability).', { fullPage: true });
-  await f.clickMenu('Riwayat Rekomendasi', 'Buka Riwayat Rekomendasi', 'Histori rekomendasi.');
-  await f.shot('Riwayat rekomendasi', 'Setiap perhitungan ulang tersimpan sebagai histori.');
 
   // ---- Dosen PA ----
   await f.as('dosen');

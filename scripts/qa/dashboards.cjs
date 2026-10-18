@@ -1,7 +1,9 @@
 // Screenshot beranda setiap role + cek menu sidebar + cek halaman di luar fitur role ditolak (403).
 const fs = require('fs');
 const path = require('path');
-const { outDir, shotDir, accounts, ensureDirs, launch, newSession, login, settle } = require('./lib.cjs');
+const { qaDir: outDir, accounts, launch, newSession, login, settle } = require('./lib.cjs');
+const shotDir = path.join(outDir, 'screenshots');
+const ensureDirs = () => fs.mkdirSync(shotDir, { recursive: true });
 
 // Contoh halaman yang BUKAN fitur role tersebut (harus 403).
 const forbidden = {

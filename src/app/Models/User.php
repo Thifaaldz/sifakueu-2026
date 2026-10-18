@@ -72,22 +72,12 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         }
     }
 
+    /**
+     * Akses panel ditentukan policy `access-panel` (lihat PanelAccess::PANEL_ROLES).
+     */
     public function canAccessPanel(Panel $panel): bool
     {
-        if ($this->status !== 'active') {
-            return false;
-        }
-
-        $tenant = app(\App\Support\Tenancy\TenantContext::class)->get();
-
-        return match ($panel->getId()) {
-            'super-admin' => $tenant === null && $this->hasRole('super_admin'),
-            'admin' => $tenant !== null && $this->hasAnyRole(['admin_fakultas', 'admin_prodi']),
-            'mahasiswa' => $tenant !== null && $this->hasRole('mahasiswa'),
-            'dosen' => $tenant !== null && $this->hasAnyRole(['dosen', 'dosen_pembimbing', 'dosen_penguji', 'dosen_pa']),
-            'pimpinan' => $tenant !== null && $this->hasAnyRole(['kaprodi', 'dekan', 'wd', 'kbk', 'lpm', 'baak', 'kepala_laboratorium']),
-            default => false,
-        };
+        return \Illuminate\Support\Facades\Gate::forUser($this)->allows('access-panel', $panel->getId());
     }
 
     public function tenant(): BelongsTo

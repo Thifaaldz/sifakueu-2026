@@ -1,0 +1,732 @@
+{
+  "code": "M6",
+  "title": "Profiling Mahasiswa & Rekomendasi Profil Lulusan",
+  "purpose": "Membangun profil mahasiswa (akademik, minat, sertifikasi, portofolio, organisasi, MBKM/magang), menghitung capaian CPL/PLO dan skor profil lulusan, mendeteksi gap kompetensi, serta memberikan rekomendasi (MK, karier, topik TA, pembimbing) lengkap dengan penjelasan (explainability).",
+  "actors": [
+    "Admin Prodi",
+    "Mahasiswa",
+    "Dosen PA",
+    "LPM"
+  ],
+  "testCase": "Mahasiswa FASILKOM menambah minat, sertifikasi, portofolio, organisasi, dan MBKM; Admin Prodi menghitung ulang profil; mahasiswa melihat skor CPL/PLO, gap kompetensi dan rekomendasi; LPM memantau sebaran profil lulusan.",
+  "id": "m6",
+  "roles": [
+    "admin_prodi",
+    "mahasiswa",
+    "dosen",
+    "lpm"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Admin (Admin Prodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m6-001.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.prodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m6-002.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Prodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m6-003.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu CPL & Profil Lulusan › CPL",
+      "desc": "Pada sidebar kiri, buka grup \"CPL & Profil Lulusan\" lalu klik \"CPL\". Capaian Pembelajaran Lulusan (CPL) prodi.",
+      "file": "m6-004.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Daftar CPL",
+      "desc": "CPL menjadi acuan penilaian kompetensi.",
+      "file": "m6-005.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/cpls",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Buka menu CPL & Profil Lulusan › PLO",
+      "desc": "Pada sidebar kiri, buka grup \"CPL & Profil Lulusan\" lalu klik \"PLO\". Program Learning Outcome.",
+      "file": "m6-006.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/cpls",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Daftar PLO",
+      "desc": "PLO dipetakan ke CPL.",
+      "file": "m6-007.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/plos",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Buka menu CPL & Profil Lulusan › Pemetaan MK–CPL",
+      "desc": "Pada sidebar kiri, buka grup \"CPL & Profil Lulusan\" lalu klik \"Pemetaan MK–CPL\". Kontribusi mata kuliah terhadap CPL.",
+      "file": "m6-008.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/plos",
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Pemetaan MK–CPL",
+      "desc": "Bobot kontribusi tiap MK ke CPL — nilai MK mahasiswa dikonversi menjadi skor CPL.",
+      "file": "m6-009.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/pemetaan-mk-cpls",
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Buka menu CPL & Profil Lulusan › Profil Lulusan",
+      "desc": "Pada sidebar kiri, buka grup \"CPL & Profil Lulusan\" lalu klik \"Profil Lulusan\". Profil lulusan yang dituju prodi.",
+      "file": "m6-010.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/pemetaan-mk-cpls",
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Profil lulusan",
+      "desc": "Contoh: Software Engineer, Data Analyst.",
+      "file": "m6-011.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/graduate-profiles",
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m6-012.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 13,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m6-013.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 14,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m6-014.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 15,
+      "title": "Buka menu Profil & Rekomendasi › Profil Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Profil Saya\". Ringkasan profil akademik & kompetensi.",
+      "file": "m6-015.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 16,
+      "title": "Profil mahasiswa",
+      "desc": "Skor akademik, skor kompetensi, status perhitungan.",
+      "file": "m6-016.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-profiles",
+      "login": false
+    },
+    {
+      "n": 17,
+      "title": "Buka menu Profil & Rekomendasi › Minat",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Minat\". Minat bidang mahasiswa.",
+      "file": "m6-017.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-profiles",
+      "login": false
+    },
+    {
+      "n": 18,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah minat. Tombol berada di kanan atas halaman daftar.",
+      "file": "m6-018.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-interests",
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Mahasiswa, Minat, Level. Field bertanda * wajib diisi.",
+      "file": "m6-019.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-interests/create",
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Isi minat & tingkat lalu klik Buat",
+      "desc": "Mahasiswa otomatis sesuai akun login. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m6-020.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-interests/create",
+      "fields": [
+        [
+          "Minat",
+          "Cloud Computing 9890",
+          "Ketik"
+        ],
+        [
+          "Level",
+          "High",
+          "Pilih"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m6-021.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-interests/6/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Buka menu Profil & Rekomendasi › Sertifikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Sertifikasi\". Sertifikasi yang dimiliki.",
+      "file": "m6-022.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-interests/6/edit",
+      "login": false
+    },
+    {
+      "n": 23,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah sertifikasi. Tombol berada di kanan atas halaman daftar.",
+      "file": "m6-023.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-certifications",
+      "login": false
+    },
+    {
+      "n": 24,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Mahasiswa, Nama Sertifikasi, Penerbit, Bidang, Terbit, Kedaluwarsa. Field bertanda * wajib diisi.",
+      "file": "m6-024.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-certifications/create",
+      "login": false
+    },
+    {
+      "n": 25,
+      "title": "Isi data sertifikasi lalu klik Buat",
+      "desc": "Status verifikasi diisi oleh Admin/Dosen PA, bukan oleh mahasiswa. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m6-025.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-certifications/create",
+      "fields": [
+        [
+          "Nama Sertifikasi",
+          "Google Associate Cloud Engineer 9890",
+          "Ketik"
+        ],
+        [
+          "Penerbit",
+          "Google Cloud",
+          "Ketik"
+        ],
+        [
+          "Bidang",
+          "Cloud Computing",
+          "Ketik"
+        ],
+        [
+          "Terbit",
+          "2026-06-15",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 26,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m6-026.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-certifications/3/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 27,
+      "title": "Buka menu Profil & Rekomendasi › Portofolio",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Portofolio\". Portofolio proyek.",
+      "file": "m6-027.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-certifications/3/edit",
+      "login": false
+    },
+    {
+      "n": 28,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah portofolio. Tombol berada di kanan atas halaman daftar.",
+      "file": "m6-028.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-portfolios",
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Mahasiswa, Judul, Kategori, URL, Skill, Deskripsi. Field bertanda * wajib diisi.",
+      "file": "m6-029.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-portfolios/create",
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Isi judul, URL, skill, deskripsi lalu klik Buat",
+      "desc": "Skill dari portofolio dipakai dalam perhitungan kekuatan kompetensi. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m6-030.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-portfolios/create",
+      "fields": [
+        [
+          "Judul",
+          "Dashboard Monitoring Akademik 9890",
+          "Ketik"
+        ],
+        [
+          "URL",
+          "https://github.com/contoh/dashboard-akademik",
+          "Ketik"
+        ],
+        [
+          "Deskripsi",
+          "Proyek mata kuliah APS: dashboard monitoring KRS dan nilai.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m6-031.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-portfolios/3/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 32,
+      "title": "Buka menu Profil & Rekomendasi › Organisasi",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Organisasi\". Pengalaman organisasi.",
+      "file": "m6-032.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-portfolios/3/edit",
+      "login": false
+    },
+    {
+      "n": 33,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah organisasi. Tombol berada di kanan atas halaman daftar.",
+      "file": "m6-033.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-organizations",
+      "login": false
+    },
+    {
+      "n": 34,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Mahasiswa, Organisasi, Peran, Mulai, Selesai, Deskripsi. Field bertanda * wajib diisi.",
+      "file": "m6-034.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-organizations/create",
+      "login": false
+    },
+    {
+      "n": 35,
+      "title": "Isi organisasi & peran lalu klik Buat",
+      "desc": "Soft skill/kepemimpinan. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m6-035.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-organizations/create",
+      "fields": [
+        [
+          "Organisasi",
+          "Himpunan Mahasiswa Informatika 9890",
+          "Ketik"
+        ],
+        [
+          "Peran",
+          "Kepala Divisi Riset",
+          "Ketik"
+        ],
+        [
+          "Mulai",
+          "2025-09-01",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 36,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m6-036.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-organizations/3/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 37,
+      "title": "Buka menu Profil & Rekomendasi › MBKM / Magang",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"MBKM / Magang\". Program MBKM atau magang.",
+      "file": "m6-037.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-organizations/3/edit",
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah pengalaman MBKM/magang. Tombol berada di kanan atas halaman daftar.",
+      "file": "m6-038.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-mbkms",
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Mahasiswa, Program, Institusi, Peran, Bidang, Mulai, Selesai, Deskripsi. Field bertanda * wajib diisi.",
+      "file": "m6-039.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-mbkms/create",
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "Isi data MBKM lalu klik Buat",
+      "desc": "Pengalaman industri memperkuat profil lulusan. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m6-040.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-mbkms/create",
+      "fields": [
+        [
+          "Program",
+          "Magang Bersertifikat",
+          "Ketik"
+        ],
+        [
+          "Institusi",
+          "PT Teknologi Nusantara 9890",
+          "Ketik"
+        ],
+        [
+          "Peran",
+          "Backend Developer Intern",
+          "Ketik"
+        ],
+        [
+          "Bidang",
+          "Software Engineering",
+          "Ketik"
+        ],
+        [
+          "Mulai",
+          "2026-02-01",
+          "Ketik"
+        ],
+        [
+          "Selesai",
+          "2026-06-30",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m6-041.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-mbkms/3/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Beralih ke akun Admin Prodi",
+      "desc": "Langkah berikut dikerjakan oleh Admin Prodi. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/admin/login dengan email admin.prodi.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Admin.",
+      "file": "m6-042.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "Buka menu Profiling Mahasiswa › Profil Mahasiswa",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Mahasiswa\" lalu klik \"Profil Mahasiswa\". Kembali ke halaman daftar menu ini.",
+      "file": "m6-043.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Admin Prodi klik Recalculate",
+      "desc": "Sistem menghitung ulang skor CPL/PLO, profil lulusan, gap kompetensi, dan rekomendasi. Cari baris \"Mahasiswa FASILKOM\" pada tabel, lalu klik tombol \"Recalculate\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m6-044.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/mahasiswa-profiles",
+      "login": false
+    },
+    {
+      "n": 45,
+      "title": "Profil terhitung ulang",
+      "desc": "Status calculated dan waktu recalculated terbarui.",
+      "file": "m6-045.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/mahasiswa-profiles",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 46,
+      "title": "Beralih ke akun Mahasiswa",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m6-046.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 47,
+      "title": "Buka menu Profil & Rekomendasi › Skor CPL",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Skor CPL\". Kembali ke halaman daftar menu ini.",
+      "file": "m6-047.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 48,
+      "title": "Skor CPL mahasiswa",
+      "desc": "Capaian per CPL.",
+      "file": "m6-048.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-cpl-scores",
+      "login": false
+    },
+    {
+      "n": 49,
+      "title": "Buka menu Profil & Rekomendasi › Skor Profil Lulusan",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Skor Profil Lulusan\". Kecocokan terhadap tiap profil lulusan.",
+      "file": "m6-049.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-cpl-scores",
+      "login": false
+    },
+    {
+      "n": 50,
+      "title": "Skor profil lulusan",
+      "desc": "Persentase kecocokan mahasiswa terhadap profil lulusan prodi.",
+      "file": "m6-050.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-graduate-profile-scores",
+      "login": false
+    },
+    {
+      "n": 51,
+      "title": "Buka menu Profil & Rekomendasi › Gap Kompetensi",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Gap Kompetensi\". Gap kompetensi.",
+      "file": "m6-051.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/mahasiswa-graduate-profile-scores",
+      "login": false
+    },
+    {
+      "n": 52,
+      "title": "Gap kompetensi",
+      "desc": "Kompetensi yang masih kurang dibanding target profil lulusan.",
+      "file": "m6-052.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/competency-gaps",
+      "login": false
+    },
+    {
+      "n": 53,
+      "title": "Buka menu Profil & Rekomendasi › Rekomendasi Untuk Saya",
+      "desc": "Pada sidebar kiri, buka grup \"Profil & Rekomendasi\" lalu klik \"Rekomendasi Untuk Saya\". Rekomendasi personal.",
+      "file": "m6-053.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/competency-gaps",
+      "login": false
+    },
+    {
+      "n": 54,
+      "title": "Rekomendasi mahasiswa",
+      "desc": "Rekomendasi MK, karier, topik TA, dan pembimbing beserta alasan (explainability).",
+      "file": "m6-054.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/student-recommendations",
+      "login": false
+    },
+    {
+      "n": 55,
+      "title": "Buka halaman login Panel Dosen (Dosen (PA, Pembimbing, Penguji))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/dosen/login pada address bar. Halaman login Panel Dosen akan tampil.",
+      "file": "m6-055.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 56,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dosen.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m6-056.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 57,
+      "title": "Beranda Panel Dosen setelah login",
+      "desc": "Login berhasil sebagai Dosen (PA, Pembimbing, Penguji). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m6-057.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": true
+    },
+    {
+      "n": 58,
+      "title": "Buka menu Perwalian (PA) › Rekomendasi Mahasiswa",
+      "desc": "Pada sidebar kiri, buka grup \"Perwalian (PA)\" lalu klik \"Rekomendasi Mahasiswa\". Bahan diskusi saat perwalian.",
+      "file": "m6-058.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 59,
+      "title": "Rekomendasi mahasiswa bimbingan",
+      "desc": "Dosen PA melihat rekomendasi mahasiswa yang dibimbing.",
+      "file": "m6-059.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/student-recommendations",
+      "login": false
+    },
+    {
+      "n": 60,
+      "title": "Buka halaman login Panel Pimpinan (LPM / Gugus Mutu)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m6-060.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 61,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: lpm.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m6-061.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 62,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai LPM / Gugus Mutu. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m6-062.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 63,
+      "title": "Buka menu Profiling Mahasiswa › Skor Profil Lulusan",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Mahasiswa\" lalu klik \"Skor Profil Lulusan\". Monitoring mutu: sebaran ketercapaian profil lulusan.",
+      "file": "m6-063.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 64,
+      "title": "Sebaran profil lulusan (LPM)",
+      "desc": "Data mutu untuk akreditasi (read-only).",
+      "file": "m6-064.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/mahasiswa-graduate-profile-scores",
+      "login": false
+    },
+    {
+      "n": 65,
+      "title": "Buka menu Profiling Mahasiswa › Capaian CPL",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Mahasiswa\" lalu klik \"Capaian CPL\". Capaian CPL seluruh mahasiswa.",
+      "file": "m6-065.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/mahasiswa-graduate-profile-scores",
+      "login": false
+    },
+    {
+      "n": 66,
+      "title": "Capaian CPL (LPM)",
+      "desc": "Rekap capaian CPL untuk evaluasi kurikulum.",
+      "file": "m6-066.png",
+      "role": "lpm",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/mahasiswa-cpl-scores",
+      "login": false
+    }
+  ],
+  "issues": []
+}

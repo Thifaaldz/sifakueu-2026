@@ -63,8 +63,7 @@ run('m5', meta, async (f) => {
   await f.shot('Rekomendasi pengampu', 'Kandidat diurutkan berdasar skor; status generated menunggu keputusan.', { fullPage: true });
   const row = f.page.locator('table tbody tr').filter({ has: f.page.locator('.fi-ta-actions button', { hasText: 'Accept' }) }).first();
   const rowText = (await row.innerText()).split('\n').filter(Boolean)[0];
-  await f.rowAction(rowText, 'Accept', 'Klik Accept pada kandidat teratas', 'KBK/Kaprodi menerima rekomendasi; justifikasi wajib bila skor di bawah threshold.', { modal: { justification: 'Kompetensi sesuai CPL mata kuliah.' } });
-  await f.shot('Rekomendasi diterima', 'Status rekomendasi accepted dan tersimpan di histori.');
+  await f.rowAction(rowText, 'Accept', 'Klik Accept pada kandidat teratas', 'KBK/Kaprodi menerima rekomendasi; justifikasi wajib bila skor di bawah threshold.', { modal: { justification: 'Kompetensi sesuai CPL mata kuliah.' }, result: ['Rekomendasi diterima', 'Status rekomendasi accepted dan tersimpan di histori.'] });
 
   // ---- Dekan: monitoring ----
   await f.as('dekan');

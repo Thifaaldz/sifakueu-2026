@@ -1,0 +1,626 @@
+{
+  "code": "M5",
+  "title": "Profiling Dosen & Rekomendasi Pengajaran",
+  "purpose": "Membangun profil kompetensi dosen (keahlian, pendidikan, sertifikasi, publikasi, pengalaman industri, riwayat mengajar, preferensi MK), menghitung beban dan matriks kesesuaian dosen–MK, menghasilkan rekomendasi dosen pengampu/pembimbing/penguji, serta mengelola jadwal konsultasi & ketersediaan dosen.",
+  "actors": [
+    "Dosen",
+    "Koordinator KBK",
+    "Admin Prodi",
+    "Dekan"
+  ],
+  "testCase": "Dr. Dosen FASILKOM menambah sertifikasi, publikasi, preferensi MK, dan jadwal konsultasi; KBK menghitung ulang rekomendasi pengampu MK IF101 dan menerima rekomendasi; Dekan memantau beban & kesesuaian dosen.",
+  "id": "m5",
+  "roles": [
+    "dosen",
+    "kbk",
+    "dekan",
+    "mahasiswa"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Dosen (Dosen (PA, Pembimbing, Penguji))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/dosen/login pada address bar. Halaman login Panel Dosen akan tampil.",
+      "file": "m5-001.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dosen.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m5-002.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Dosen setelah login",
+      "desc": "Login berhasil sebagai Dosen (PA, Pembimbing, Penguji). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m5-003.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu Profil Saya › Profil Dosen",
+      "desc": "Pada sidebar kiri, buka grup \"Profil Saya\" lalu klik \"Profil Dosen\". Ringkasan profil dosen.",
+      "file": "m5-004.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Profil dosen",
+      "desc": "Status profil, fokus keahlian, dan ringkasan pengalaman.",
+      "file": "m5-005.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-profils",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Buka menu Profil Saya › Keahlian",
+      "desc": "Pada sidebar kiri, buka grup \"Profil Saya\" lalu klik \"Keahlian\". Bidang keahlian dosen (terhubung Rumpun Ilmu & KBK).",
+      "file": "m5-006.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-profils",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Daftar keahlian",
+      "desc": "Keahlian menjadi dasar perhitungan kesesuaian dosen–MK.",
+      "file": "m5-007.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/keahlians",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Buka menu Profil Saya › Sertifikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Profil Saya\" lalu klik \"Sertifikasi\". Sertifikasi kompetensi dosen.",
+      "file": "m5-008.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/keahlians",
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah sertifikasi baru. Tombol berada di kanan atas halaman daftar.",
+      "file": "m5-009.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-sertifikasis",
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Dosen, Sertifikasi, Penerbit, Bidang, Nomor Sertifikat, Tanggal Terbit, Tanggal Berakhir, File. Field bertanda * wajib diisi.",
+      "file": "m5-010.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-sertifikasis/create",
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Isi data sertifikasi lalu klik Buat",
+      "desc": "Dosen otomatis terisi akun sendiri; status validasi diatur oleh Admin/KBK (bukan oleh dosen). Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m5-011.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-sertifikasis/create",
+      "fields": [
+        [
+          "Sertifikasi",
+          "AWS Certified Machine Learning 6567",
+          "Ketik"
+        ],
+        [
+          "Penerbit",
+          "Amazon Web Services",
+          "Ketik"
+        ],
+        [
+          "Bidang",
+          "Machine Learning",
+          "Ketik"
+        ],
+        [
+          "Nomor Sertifikat",
+          "AWS-MLS-6567",
+          "Ketik"
+        ],
+        [
+          "Tanggal Terbit",
+          "2026-03-10",
+          "Ketik"
+        ],
+        [
+          "Tanggal Berakhir",
+          "2029-03-10",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m5-012.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-sertifikasis/8/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 13,
+      "title": "Buka menu Profil Saya › Publikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Profil Saya\" lalu klik \"Publikasi\". Publikasi ilmiah dosen.",
+      "file": "m5-013.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-sertifikasis/8/edit",
+      "login": false
+    },
+    {
+      "n": 14,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah publikasi. Tombol berada di kanan atas halaman daftar.",
+      "file": "m5-014.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-publikasis",
+      "login": false
+    },
+    {
+      "n": 15,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Dosen, Judul, Tahun, Jenis, Jurnal/Penerbit, DOI/URL, Bidang, Kata Kunci, Sumber. Field bertanda * wajib diisi.",
+      "file": "m5-015.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-publikasis/create",
+      "login": false
+    },
+    {
+      "n": 16,
+      "title": "Isi data publikasi lalu klik Buat",
+      "desc": "Judul, tahun, jenis, jurnal, dan bidang. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m5-016.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-publikasis/create",
+      "fields": [
+        [
+          "Judul",
+          "Early Warning System Akademik Berbasis Gradient Boosting 6567",
+          "Ketik"
+        ],
+        [
+          "Tahun",
+          "2026",
+          "Ketik"
+        ],
+        [
+          "Jenis",
+          "Jurnal",
+          "Ketik"
+        ],
+        [
+          "Jurnal/Penerbit",
+          "Jurnal Teknologi Informasi (SINTA 2)",
+          "Ketik"
+        ],
+        [
+          "Bidang",
+          "Machine Learning",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 17,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m5-017.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-publikasis/8/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 18,
+      "title": "Buka menu Profil Saya › Preferensi Mata Kuliah",
+      "desc": "Pada sidebar kiri, buka grup \"Profil Saya\" lalu klik \"Preferensi Mata Kuliah\". Preferensi mata kuliah yang ingin diampu.",
+      "file": "m5-018.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-publikasis/8/edit",
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Daftar preferensi MK",
+      "desc": "Setiap kombinasi dosen–MK–semester hanya boleh satu (sistem menolak duplikat dengan pesan validasi).",
+      "file": "m5-019.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-preferensi-mks",
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Klik Edit pada preferensi Analisis dan Perancangan Sistem",
+      "desc": "Perbarui tingkat preferensi atau catatan. Klik tombol \"Edit\" pada baris \"Analisis dan Perancangan\" (kotak merah).",
+      "file": "m5-020.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-preferensi-mks",
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Form edit terbuka",
+      "desc": "Form berisi data saat ini. Ubah field yang diperlukan saja.",
+      "file": "m5-021.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-preferensi-mks/8/edit",
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Ubah catatan lalu klik Simpan perubahan",
+      "desc": "Preferensi dipakai sebagai salah satu bobot rekomendasi pengampu. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Simpan\" (kotak merah) di bagian bawah form.",
+      "file": "m5-022.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-preferensi-mks/8/edit",
+      "fields": [
+        [
+          "Catatan",
+          "Berpengalaman mengampu APS 3 tahun; siap mengampu kelas paralel.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 23,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m5-023.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-preferensi-mks/8/edit",
+      "notif": [
+        "Data berhasil disimpan"
+      ],
+      "login": false
+    },
+    {
+      "n": 24,
+      "title": "Buka menu Akademik › Jadwal Konsultasi",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"Jadwal Konsultasi\". Jadwal konsultasi/bimbingan dosen.",
+      "file": "m5-024.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/dosen-preferensi-mks/8/edit",
+      "login": false
+    },
+    {
+      "n": 25,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah slot konsultasi. Tombol berada di kanan atas halaman daftar.",
+      "file": "m5-025.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/jadwal-konsultasis",
+      "login": false
+    },
+    {
+      "n": 26,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Dosen, Hari, Mulai, Selesai, Ruang, Tipe, Aktif. Field bertanda * wajib diisi.",
+      "file": "m5-026.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/jadwal-konsultasis/create",
+      "login": false
+    },
+    {
+      "n": 27,
+      "title": "Isi hari, jam, ruang lalu klik Buat",
+      "desc": "Slot ini terlihat oleh mahasiswa dan dipakai cek ketersediaan sidang. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m5-027.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/jadwal-konsultasis/create",
+      "fields": [
+        [
+          "Hari",
+          "Kamis",
+          "Pilih"
+        ],
+        [
+          "Mulai",
+          "13:00",
+          "Ketik"
+        ],
+        [
+          "Selesai",
+          "15:00",
+          "Ketik"
+        ],
+        [
+          "Ruang",
+          "Ruang Dosen 2.67",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 28,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m5-028.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/jadwal-konsultasis/7/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Buka menu Akademik › Beban Dosen",
+      "desc": "Pada sidebar kiri, buka grup \"Akademik\" lalu klik \"Beban Dosen\". Beban mengajar, membimbing, dan menguji.",
+      "file": "m5-029.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/jadwal-konsultasis/7/edit",
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Beban dosen",
+      "desc": "Total SKS dan jumlah bimbingan/penguji per semester.",
+      "file": "m5-030.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/beban-dosens",
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Buka halaman login Panel Pimpinan (Koordinator KBK)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m5-031.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 32,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: kbk.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m5-032.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 33,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai Koordinator KBK. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m5-033.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 34,
+      "title": "Buka menu Data Master › Mata Kuliah",
+      "desc": "Pada sidebar kiri, buka grup \"Data Master\" lalu klik \"Mata Kuliah\". Rekomendasi pengampu dihitung per mata kuliah.",
+      "file": "m5-034.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 35,
+      "title": "Klik Hitung rekomendasi pada IF101",
+      "desc": "Sistem menilai setiap dosen berdasarkan keahlian, pendidikan, sertifikasi, publikasi, riwayat mengajar, preferensi, dan beban. Cari baris \"IF101\" pada tabel, lalu klik tombol \"Hitung rekomendasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m5-035.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/mata-kuliahs",
+      "login": false
+    },
+    {
+      "n": 36,
+      "title": "Hasil: Hitung rekomendasi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m5-036.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/mata-kuliahs",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 37,
+      "title": "Buka menu Profiling Dosen › Matriks Kesesuaian",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Dosen\" lalu klik \"Matriks Kesesuaian\". Skor kesesuaian dosen–MK.",
+      "file": "m5-037.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/mata-kuliahs",
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Matriks kesesuaian dosen–MK",
+      "desc": "Skor tiap komponen dan skor total.",
+      "file": "m5-038.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/matriks-kesesuaians",
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Buka menu Profiling Dosen › Rekomendasi Pengampu",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Dosen\" lalu klik \"Rekomendasi Pengampu\". Daftar kandidat pengampu per MK beserta peringkat.",
+      "file": "m5-039.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/matriks-kesesuaians",
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "Rekomendasi pengampu",
+      "desc": "Kandidat diurutkan berdasar skor; status generated menunggu keputusan.",
+      "file": "m5-040.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/rekomendasi-pengampus",
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Klik Accept pada kandidat teratas",
+      "desc": "KBK/Kaprodi menerima rekomendasi; justifikasi wajib bila skor di bawah threshold. Cari baris \"4\" pada tabel, lalu klik tombol \"Accept\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m5-041.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/rekomendasi-pengampus",
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Dialog konfirmasi \"Accept\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m5-042.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/rekomendasi-pengampus",
+      "fields": [
+        [
+          "Justifikasi",
+          "Kompetensi sesuai CPL mata kuliah.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "Rekomendasi diterima",
+      "desc": "Status rekomendasi accepted dan tersimpan di histori.",
+      "file": "m5-043.png",
+      "role": "kbk",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/rekomendasi-pengampus",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Buka halaman login Panel Pimpinan (Dekan)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m5-044.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 45,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dekan.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m5-045.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 46,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai Dekan. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m5-046.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 47,
+      "title": "Buka menu Profiling Dosen › Peta Beban Dosen",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Dosen\" lalu klik \"Peta Beban Dosen\". Peta beban dosen fakultas (read-only).",
+      "file": "m5-047.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 48,
+      "title": "Peta beban dosen",
+      "desc": "Dekan memantau distribusi beban.",
+      "file": "m5-048.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/beban-dosens",
+      "login": false
+    },
+    {
+      "n": 49,
+      "title": "Buka menu Profiling Dosen › Matriks Kesesuaian",
+      "desc": "Pada sidebar kiri, buka grup \"Profiling Dosen\" lalu klik \"Matriks Kesesuaian\". Kesesuaian keahlian dosen dengan mata kuliah (read-only).",
+      "file": "m5-049.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/beban-dosens",
+      "login": false
+    },
+    {
+      "n": 50,
+      "title": "Matriks kesesuaian (Dekan)",
+      "desc": "Dekan memantau kecocokan dosen–MK untuk perencanaan SDM.",
+      "file": "m5-050.png",
+      "role": "dekan",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/matriks-kesesuaians",
+      "login": false
+    },
+    {
+      "n": 51,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m5-051.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 52,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m5-052.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 53,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m5-053.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 54,
+      "title": "Buka menu Dokumen TA › Jadwal Konsultasi Dosen",
+      "desc": "Pada sidebar kiri, buka grup \"Dokumen TA\" lalu klik \"Jadwal Konsultasi Dosen\". Kembali ke halaman daftar menu ini.",
+      "file": "m5-054.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 55,
+      "title": "Mahasiswa melihat jadwal konsultasi dosen",
+      "desc": "Mahasiswa dapat melihat slot konsultasi dosen pembimbing/PA.",
+      "file": "m5-055.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/jadwal-konsultasis",
+      "login": false
+    }
+  ],
+  "issues": []
+}

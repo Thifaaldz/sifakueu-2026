@@ -1,0 +1,458 @@
+{
+  "code": "M3",
+  "title": "Monitoring & Alert Akademik",
+  "purpose": "Memantau kondisi akademik mahasiswa secara otomatis (KRS, SKS, IPK, progres TA, Sempro/Sidang, revisi, CPL/PLO), mengklasifikasikan risiko Hijau/Kuning/Merah, membangkitkan alert, serta mencatat acknowledgement, tindak lanjut, eskalasi, dan penyelesaian.",
+  "actors": [
+    "Admin Prodi",
+    "Mahasiswa",
+    "Dosen PA",
+    "Kaprodi"
+  ],
+  "testCase": "Admin Prodi menjalankan evaluasi untuk Mahasiswa FASILKOM (NIM 2026001001). Alert \"Progress SKS tertinggal\" dan \"Belum Sempro\" muncul, mahasiswa melakukan acknowledge, Dosen PA memberi konseling dan mengeskalasi ke Kaprodi, Kaprodi menyelesaikan alert.",
+  "id": "m3",
+  "roles": [
+    "admin_prodi",
+    "mahasiswa",
+    "dosen",
+    "kaprodi"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Admin (Admin Prodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m3-001.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.prodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m3-002.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Prodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m3-003.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Beranda Admin Prodi (ringkasan risiko)",
+      "desc": "Widget ringkasan risiko monitoring tampil di dashboard.",
+      "file": "m3-004.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Buka menu Monitoring › Aturan Monitoring",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Aturan Monitoring\". Daftar aturan monitoring yang aktif.",
+      "file": "m3-005.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Daftar rule monitoring",
+      "desc": "Contoh rule: KRS belum final, Progress SKS tertinggal, IPK rendah, Progress TA rendah, Belum Sempro/Sidang TA, Revisi overdue, Gap CPL/PLO — lengkap dengan severity.",
+      "file": "m3-006.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/monitoring-rules",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Buka menu Data Master › Mahasiswa",
+      "desc": "Pada sidebar kiri, buka grup \"Data Master\" lalu klik \"Mahasiswa\". Evaluasi dapat dijalankan per mahasiswa (scheduler juga menjalankannya otomatis).",
+      "file": "m3-007.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/monitoring-rules",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Klik Evaluasi alert pada mahasiswa",
+      "desc": "Sistem menghitung semua indikator, menyimpan snapshot, lalu membuat/memperbarui alert. Cari baris \"2026001001\" pada tabel, lalu klik tombol \"Evaluasi alert\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m3-008.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/mahasiswas",
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Notifikasi hasil evaluasi",
+      "desc": "Jumlah alert aktif hasil evaluasi ditampilkan.",
+      "file": "m3-009.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/mahasiswas",
+      "notif": [
+        "2 alert aktif dievaluasi"
+      ],
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Buka menu Monitoring › Snapshot Evaluasi",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Snapshot Evaluasi\". Snapshot kondisi akademik per evaluasi.",
+      "file": "m3-010.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/mahasiswas",
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Snapshot monitoring",
+      "desc": "Tingkat risiko (green/yellow/red) dan skor per mahasiswa.",
+      "file": "m3-011.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/monitoring-snapshots",
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Buka menu Monitoring › Hasil Indikator",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Hasil Indikator\". Hasil per indikator.",
+      "file": "m3-012.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/monitoring-snapshots",
+      "login": false
+    },
+    {
+      "n": 13,
+      "title": "Hasil indikator",
+      "desc": "Setiap rule menghasilkan status indikator beserta nilai aktual vs ambang.",
+      "file": "m3-013.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/monitoring-indicator-results",
+      "login": false
+    },
+    {
+      "n": 14,
+      "title": "Buka menu Monitoring › Alert Akademik",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Alert Akademik\". Daftar alert aktif.",
+      "file": "m3-014.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/monitoring-indicator-results",
+      "login": false
+    },
+    {
+      "n": 15,
+      "title": "Daftar alert",
+      "desc": "Alert tampil dengan severity, status, dan mahasiswa terkait.",
+      "file": "m3-015.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/alerts",
+      "login": false
+    },
+    {
+      "n": 16,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m3-016.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 17,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m3-017.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 18,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m3-018.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 19,
+      "title": "Buka menu Monitoring › Peringatan Akademik",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Peringatan Akademik\". Mahasiswa hanya melihat alert miliknya sendiri.",
+      "file": "m3-019.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Klik Acknowledge",
+      "desc": "Mahasiswa menandai alert sudah dibaca. Cari baris \"Progress SKS\" pada tabel, lalu klik tombol \"Acknowledge\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m3-020.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/alerts",
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Status alert: acknowledged",
+      "desc": "Dosen PA dapat melihat bahwa mahasiswa sudah membaca peringatan.",
+      "file": "m3-021.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/alerts",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Buka halaman login Panel Dosen (Dosen (PA, Pembimbing, Penguji))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/dosen/login pada address bar. Halaman login Panel Dosen akan tampil.",
+      "file": "m3-022.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 23,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dosen.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m3-023.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 24,
+      "title": "Beranda Panel Dosen setelah login",
+      "desc": "Login berhasil sebagai Dosen (PA, Pembimbing, Penguji). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m3-024.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": true
+    },
+    {
+      "n": 25,
+      "title": "Buka menu Perwalian (PA) › Alert Mahasiswa PA",
+      "desc": "Pada sidebar kiri, buka grup \"Perwalian (PA)\" lalu klik \"Alert Mahasiswa PA\". Alert mahasiswa bimbingan akademik.",
+      "file": "m3-025.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 26,
+      "title": "Klik Tindak lanjut pada alert \"Progress SKS tertinggal\"",
+      "desc": "Catat tindakan yang dilakukan terhadap mahasiswa: jenis (konseling/reminder/koordinasi), catatan, tanggal aksi berikutnya. Cari baris \"Progress SKS\" pada tabel, lalu klik tombol \"Tindak lanjut\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m3-026.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "login": false
+    },
+    {
+      "n": 27,
+      "title": "Dialog konfirmasi \"Tindak lanjut\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m3-027.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "fields": [
+        [
+          "Jenis",
+          "Konseling akademik",
+          "Pilih"
+        ],
+        [
+          "Catatan",
+          "Konseling: rencana ambil 21 SKS semester depan + semester pendek.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 28,
+      "title": "Hasil: Tindak lanjut",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m3-028.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Klik Eskalasi pada alert \"Belum Sempro\"",
+      "desc": "Alert yang butuh keputusan pimpinan dieskalasi: pilih tujuan (Kaprodi) dan alasan. Cari baris \"Belum Sempro\" pada tabel, lalu klik tombol \"Eskalasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m3-029.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Dialog konfirmasi \"Eskalasi\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m3-030.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "fields": [
+        [
+          "Tujuan",
+          "Kaprodi",
+          "Pilih"
+        ],
+        [
+          "Alasan",
+          "Mahasiswa semester 8 belum Sempro, perlu keputusan Kaprodi.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Alert tereskalasi",
+      "desc": "Status alert menjadi escalated.",
+      "file": "m3-031.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 32,
+      "title": "Buka menu Perwalian (PA) › Riwayat Tindak Lanjut",
+      "desc": "Pada sidebar kiri, buka grup \"Perwalian (PA)\" lalu klik \"Riwayat Tindak Lanjut\". Riwayat tindak lanjut.",
+      "file": "m3-032.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alerts",
+      "login": false
+    },
+    {
+      "n": 33,
+      "title": "Riwayat tindak lanjut",
+      "desc": "Setiap tindak lanjut tercatat dengan jenis, catatan, dan pelaku.",
+      "file": "m3-033.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/alert-followups",
+      "login": false
+    },
+    {
+      "n": 34,
+      "title": "Buka halaman login Panel Pimpinan (Kaprodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m3-034.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 35,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: kaprodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m3-035.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 36,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai Kaprodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m3-036.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 37,
+      "title": "Beranda Kaprodi",
+      "desc": "Ringkasan risiko prodi pada panel pimpinan.",
+      "file": "m3-037.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Buka menu Monitoring › Eskalasi Masuk",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Eskalasi Masuk\". Daftar eskalasi yang ditujukan ke Kaprodi.",
+      "file": "m3-038.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Daftar eskalasi",
+      "desc": "Eskalasi berisi alasan, asal role, dan tujuan role.",
+      "file": "m3-039.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/alert-escalations",
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "Buka menu Monitoring › Alert Mahasiswa",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Alert Mahasiswa\". Kaprodi dapat menyelesaikan alert.",
+      "file": "m3-040.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/alert-escalations",
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Klik Resolve",
+      "desc": "Alert ditutup setelah tindak lanjut dinilai cukup. Cari baris \"Progress SKS\" pada tabel, lalu klik tombol \"Resolve\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m3-041.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/alerts",
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Alert resolved",
+      "desc": "Status alert menjadi resolved; histori tetap tersimpan.",
+      "file": "m3-042.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/alerts",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "Beralih ke akun Mahasiswa",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m3-043.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Buka menu Monitoring › Peringatan Akademik",
+      "desc": "Pada sidebar kiri, buka grup \"Monitoring\" lalu klik \"Peringatan Akademik\". Kembali ke halaman daftar menu ini.",
+      "file": "m3-044.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 45,
+      "title": "Mahasiswa melihat status alert terbaru",
+      "desc": "Satu alert resolved, satu alert escalated.",
+      "file": "m3-045.png",
+      "role": "mahasiswa",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/alerts",
+      "login": false
+    }
+  ],
+  "issues": []
+}

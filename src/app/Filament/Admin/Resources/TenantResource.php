@@ -52,6 +52,7 @@ class TenantResource extends Resource
                         ->required()
                         ->default('active')
                         ->options([
+                            'pending' => 'Menunggu verifikasi',
                             'active' => 'Aktif',
                             'inactive' => 'Tidak aktif',
                             'suspended' => 'Ditangguhkan',
@@ -97,6 +98,7 @@ class TenantResource extends Resource
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'active' => 'success',
+                        'pending' => 'warning',
                         'suspended' => 'danger',
                         default => 'gray',
                     }),
@@ -105,18 +107,95 @@ class TenantResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
+                        'pending' => 'Menunggu verifikasi',
                         'active' => 'Aktif',
                         'inactive' => 'Tidak aktif',
                         'suspended' => 'Ditangguhkan',
                     ]),
             ])
             ->actions([
+                Tables\Actions\Action::make('approveRegistration')
+                    ->label('Setujui')
+                    ->icon('heroicon-o-check-badge')
+                    ->color('success')
+                    ->visible(fn (Tenant $record) => $record->status === 'pending')
+                    ->modalHeading(fn (Tenant $record) => 'Setujui pendaftaran ' . $record->name)
+                    ->modalDescription(fn (Tenant $record) => collect($record->settings['registration'] ?? [])
+                        ->only(['institution', 'contact_position', 'contact_phone', 'notes'])
+                        ->filter()
+                        ->implode(' · '))
+                    ->fillForm(fn (Tenant $record) => [
+                        'name' => $record->settings['registration']['contact_name'] ?? null,
+                        'email' => $record->settings['registration']['contact_email'] ?? null,
+                        'password' => \Illuminate\Support\Str::password(12, symbols: false),
+                    ])
+                    ->form([
+                        Forms\Components\TextInput::make('name')
+                            ->label('Nama admin')
+                            ->required()
+                            ->maxLength(255),
+                        Forms\Components\TextInput::make('email')
+                            ->label('Email admin')
+                            ->email()
+                            ->required()
+                            ->maxLength(255),
+                        Forms\Components\TextInput::make('password')
+                            ->label('Password awal')
+                            ->helperText('Sampaikan ke penanggung jawab fakultas.')
+                            ->password()
+                            ->revealable()
+                            ->required(),
+                    ])
+                    ->action(function (Tenant $record, array $data) {
+                        $service = app(TenantProvisioningService::class);
+                        $service->provisionDatabase($record);
+                        $service->createTenantAdmin($record, $data);
+
+                        $record->update([
+                            'status' => 'active',
+                            'created_by' => auth()->id(),
+                            'provisioned_at' => now(),
+                        ]);
+
+                        \App\Models\TenantAuditLog::create([
+                            'tenant_id' => $record->id,
+                            'actor_id' => auth()->id(),
+                            'action' => 'tenant.registration_approved',
+                            'description' => 'Pendaftaran fakultas ' . $record->name . ' disetujui dan diprovisioning.',
+                            'properties' => ['admin_email' => $data['email'], 'subdomain' => $record->subdomain],
+                        ]);
+
+                        Notification::make()
+                            ->title('Fakultas aktif')
+                            ->body($record->subdomain . ' · login: ' . $data['email'])
+                            ->success()
+                            ->send();
+                    }),
+                Tables\Actions\Action::make('rejectRegistration')
+                    ->label('Tolak')
+                    ->icon('heroicon-o-x-circle')
+                    ->color('danger')
+                    ->visible(fn (Tenant $record) => $record->status === 'pending')
+                    ->requiresConfirmation()
+                    ->modalDescription('Data pendaftaran dihapus sehingga kode dan subdomain bisa dipakai lagi.')
+                    ->action(function (Tenant $record) {
+                        \App\Models\TenantAuditLog::create([
+                            'actor_id' => auth()->id(),
+                            'action' => 'tenant.registration_rejected',
+                            'description' => 'Pendaftaran fakultas ' . $record->name . ' ditolak.',
+                            'properties' => ['code' => $record->code, 'slug' => $record->slug] + ($record->settings['registration'] ?? []),
+                        ]);
+
+                        $record->delete();
+                    }),
                 Tables\Actions\Action::make('openLocal')
                     ->label('Buka lokal')
                     ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->visible(fn (Tenant $record) => $record->status !== 'pending')
                     ->url(fn (Tenant $record) => 'https://' . $record->subdomain . '/admin')
                     ->openUrlInNewTab(),
                 Tables\Actions\Action::make('createAdmin')
+                    ->visible(fn (Tenant $record) => $record->status !== 'pending')
                     ->label('Buat admin')
                     ->icon('heroicon-o-user-plus')
                     ->color('info')
@@ -148,6 +227,7 @@ class TenantResource extends Resource
                             ->send();
                     }),
                 Tables\Actions\Action::make('provisionDatabase')
+                    ->visible(fn (Tenant $record) => $record->status !== 'pending')
                     ->label('Provision DB')
                     ->icon('heroicon-o-circle-stack')
                     ->color('warning')
@@ -165,7 +245,7 @@ class TenantResource extends Resource
                     ->label('Aktifkan')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->visible(fn (Tenant $record) => $record->status !== 'active')
+                    ->visible(fn (Tenant $record) => ! in_array($record->status, ['active', 'pending'], true))
                     ->action(fn (Tenant $record) => $record->update(['status' => 'active'])),
                 Tables\Actions\Action::make('suspend')
                     ->label('Nonaktifkan')

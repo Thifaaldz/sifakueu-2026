@@ -1,0 +1,1320 @@
+{
+  "code": "M1",
+  "title": "Sidang Sempro & Tugas Akhir",
+  "purpose": "Mengelola pendaftaran Seminar Proposal (SEMPRO) dan Sidang TA mulai dari pengecekan syarat, verifikasi, plotting penguji, penjadwalan, penilaian, keputusan, revisi, hingga berita acara.",
+  "actors": [
+    "Mahasiswa",
+    "Admin Prodi",
+    "Dosen Penguji",
+    "Kaprodi"
+  ],
+  "testCase": "Mahasiswa Rina Demo QA (NIM 2026001002) mendaftar SEMPRO, diverifikasi Admin Prodi, diuji oleh Dr. Dosen FASILKOM, lalu hasil dan berita acara diterbitkan.",
+  "id": "m1",
+  "roles": [
+    "mahasiswa_demo",
+    "admin_prodi",
+    "dosen",
+    "kaprodi"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Buka halaman login Panel Mahasiswa (Mahasiswa (Rina Demo QA))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/mahasiswa/login pada address bar. Halaman login Panel Mahasiswa akan tampil.",
+      "file": "m1-001.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 2,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: mahasiswa.demo@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m1-002.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "login": true
+    },
+    {
+      "n": 3,
+      "title": "Beranda Panel Mahasiswa setelah login",
+      "desc": "Login berhasil sebagai Mahasiswa (Rina Demo QA). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m1-003.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": true
+    },
+    {
+      "n": 4,
+      "title": "Buka menu Sidang › Persyaratan Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Persyaratan Sidang\". Mahasiswa dapat melihat daftar persyaratan setiap jenis sidang sebelum mendaftar.",
+      "file": "m1-004.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 5,
+      "title": "Daftar persyaratan SEMPRO & Sidang TA",
+      "desc": "Syarat sistem (mahasiswa aktif, minimal SKS, pembimbing valid, kesiapan dokumen TA) dicek otomatis; syarat manual (BERKAS_ADMIN) diverifikasi admin.",
+      "file": "m1-005.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-requirements",
+      "login": false
+    },
+    {
+      "n": 6,
+      "title": "Buka menu Sidang › Pendaftaran Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran Sidang\". Halaman pendaftaran sidang milik mahasiswa.",
+      "file": "m1-006.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-requirements",
+      "login": false
+    },
+    {
+      "n": 7,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Klik tombol New untuk membuat pendaftaran baru. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-007.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 8,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Type, Mahasiswa, Tugas akhir, Semester, Tahun akademik, Registration number, Catatan perbaikan. Field bertanda * wajib diisi.",
+      "file": "m1-008.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations/create",
+      "login": false
+    },
+    {
+      "n": 9,
+      "title": "Isi form pendaftaran lalu klik Buat",
+      "desc": "Pilih Jenis Sidang = Seminar Proposal, Tugas Akhir, Semester dan Tahun Akademik. Field mahasiswa terisi otomatis sesuai akun login. Status awal Draft. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-009.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations/create",
+      "fields": [
+        [
+          "Type",
+          "Seminar Proposal",
+          "Pilih"
+        ],
+        [
+          "Tugas akhir",
+          "Prediksi Risiko Akademik Mahasiswa Menggunakan Machine Learning",
+          "Pilih"
+        ],
+        [
+          "Semester",
+          "2026-GANJIL",
+          "Pilih"
+        ],
+        [
+          "Tahun akademik",
+          "2026/2027",
+          "Pilih"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 10,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-010.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations/11/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 11,
+      "title": "Buka menu Sidang › Pendaftaran Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran Sidang\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-011.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations/11/edit",
+      "login": false
+    },
+    {
+      "n": 12,
+      "title": "Pendaftaran tersimpan (status draft)",
+      "desc": "Nomor pendaftaran dibuat otomatis (SIDANG-YYYYMMDD-xxxxxx). Sistem langsung menjalankan validasi syarat otomatis.",
+      "file": "m1-012.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 13,
+      "title": "Klik Submit untuk mengajukan pendaftaran",
+      "desc": "Submit hanya bisa dilakukan jika semua syarat wajib otomatis sudah valid. Cari baris \"Rina Demo QA\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-013.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 14,
+      "title": "Status menjadi submitted",
+      "desc": "Pendaftaran sudah diajukan dan menunggu verifikasi Admin Prodi.",
+      "file": "m1-014.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 15,
+      "title": "Buka halaman login Panel Admin (Admin Prodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/admin/login pada address bar. Halaman login Panel Admin akan tampil.",
+      "file": "m1-015.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 16,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: admin.prodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m1-016.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "login": true
+    },
+    {
+      "n": 17,
+      "title": "Beranda Panel Admin setelah login",
+      "desc": "Login berhasil sebagai Admin Prodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m1-017.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": true
+    },
+    {
+      "n": 18,
+      "title": "Buka menu Sidang › Pendaftaran & Verifikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran & Verifikasi\". Admin Prodi melihat semua pendaftaran sidang di prodinya.",
+      "file": "m1-018.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 19,
+      "title": "Verifikasi berkas manual (Waive Manual)",
+      "desc": "Syarat manual BERKAS_ADMIN ditandai sudah diperiksa dengan catatan. Cari baris \"Rina Demo QA\" pada tabel, lalu klik tombol \"Waive Manual\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-019.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 20,
+      "title": "Dialog konfirmasi \"Waive Manual\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m1-020.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "fields": [
+        [
+          "note",
+          "Berkas administrasi fisik sudah diperiksa TU.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 21,
+      "title": "Hasil: Waive Manual",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-021.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 22,
+      "title": "Klik Verifikasi pendaftaran",
+      "desc": "Jika semua syarat valid/waived, status berubah menjadi ready_for_plotting. Cari baris \"Rina Demo QA\" pada tabel, lalu klik tombol \"Verifikasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-022.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 23,
+      "title": "Dialog konfirmasi \"Verifikasi\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m1-023.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "fields": [
+        [
+          "note",
+          "Syarat lengkap, lanjut plotting penguji.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 24,
+      "title": "Status ready_for_plotting",
+      "desc": "Pendaftaran terverifikasi dan siap diplot penguji.",
+      "file": "m1-024.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 25,
+      "title": "Lihat rekomendasi penguji (integrasi M5)",
+      "desc": "Sistem menampilkan kandidat penguji berdasarkan kecocokan keahlian dan beban dosen. Cari baris \"Rina Demo QA\" pada tabel, lalu klik tombol \"Rekomendasi Penguji\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-025.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 26,
+      "title": "Notifikasi top kandidat penguji",
+      "desc": "Notifikasi menampilkan nama dosen dan skor kecocokan.",
+      "file": "m1-026.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "notif": [
+        "Top kandidat penguji Koordinator KBK Sistem Informasi (70) Kepala Laboratorium Komputasi (70) Dr. Dosen FASILKOM (70)"
+      ],
+      "login": false
+    },
+    {
+      "n": 27,
+      "title": "Buka menu Sidang › Plotting Penguji",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Plotting Penguji\". Tempat menetapkan pembimbing/penguji untuk pendaftaran sidang.",
+      "file": "m1-027.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 28,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah penugasan penguji. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-028.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments",
+      "login": false
+    },
+    {
+      "n": 29,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Registration, Dosen, Role, Status, Justification. Field bertanda * wajib diisi.",
+      "file": "m1-029.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments/create",
+      "login": false
+    },
+    {
+      "n": 30,
+      "title": "Isi penugasan Penguji 1 lalu klik Buat",
+      "desc": "Pilih nomor pendaftaran, dosen penguji, peran Penguji 1, dan justifikasi. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-030.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments/create",
+      "fields": [
+        [
+          "Registration",
+          "SIDANG-20261013-920CD5",
+          "Pilih"
+        ],
+        [
+          "Dosen",
+          "Dr. Dosen FASILKOM",
+          "Pilih"
+        ],
+        [
+          "Role",
+          "Penguji 1",
+          "Pilih"
+        ],
+        [
+          "Justification",
+          "Keahlian sesuai topik machine learning (rekomendasi M5).",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 31,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-031.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments/13/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 32,
+      "title": "Buka menu Sidang › Plotting Penguji",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Plotting Penguji\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-032.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments/13/edit",
+      "login": false
+    },
+    {
+      "n": 33,
+      "title": "Klik Set Assignment",
+      "desc": "Sistem memvalidasi dosen aktif & bukan pembimbing, lalu menetapkan penugasan. Cari baris \"SIDANG-20261013-920CD5 / Dr. Dosen FASILKOM\" pada tabel, lalu klik tombol \"Set Assignment\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-033.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments",
+      "login": false
+    },
+    {
+      "n": 34,
+      "title": "Penugasan penguji tersimpan",
+      "desc": "Dosen penguji tercatat pada pendaftaran sidang.",
+      "file": "m1-034.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 35,
+      "title": "Buka menu Sidang › Jadwal Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Jadwal Sidang\". Penjadwalan sidang (tanggal, jam, ruang, mode).",
+      "file": "m1-035.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-assignments",
+      "login": false
+    },
+    {
+      "n": 36,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Buat jadwal sidang baru. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-036.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 37,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Registration, Tanggal, Jam mulai, Jam selesai, Ruangan, Meeting url, Mode, Status. Field bertanda * wajib diisi.",
+      "file": "m1-037.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/create",
+      "login": false
+    },
+    {
+      "n": 38,
+      "title": "Isi jadwal lalu klik Buat",
+      "desc": "Tanggal 2026-10-19 (Senin), 09:00–10:30, Ruang Kuliah 301, mode Onsite. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-038.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/create",
+      "fields": [
+        [
+          "Registration",
+          "SIDANG-20261013-920CD5",
+          "Pilih"
+        ],
+        [
+          "Tanggal",
+          "2026-10-19",
+          "Ketik"
+        ],
+        [
+          "Jam mulai",
+          "09:00",
+          "Ketik"
+        ],
+        [
+          "Jam selesai",
+          "10:30",
+          "Ketik"
+        ],
+        [
+          "Ruangan",
+          "Ruang Kuliah 301",
+          "Pilih"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 39,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-039.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/11/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 40,
+      "title": "Buka menu Sidang › Jadwal Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Jadwal Sidang\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-040.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/11/edit",
+      "login": false
+    },
+    {
+      "n": 41,
+      "title": "Klik Finalisasi jadwal",
+      "desc": "Sistem mengecek bentrok ruang, penguji, dan jadwal kuliah dosen (M4) sebelum jadwal dikunci. Cari baris \"SIDANG-20261013-920CD5\" pada tabel, lalu klik tombol \"Finalisasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-041.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 42,
+      "title": "Sistem mendeteksi bentrok jadwal",
+      "desc": "Hari Senin 09:00 dosen penguji sedang mengajar (jadwal kuliah M4), sehingga status jadwal menjadi conflict dan muncul notifikasi merah.",
+      "file": "m1-042.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "notif": [
+        "Proses tidak dapat dilanjutkan Jadwal belum dapat difinalkan karena masih ada konflik."
+      ],
+      "login": false
+    },
+    {
+      "n": 43,
+      "title": "Klik Edit untuk menjadwalkan ulang",
+      "desc": "Ubah tanggal ke hari yang tidak bentrok. Klik tombol \"Edit\" pada baris \"SIDANG-20261013-920CD5\" (kotak merah).",
+      "file": "m1-043.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 44,
+      "title": "Form edit terbuka",
+      "desc": "Form berisi data saat ini. Ubah field yang diperlukan saja.",
+      "file": "m1-044.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/11/edit",
+      "login": false
+    },
+    {
+      "n": 45,
+      "title": "Ganti tanggal lalu klik Simpan perubahan",
+      "desc": "Tanggal diganti menjadi 2026-10-23 (Jumat). Setelah semua field terisi seperti tabel di bawah, klik tombol \"Simpan\" (kotak merah) di bagian bawah form.",
+      "file": "m1-045.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/11/edit",
+      "fields": [
+        [
+          "Tanggal",
+          "2026-10-23",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 46,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-046.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/11/edit",
+      "notif": [
+        "Data berhasil disimpan"
+      ],
+      "login": false
+    },
+    {
+      "n": 47,
+      "title": "Buka menu Sidang › Jadwal Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Jadwal Sidang\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-047.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules/11/edit",
+      "login": false
+    },
+    {
+      "n": 48,
+      "title": "Klik Finalisasi lagi",
+      "desc": "Tidak ada bentrok: status jadwal menjadi final dan pendaftaran menjadi scheduled. Cari baris \"SIDANG-20261013-920CD5\" pada tabel, lalu klik tombol \"Finalisasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-048.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 49,
+      "title": "Hasil: Finalisasi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-049.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 50,
+      "title": "Hari H: klik Mulai",
+      "desc": "Menandai sidang sedang berlangsung (in_progress). Cari baris \"SIDANG-20261013-920CD5\" pada tabel, lalu klik tombol \"Mulai\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-050.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 51,
+      "title": "Sidang berlangsung",
+      "desc": "Status jadwal in_progress.",
+      "file": "m1-051.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 52,
+      "title": "Buka halaman login Panel Dosen (Dosen (PA, Pembimbing, Penguji))",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/dosen/login pada address bar. Halaman login Panel Dosen akan tampil.",
+      "file": "m1-052.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 53,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: dosen.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m1-053.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "login": true
+    },
+    {
+      "n": 54,
+      "title": "Beranda Panel Dosen setelah login",
+      "desc": "Login berhasil sebagai Dosen (PA, Pembimbing, Penguji). Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m1-054.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": true
+    },
+    {
+      "n": 55,
+      "title": "Buka menu Sidang & Pengujian › Jadwal Menguji",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Jadwal Menguji\". Daftar jadwal sidang di mana dosen menjadi penguji.",
+      "file": "m1-055.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 56,
+      "title": "Jadwal menguji",
+      "desc": "Jadwal sidang mahasiswa yang diuji tampil di sini.",
+      "file": "m1-056.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 57,
+      "title": "Buka menu Sidang & Pengujian › Penilaian Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Penilaian Sidang\". Input nilai per rubrik.",
+      "file": "m1-057.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 58,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah nilai rubrik. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-058.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 59,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Registration, Examiner, Rubric, Score, Note. Field bertanda * wajib diisi.",
+      "file": "m1-059.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/create",
+      "login": false
+    },
+    {
+      "n": 60,
+      "title": "Isi nilai rubrik Penguasaan Materi lalu klik Buat",
+      "desc": "Penguji terisi otomatis sesuai akun dosen. Nilai 0–100. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-060.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/create",
+      "fields": [
+        [
+          "Registration",
+          "SIDANG-20261013-920CD5",
+          "Pilih"
+        ],
+        [
+          "Rubric",
+          "Penguasaan Materi",
+          "Pilih"
+        ],
+        [
+          "Score",
+          "85",
+          "Ketik"
+        ],
+        [
+          "Note",
+          "Catatan Penguasaan Materi: baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 61,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-061.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/29/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 62,
+      "title": "Buka menu Sidang & Pengujian › Penilaian Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Penilaian Sidang\". Input nilai per rubrik.",
+      "file": "m1-062.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/29/edit",
+      "login": false
+    },
+    {
+      "n": 63,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah nilai rubrik. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-063.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 64,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Registration, Examiner, Rubric, Score, Note. Field bertanda * wajib diisi.",
+      "file": "m1-064.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/create",
+      "login": false
+    },
+    {
+      "n": 65,
+      "title": "Isi nilai rubrik Metodologi lalu klik Buat",
+      "desc": "Penguji terisi otomatis sesuai akun dosen. Nilai 0–100. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-065.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/create",
+      "fields": [
+        [
+          "Registration",
+          "SIDANG-20261013-920CD5",
+          "Pilih"
+        ],
+        [
+          "Rubric",
+          "Metodologi",
+          "Pilih"
+        ],
+        [
+          "Score",
+          "80",
+          "Ketik"
+        ],
+        [
+          "Note",
+          "Catatan Metodologi: baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 66,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-066.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/30/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 67,
+      "title": "Buka menu Sidang & Pengujian › Penilaian Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Penilaian Sidang\". Input nilai per rubrik.",
+      "file": "m1-067.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/30/edit",
+      "login": false
+    },
+    {
+      "n": 68,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah nilai rubrik. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-068.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 69,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Registration, Examiner, Rubric, Score, Note. Field bertanda * wajib diisi.",
+      "file": "m1-069.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/create",
+      "login": false
+    },
+    {
+      "n": 70,
+      "title": "Isi nilai rubrik Presentasi lalu klik Buat",
+      "desc": "Penguji terisi otomatis sesuai akun dosen. Nilai 0–100. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-070.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/create",
+      "fields": [
+        [
+          "Registration",
+          "SIDANG-20261013-920CD5",
+          "Pilih"
+        ],
+        [
+          "Rubric",
+          "Presentasi",
+          "Pilih"
+        ],
+        [
+          "Score",
+          "88",
+          "Ketik"
+        ],
+        [
+          "Note",
+          "Catatan Presentasi: baik.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 71,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-071.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/31/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 72,
+      "title": "Buka menu Sidang & Pengujian › Penilaian Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Penilaian Sidang\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-072.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores/31/edit",
+      "login": false
+    },
+    {
+      "n": 73,
+      "title": "Klik Submit pada nilai",
+      "desc": "Nilai dikunci (submitted_at terisi). Cari baris \"SIDANG-20261013-920CD5 / Presentasi\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-073.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 74,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-074.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 75,
+      "title": "Klik Submit pada nilai",
+      "desc": "Nilai dikunci (submitted_at terisi). Cari baris \"SIDANG-20261013-920CD5 / Metodologi\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-075.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 76,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-076.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 77,
+      "title": "Klik Submit pada nilai",
+      "desc": "Nilai dikunci (submitted_at terisi). Cari baris \"SIDANG-20261013-920CD5 / Penguasaan Materi\" pada tabel, lalu klik tombol \"Submit\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-077.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 78,
+      "title": "Hasil: Submit",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-078.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 79,
+      "title": "Semua nilai sudah disubmit",
+      "desc": "Nilai rubrik siap direkap.",
+      "file": "m1-079.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 80,
+      "title": "Buka menu Sidang & Pengujian › Catatan / Revisi",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Catatan / Revisi\". Catatan revisi dari penguji.",
+      "file": "m1-080.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-scores",
+      "login": false
+    },
+    {
+      "n": 81,
+      "title": "Klik tombol \"Buat\"",
+      "desc": "Tambah butir revisi. Tombol berada di kanan atas halaman daftar.",
+      "file": "m1-081.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-revisions",
+      "login": false
+    },
+    {
+      "n": 82,
+      "title": "Form isian terbuka",
+      "desc": "Form berisi field: Registration, Examiner, Description, Category, Deadline, Status. Field bertanda * wajib diisi.",
+      "file": "m1-082.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-revisions/create",
+      "login": false
+    },
+    {
+      "n": 83,
+      "title": "Isi revisi lalu klik Buat",
+      "desc": "Deskripsi revisi, kategori dan deadline revisi. Setelah semua field terisi seperti tabel di bawah, klik tombol \"Buat\" (kotak merah) di bagian bawah form.",
+      "file": "m1-083.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-revisions/create",
+      "fields": [
+        [
+          "Registration",
+          "SIDANG-20261013-920CD5",
+          "Pilih"
+        ],
+        [
+          "Examiner",
+          "Dr. Dosen FASILKOM",
+          "Pilih"
+        ],
+        [
+          "Description",
+          "Perjelas metode evaluasi model dan tambahkan confusion matrix.",
+          "Ketik"
+        ],
+        [
+          "Category",
+          "Metodologi",
+          "Ketik"
+        ],
+        [
+          "Deadline",
+          "2026-10-30",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 84,
+      "title": "Data berhasil disimpan",
+      "desc": "Muncul notifikasi hijau di kanan atas sebagai tanda data tersimpan.",
+      "file": "m1-084.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-revisions/7/edit",
+      "notif": [
+        "Data berhasil dibuat"
+      ],
+      "login": false
+    },
+    {
+      "n": 85,
+      "title": "Beralih ke akun Admin Prodi",
+      "desc": "Langkah berikut dikerjakan oleh Admin Prodi. Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/admin/login dengan email admin.prodi.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Admin.",
+      "file": "m1-085.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 86,
+      "title": "Buka menu Sidang › Jadwal Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Jadwal Sidang\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-086.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin",
+      "login": false
+    },
+    {
+      "n": 87,
+      "title": "Admin menandai sidang Selesai",
+      "desc": "Status jadwal completed. Cari baris \"SIDANG-20261013-920CD5\" pada tabel, lalu klik tombol \"Selesai\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-087.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 88,
+      "title": "Hasil: Selesai",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-088.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 89,
+      "title": "Buka menu Sidang › Pendaftaran & Verifikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran & Verifikasi\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-089.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 90,
+      "title": "Klik Finalisasi Hasil",
+      "desc": "Sistem merekap nilai berbobot rubrik dan menentukan nilai akhir, grade, dan keputusan. Cari baris \"Rina Demo QA\" pada tabel, lalu klik tombol \"Finalisasi Hasil\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-090.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 91,
+      "title": "Dialog konfirmasi \"Finalisasi Hasil\"",
+      "desc": "Muncul dialog konfirmasi. Isi field sesuai tabel di bawah, lalu klik tombol \"Kirim\" (kotak merah) untuk melanjutkan, atau \"Batal\" untuk membatalkan.",
+      "file": "m1-091.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "fields": [
+        [
+          "note",
+          "Lulus dengan perbaikan minor.",
+          "Ketik"
+        ]
+      ],
+      "login": false
+    },
+    {
+      "n": 92,
+      "title": "Hasil: Finalisasi Hasil",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-092.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 93,
+      "title": "Buka menu Sidang › Hasil Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Hasil Sidang\". Hasil sidang hasil rekap otomatis.",
+      "file": "m1-093.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 94,
+      "title": "Klik Publish hasil sidang",
+      "desc": "Hasil dipublikasikan sehingga terlihat oleh mahasiswa. Cari baris \"SIDANG-20261013-920CD5\" pada tabel, lalu klik tombol \"Publish\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-094.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-results",
+      "login": false
+    },
+    {
+      "n": 95,
+      "title": "Hasil sidang dipublish",
+      "desc": "Kolom published_at terisi.",
+      "file": "m1-095.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-results",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 96,
+      "title": "Buka menu Sidang › Pendaftaran & Verifikasi",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran & Verifikasi\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-096.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-results",
+      "login": false
+    },
+    {
+      "n": 97,
+      "title": "Generate Berita Acara",
+      "desc": "Berita acara sidang dibuat otomatis. Cari baris \"Rina Demo QA\" pada tabel, lalu klik tombol \"Berita Acara\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-097.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 98,
+      "title": "Hasil: Berita Acara",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-098.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 99,
+      "title": "Buka menu Sidang › Berita Acara",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Berita Acara\". Daftar berita acara.",
+      "file": "m1-099.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 100,
+      "title": "Berita acara tergenerate",
+      "desc": "Dokumen berita acara tersimpan dengan status generated.",
+      "file": "m1-100.png",
+      "role": "admin_prodi",
+      "url": "https://fasilkom.sifakueu.test/admin/sidang-minutes",
+      "login": false
+    },
+    {
+      "n": 101,
+      "title": "Beralih ke akun Dosen (PA, Pembimbing, Penguji)",
+      "desc": "Langkah berikut dikerjakan oleh Dosen (PA, Pembimbing, Penguji). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/dosen/login dengan email dosen.fasilkom@sifak.local. Setelah login, Anda berada di Beranda Panel Dosen.",
+      "file": "m1-101.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 102,
+      "title": "Buka menu Sidang & Pengujian › Catatan / Revisi",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang & Pengujian\" lalu klik \"Catatan / Revisi\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-102.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen",
+      "login": false
+    },
+    {
+      "n": 103,
+      "title": "Penguji memvalidasi revisi",
+      "desc": "Setelah mahasiswa memperbaiki, penguji klik Validasi. Cari baris \"SIDANG-20261013-920CD5\" pada tabel, lalu klik tombol \"Validasi\" di kolom aksi sebelah kanan baris (kotak merah).",
+      "file": "m1-103.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-revisions",
+      "login": false
+    },
+    {
+      "n": 104,
+      "title": "Hasil: Validasi",
+      "desc": "Sistem memproses aksi dan menampilkan notifikasi di kanan atas; status pada tabel ikut diperbarui.",
+      "file": "m1-104.png",
+      "role": "dosen",
+      "url": "https://fasilkom.sifakueu.test/dosen/sidang-revisions",
+      "notif": [],
+      "login": false
+    },
+    {
+      "n": 105,
+      "title": "Beralih ke akun Mahasiswa (Rina Demo QA)",
+      "desc": "Langkah berikut dikerjakan oleh Mahasiswa (Rina Demo QA). Jika akun ini sudah logout, login ulang di https://fasilkom.sifakueu.test/mahasiswa/login dengan email mahasiswa.demo@sifak.local. Setelah login, Anda berada di Beranda Panel Mahasiswa.",
+      "file": "m1-105.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 106,
+      "title": "Buka menu Sidang › Pendaftaran Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran Sidang\". Kembali ke halaman daftar menu ini.",
+      "file": "m1-106.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa",
+      "login": false
+    },
+    {
+      "n": 107,
+      "title": "Mahasiswa melihat status pendaftaran",
+      "desc": "Status pendaftaran terbaru.",
+      "file": "m1-107.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 108,
+      "title": "Buka menu Sidang › Jadwal Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Jadwal Sidang\". Jadwal, ruang, dan status sidang.",
+      "file": "m1-108.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-registrations",
+      "login": false
+    },
+    {
+      "n": 109,
+      "title": "Jadwal sidang mahasiswa",
+      "desc": "Informasi jadwal sidang.",
+      "file": "m1-109.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 110,
+      "title": "Buka menu Sidang › Hasil Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Hasil Sidang\". Nilai akhir, grade dan keputusan.",
+      "file": "m1-110.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-schedules",
+      "login": false
+    },
+    {
+      "n": 111,
+      "title": "Hasil sidang mahasiswa",
+      "desc": "Hasil yang sudah dipublish.",
+      "file": "m1-111.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-results",
+      "login": false
+    },
+    {
+      "n": 112,
+      "title": "Buka menu Sidang › Revisi Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Revisi Sidang\". Butir revisi beserta deadline dan status.",
+      "file": "m1-112.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-results",
+      "login": false
+    },
+    {
+      "n": 113,
+      "title": "Revisi sidang mahasiswa",
+      "desc": "Status revisi validated setelah divalidasi penguji.",
+      "file": "m1-113.png",
+      "role": "mahasiswa_demo",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/sidang-revisions",
+      "login": false
+    },
+    {
+      "n": 114,
+      "title": "Buka halaman login Panel Pimpinan (Kaprodi)",
+      "desc": "Buka browser lalu ketik alamat https://fasilkom.sifakueu.test/pimpinan/login pada address bar. Halaman login Panel Pimpinan akan tampil.",
+      "file": "m1-114.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 115,
+      "title": "Isi email & password lalu klik Masuk",
+      "desc": "Email: kaprodi.fasilkom@sifak.local · Password: password. Klik tombol masuk (kotak merah).",
+      "file": "m1-115.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "login": true
+    },
+    {
+      "n": 116,
+      "title": "Beranda Panel Pimpinan setelah login",
+      "desc": "Login berhasil sebagai Kaprodi. Menu modul berada di sidebar kiri; nama akun dan tombol logout ada di pojok kanan atas.",
+      "file": "m1-116.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": true
+    },
+    {
+      "n": 117,
+      "title": "Buka menu Sidang › Pendaftaran Sidang",
+      "desc": "Pada sidebar kiri, buka grup \"Sidang\" lalu klik \"Pendaftaran Sidang\". Monitoring pendaftaran sidang di panel pimpinan.",
+      "file": "m1-117.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan",
+      "login": false
+    },
+    {
+      "n": 118,
+      "title": "Monitoring sidang oleh Kaprodi",
+      "desc": "Kaprodi melihat seluruh status pendaftaran sidang prodi.",
+      "file": "m1-118.png",
+      "role": "kaprodi",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/sidang-registrations",
+      "login": false
+    }
+  ],
+  "issues": []
+}

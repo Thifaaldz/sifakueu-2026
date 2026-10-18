@@ -37,6 +37,8 @@ Dosen Tenant     : https://fasilkom.sifakueu.test/dosen
 Pimpinan Tenant  : https://fasilkom.sifakueu.test/pimpinan
 ```
 
+Login bersama: semua role memakai satu halaman login per host (`https://fasilkom.sifakueu.test/login` atau `/admin/login`; pusat: `https://sifakueu.test/admin/login`). Setelah login, user diarahkan otomatis ke panel sesuai role (pemetaan di `src/app/Support/Access/PanelAccess.php`, policy `access-panel` di `src/app/Policies/PanelPolicy.php`). URL `/dosen/login`, `/mahasiswa/login`, `/pimpinan/login` diarahkan ke login bersama.
+
 Catatan: sertifikat SSL lokal berada di `nginx/ssl`. Jalankan `./scripts/sifak-local-setup.sh` untuk generate mkcert wildcard `sifakueu.test` dan `*.sifakueu.test`, sync `/etc/hosts`, lalu restart Nginx.
 
 Jika muncul `DNS_PROBE_FINISHED_NXDOMAIN`, berarti domain lokal belum terdaftar di `/etc/hosts`. Jalankan:

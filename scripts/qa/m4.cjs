@@ -21,16 +21,13 @@ run('m4', meta, async (f) => {
   await f.submitForm('Perpanjang periode lalu klik Simpan perubahan', 'Tanggal selesai diubah menjadi 31 Okt 2026; masa revisi 1–7 Nov 2026.');
   await f.clickMenu('Penawaran Mata Kuliahs', 'Buka Penawaran Mata Kuliahs', 'Mata kuliah yang ditawarkan pada semester.');
   await f.rowAction('IF101', 'Hitung Peminat', 'Klik Hitung Peminat', 'Sistem menghitung jumlah peminat dari KRS mahasiswa.');
-  await f.rowAction('IF101', 'Generate Kelas', 'Klik Generate Kelas', 'Kelas dibentuk otomatis berdasarkan peminat dan kuota.');
-  await f.shot('Penawaran setelah dihitung', 'Peminat & jumlah kelas terbarui.');
+  await f.rowAction('IF101', 'Generate Kelas', 'Klik Generate Kelas', 'Kelas dibentuk otomatis berdasarkan peminat dan kuota.', { result: ['Penawaran setelah dihitung', 'Peminat & jumlah kelas terbarui.'] });
   await f.clickMenu('Kelas Kuliahs', 'Buka Kelas Kuliahs', 'Daftar kelas kuliah.');
-  await f.rowAction('IF101-A', 'M5 Kandidat', 'Klik M5 Kandidat', 'Meminta rekomendasi dosen pengampu dari modul M5 (kecocokan keahlian, beban, preferensi).');
-  await f.shot('Kandidat dosen dari M5', 'Rekomendasi tersimpan dan dapat dipakai untuk plotting.');
+  await f.rowAction('IF101-A', 'M5 Kandidat', 'Klik M5 Kandidat', 'Meminta rekomendasi dosen pengampu dari modul M5 (kecocokan keahlian, beban, preferensi).', { result: ['Kandidat dosen dari M5', 'Rekomendasi tersimpan dan dapat dipakai untuk plotting.'] });
   await f.clickMenu('Plotting Dosens', 'Buka Plotting Dosens', 'Penetapan dosen pengampu per kelas.');
   await f.shot('Plotting dosen pengampu', 'Dosen pengampu yang ditetapkan untuk setiap kelas.');
   await f.clickMenu('Jadwal Kuliahs', 'Buka Jadwal Kuliahs', 'Jadwal kuliah per kelas (hari, jam, ruang, dosen).');
-  await f.rowAction('IF101', 'Cek Konflik', 'Klik Cek Konflik', 'Sistem memeriksa bentrok ruang, dosen, dan kelas.');
-  await f.shot('Hasil cek konflik', 'Jika ada bentrok, tercatat di menu Jadwal Conflicts.');
+  await f.rowAction('IF101', 'Cek Konflik', 'Klik Cek Konflik', 'Sistem memeriksa bentrok ruang, dosen, dan kelas.', { result: ['Hasil cek konflik', 'Jika ada bentrok, tercatat di menu Jadwal Conflicts.'] });
   await f.clickMenu('Jadwal Conflicts', 'Buka Jadwal Conflicts', 'Daftar konflik jadwal & tombol Resolve.');
   await f.shot('Daftar konflik jadwal', 'Konflik yang sudah diselesaikan ditandai resolved.');
 
@@ -51,23 +48,20 @@ run('m4', meta, async (f) => {
   await f.clickMenu('Krs Validation Results', 'Lihat Krs Validation Results', 'Hasil validasi per aturan.');
   await f.shot('Hasil validasi KRS', 'Setiap aturan berstatus valid/warning/invalid beserta pesan.');
   await f.clickMenu('Krs', 'Kembali ke menu Krs', 'Ajukan KRS setelah valid.');
-  await f.rowAction('2026001002', 'Submit', 'Klik Submit', 'KRS dikirim ke Dosen PA (status Menunggu PA) dan Dosen PA menerima notifikasi.');
-  await f.shot('Status: waiting_pa', 'KRS menunggu persetujuan Dosen PA.');
+  await f.rowAction('2026001002', 'Submit', 'Klik Submit', 'KRS dikirim ke Dosen PA (status Menunggu PA) dan Dosen PA menerima notifikasi.', { result: ['Status: waiting_pa', 'KRS menunggu persetujuan Dosen PA.'] });
 
   // ---- Dosen PA: approve ----
   await f.as('dosen');
   await f.clickMenu('Krs', 'Dosen PA membuka Krs', 'KRS mahasiswa bimbingan akademik.');
-  await f.rowAction('2026001002', 'Approve', 'Klik Approve', 'Dosen PA menyetujui KRS (atau Minta Revisi dengan catatan).', { modal: { note: 'Beban studi sesuai, disetujui.' } });
-  await f.shot('KRS disetujui', 'Status KRS approved.');
+  await f.rowAction('2026001002', 'Approve', 'Klik Approve', 'Dosen PA menyetujui KRS (atau Minta Revisi dengan catatan).', { modal: { note: 'Beban studi sesuai, disetujui.' }, result: ['KRS disetujui', 'Status KRS approved.'] });
 
   // ---- Admin Prodi: final ----
-  await f.as('admin_prodi', { showLogin: false });
+  await f.as('admin_prodi');
   await f.open('/krs');
-  await f.rowAction('2026001002', 'Final', 'Admin Prodi klik Final', 'KRS dikunci (final) dan menjadi dasar kelas & monitoring.');
-  await f.shot('KRS final', 'Status final.');
+  await f.rowAction('2026001002', 'Final', 'Admin Prodi klik Final', 'KRS dikunci (final) dan menjadi dasar kelas & monitoring.', { result: ['KRS final', 'Status final.'] });
 
   // ---- Mahasiswa: lihat hasil ----
-  await f.as('mahasiswa_demo', { showLogin: false });
+  await f.as('mahasiswa_demo');
   await f.open('/krs');
   await f.shot('Mahasiswa melihat KRS final', 'KRS sudah final.');
   await f.clickMenu('Krs Details', 'Buka Krs Details', 'Rincian mata kuliah yang diambil.');

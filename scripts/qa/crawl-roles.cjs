@@ -1,7 +1,9 @@
 // QA crawler: login sebagai setiap role, catat menu sidebar, buka setiap halaman list + create, catat error.
 const fs = require('fs');
 const path = require('path');
-const { outDir, shotDir, accounts, ensureDirs, launch, newSession, login, settle } = require('./lib.cjs');
+const { qaDir: outDir, accounts, launch, newSession, login, settle } = require('./lib.cjs');
+const shotDir = path.join(outDir, 'screenshots');
+const ensureDirs = () => fs.mkdirSync(shotDir, { recursive: true });
 
 const only = process.argv.slice(2);
 

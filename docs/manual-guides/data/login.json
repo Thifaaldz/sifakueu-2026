@@ -1,0 +1,51 @@
+{
+  "panels": [
+    {
+      "key": "superadmin",
+      "id": "central-admin",
+      "title": "Panel Super Admin (domain pusat)",
+      "file": "login-central-admin.png",
+      "url": "https://sifakueu.test/admin/login",
+      "panel": "admin"
+    },
+    {
+      "key": "admin_fakultas",
+      "id": "tenant-admin",
+      "title": "Panel Admin fakultas",
+      "file": "login-tenant-admin.png",
+      "url": "https://fasilkom.sifakueu.test/admin/login",
+      "panel": "admin"
+    },
+    {
+      "key": "dosen",
+      "id": "tenant-dosen",
+      "title": "Panel Dosen",
+      "file": "login-tenant-dosen.png",
+      "url": "https://fasilkom.sifakueu.test/dosen/login",
+      "panel": "dosen"
+    },
+    {
+      "key": "mahasiswa",
+      "id": "tenant-mahasiswa",
+      "title": "Panel Mahasiswa",
+      "file": "login-tenant-mahasiswa.png",
+      "url": "https://fasilkom.sifakueu.test/mahasiswa/login",
+      "panel": "mahasiswa"
+    },
+    {
+      "key": "kaprodi",
+      "id": "tenant-pimpinan",
+      "title": "Panel Pimpinan",
+      "file": "login-tenant-pimpinan.png",
+      "url": "https://fasilkom.sifakueu.test/pimpinan/login",
+      "panel": "pimpinan"
+    }
+  ],
+  "logout": {
+    "file": "login-logout.png",
+    "label": "Keluar"
+  },
+  "error": {
+    "file": "login-error.png"
+  }
+}

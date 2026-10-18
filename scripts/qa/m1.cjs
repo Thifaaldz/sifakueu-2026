@@ -19,7 +19,6 @@ const tglBaru = iso(new Date(monday.getTime() + 4 * 86400000));
 run('m1', meta, async (f) => {
   // ---- Mahasiswa: cek syarat & daftar ----
   await f.as('mahasiswa_demo');
-  await f.shot('Beranda Mahasiswa', 'Setelah login, mahasiswa masuk ke Beranda. Menu Sidang ada di sidebar kiri.');
   await f.clickMenu('Sidang Requirements', 'Buka menu M1 Sidang > Sidang Requirements', 'Mahasiswa dapat melihat daftar persyaratan setiap jenis sidang sebelum mendaftar.');
   await f.shot('Daftar persyaratan SEMPRO & Sidang TA', 'Syarat sistem (mahasiswa aktif, minimal SKS, pembimbing valid, kesiapan dokumen TA) dicek otomatis; syarat manual (BERKAS_ADMIN) diverifikasi admin.', { fullPage: true });
   await f.clickMenu('Sidang Registrations', 'Buka menu Sidang Registrations', 'Halaman pendaftaran sidang milik mahasiswa.');
@@ -33,17 +32,14 @@ run('m1', meta, async (f) => {
   const reg = (await f.row('Rina Demo QA').innerText()).match(/SIDANG-\d{8}-[A-Z0-9]+/)[0];
   console.log('registration', reg);
   await f.shot('Pendaftaran tersimpan (status draft)', 'Nomor pendaftaran dibuat otomatis (SIDANG-YYYYMMDD-xxxxxx). Sistem langsung menjalankan validasi syarat otomatis.');
-  await f.rowAction('Rina Demo QA', 'Submit', 'Klik Submit untuk mengajukan pendaftaran', 'Submit hanya bisa dilakukan jika semua syarat wajib otomatis sudah valid.');
-  await f.shot('Status menjadi submitted', 'Pendaftaran sudah diajukan dan menunggu verifikasi Admin Prodi.');
+  await f.rowAction('Rina Demo QA', 'Submit', 'Klik Submit untuk mengajukan pendaftaran', 'Submit hanya bisa dilakukan jika semua syarat wajib otomatis sudah valid.', { result: ['Status menjadi submitted', 'Pendaftaran sudah diajukan dan menunggu verifikasi Admin Prodi.'] });
 
   // ---- Admin Prodi: verifikasi ----
   await f.as('admin_prodi');
   await f.clickMenu('Sidang Registrations', 'Admin Prodi membuka M1 Sidang > Sidang Registrations', 'Admin Prodi melihat semua pendaftaran sidang di prodinya.');
   await f.rowAction('Rina Demo QA', 'Waive Manual', 'Verifikasi berkas manual (Waive Manual)', 'Syarat manual BERKAS_ADMIN ditandai sudah diperiksa dengan catatan.', { modal: { note: 'Berkas administrasi fisik sudah diperiksa TU.' } });
-  await f.rowAction('Rina Demo QA', 'Verifikasi', 'Klik Verifikasi pendaftaran', 'Jika semua syarat valid/waived, status berubah menjadi ready_for_plotting.', { modal: { note: 'Syarat lengkap, lanjut plotting penguji.' } });
-  await f.shot('Status ready_for_plotting', 'Pendaftaran terverifikasi dan siap diplot penguji.');
-  await f.rowAction('Rina Demo QA', 'Rekomendasi Penguji', 'Lihat rekomendasi penguji (integrasi M5)', 'Sistem menampilkan kandidat penguji berdasarkan kecocokan keahlian dan beban dosen.');
-  await f.shot('Notifikasi top kandidat penguji', 'Notifikasi menampilkan nama dosen dan skor kecocokan.');
+  await f.rowAction('Rina Demo QA', 'Verifikasi', 'Klik Verifikasi pendaftaran', 'Jika semua syarat valid/waived, status berubah menjadi ready_for_plotting.', { modal: { note: 'Syarat lengkap, lanjut plotting penguji.' }, result: ['Status ready_for_plotting', 'Pendaftaran terverifikasi dan siap diplot penguji.'] });
+  await f.rowAction('Rina Demo QA', 'Rekomendasi Penguji', 'Lihat rekomendasi penguji (integrasi M5)', 'Sistem menampilkan kandidat penguji berdasarkan kecocokan keahlian dan beban dosen.', { result: ['Notifikasi top kandidat penguji', 'Notifikasi menampilkan nama dosen dan skor kecocokan.'] });
 
   // ---- Plotting penguji ----
   await f.clickMenu('Sidang Assignments', 'Buka menu Sidang Assignments', 'Tempat menetapkan pembimbing/penguji untuk pendaftaran sidang.');
@@ -54,8 +50,7 @@ run('m1', meta, async (f) => {
   await f.fill('justification', 'Keahlian sesuai topik machine learning (rekomendasi M5).');
   await f.submitForm('Isi penugasan Penguji 1 lalu klik Buat', 'Pilih nomor pendaftaran, dosen penguji, peran Penguji 1, dan justifikasi.');
   await f.open('/sidang-assignments');
-  await f.rowAction([reg, 'Dr. Dosen FASILKOM'], 'Set Assignment', 'Klik Set Assignment', 'Sistem memvalidasi dosen aktif & bukan pembimbing, lalu menetapkan penugasan.');
-  await f.shot('Penugasan penguji tersimpan', 'Dosen penguji tercatat pada pendaftaran sidang.');
+  await f.rowAction([reg, 'Dr. Dosen FASILKOM'], 'Set Assignment', 'Klik Set Assignment', 'Sistem memvalidasi dosen aktif & bukan pembimbing, lalu menetapkan penugasan.', { result: ['Penugasan penguji tersimpan', 'Dosen penguji tercatat pada pendaftaran sidang.'] });
 
   // ---- Jadwal ----
   await f.clickMenu('Sidang Schedules', 'Buka menu Sidang Schedules', 'Penjadwalan sidang (tanggal, jam, ruang, mode).');
@@ -67,20 +62,17 @@ run('m1', meta, async (f) => {
   await f.select('ruangan_id', 'Ruang Kuliah 301');
   await f.submitForm('Isi jadwal lalu klik Buat', `Tanggal ${tgl} (Senin), 09:00–10:30, Ruang Kuliah 301, mode Onsite.`);
   await f.open('/sidang-schedules');
-  await f.rowAction(reg, 'Finalisasi', 'Klik Finalisasi jadwal', 'Sistem mengecek bentrok ruang, penguji, dan jadwal kuliah dosen (M4) sebelum jadwal dikunci.', { expectError: true });
-  await f.shot('Sistem mendeteksi bentrok jadwal', 'Hari Senin 09:00 dosen penguji sedang mengajar (jadwal kuliah M4), sehingga status jadwal menjadi conflict dan muncul notifikasi merah.');
+  await f.rowAction(reg, 'Finalisasi', 'Klik Finalisasi jadwal', 'Sistem mengecek bentrok ruang, penguji, dan jadwal kuliah dosen (M4) sebelum jadwal dikunci.', { expectError: true, result: ['Sistem mendeteksi bentrok jadwal', 'Hari Senin 09:00 dosen penguji sedang mengajar (jadwal kuliah M4), sehingga status jadwal menjadi conflict dan muncul notifikasi merah.'] });
   await f.dismissNotifications();
   await f.edit(reg, 'Klik Edit untuk menjadwalkan ulang', 'Ubah tanggal ke hari yang tidak bentrok.');
   await f.fill('tanggal', tglBaru);
   await f.submitForm('Ganti tanggal lalu klik Simpan perubahan', `Tanggal diganti menjadi ${tglBaru} (Jumat).`);
   await f.open('/sidang-schedules');
   await f.rowAction(reg, 'Finalisasi', 'Klik Finalisasi lagi', 'Tidak ada bentrok: status jadwal menjadi final dan pendaftaran menjadi scheduled.');
-  await f.rowAction(reg, 'Mulai', 'Hari H: klik Mulai', 'Menandai sidang sedang berlangsung (in_progress).');
-  await f.shot('Sidang berlangsung', 'Status jadwal in_progress.');
+  await f.rowAction(reg, 'Mulai', 'Hari H: klik Mulai', 'Menandai sidang sedang berlangsung (in_progress).', { result: ['Sidang berlangsung', 'Status jadwal in_progress.'] });
 
   // ---- Dosen penguji: nilai ----
   await f.as('dosen');
-  await f.shot('Beranda Dosen', 'Dosen penguji login ke panel dosen.');
   await f.clickMenu('Sidang Schedules', 'Dosen membuka jadwal menguji', 'Daftar jadwal sidang di mana dosen menjadi penguji.');
   await f.shot('Jadwal menguji', 'Jadwal sidang mahasiswa yang diuji tampil di sini.');
   for (const [i, rubric] of ['Penguasaan Materi', 'Metodologi', 'Presentasi'].entries()) {
@@ -110,26 +102,25 @@ run('m1', meta, async (f) => {
   await f.submitForm('Isi revisi lalu klik Buat', 'Deskripsi revisi, kategori dan deadline revisi.');
 
   // ---- Admin Prodi: selesai, finalisasi hasil, publish, berita acara ----
-  await f.as('admin_prodi', { showLogin: false });
+  await f.as('admin_prodi');
   await f.open('/sidang-schedules');
   await f.rowAction(reg, 'Selesai', 'Admin menandai sidang Selesai', 'Status jadwal completed.');
   await f.open('/sidang-registrations');
   await f.rowAction('Rina Demo QA', 'Finalisasi Hasil', 'Klik Finalisasi Hasil', 'Sistem merekap nilai berbobot rubrik dan menentukan nilai akhir, grade, dan keputusan.', { modal: { note: 'Lulus dengan perbaikan minor.' } });
   await f.clickMenu('Sidang Results', 'Buka Sidang Results', 'Hasil sidang hasil rekap otomatis.');
-  await f.rowAction(reg, 'Publish', 'Klik Publish hasil sidang', 'Hasil dipublikasikan sehingga terlihat oleh mahasiswa.');
-  await f.shot('Hasil sidang dipublish', 'Kolom published_at terisi.');
+  await f.rowAction(reg, 'Publish', 'Klik Publish hasil sidang', 'Hasil dipublikasikan sehingga terlihat oleh mahasiswa.', { result: ['Hasil sidang dipublish', 'Kolom published_at terisi.'] });
   await f.open('/sidang-registrations');
   await f.rowAction('Rina Demo QA', 'Berita Acara', 'Generate Berita Acara', 'Berita acara sidang dibuat otomatis.');
   await f.clickMenu('Sidang Minutes', 'Buka Sidang Minutes', 'Daftar berita acara.');
   await f.shot('Berita acara tergenerate', 'Dokumen berita acara tersimpan dengan status generated.');
 
   // ---- Dosen: validasi revisi ----
-  await f.as('dosen', { showLogin: false });
+  await f.as('dosen');
   await f.open('/sidang-revisions');
   await f.rowAction(reg, 'Validasi', 'Penguji memvalidasi revisi', 'Setelah mahasiswa memperbaiki, penguji klik Validasi.');
 
   // ---- Mahasiswa: lihat hasil ----
-  await f.as('mahasiswa_demo', { showLogin: false });
+  await f.as('mahasiswa_demo');
   await f.open('/sidang-registrations');
   await f.shot('Mahasiswa melihat status pendaftaran', 'Status pendaftaran terbaru.');
   await f.clickMenu('Sidang Schedules', 'Mahasiswa melihat jadwal sidang', 'Jadwal, ruang, dan status sidang.');
