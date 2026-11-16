@@ -10,7 +10,10 @@ use App\Services\Shared\Audit\AuditService;
 
 class TaService
 {
-    public function __construct(private readonly AuditService $audit) {}
+    public function __construct(
+        private readonly AuditService $audit,
+        private readonly RumpunIlmuService $rumpun,
+    ) {}
 
     public function createForStudent(Mahasiswa $mahasiswa, array $data): TugasAkhir
     {
@@ -30,8 +33,16 @@ class TaService
                 'tahun_akademik_id' => $data['tahun_akademik_id'] ?? null,
                 'semester_id' => $data['semester_id'] ?? null,
                 'status' => $data['status'] ?? 'draft',
+                // Pembimbing yang ditetapkan langsung (impor/seeder) dianggap sudah disetujui;
+                // jalur normal memakai TaSupervisionService (pilih dari rekomendasi -> acc dosen).
+                'supervision_status' => filled($data['pembimbing_1_id'] ?? null) ? 'approved' : null,
             ]
         );
+
+        // Gambar 4.16: rumpun ilmu judul TA ditentukan dengan TF-IDF dan cosine similarity.
+        if (filled($ta->judul)) {
+            $this->rumpun->determineForTugasAkhir($ta);
+        }
 
         $this->ensureDefaultSections();
         $this->ensureDocuments($ta);

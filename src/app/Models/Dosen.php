@@ -15,7 +15,7 @@ class Dosen extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'tenant_id',
+        'tenant_id', 'rumpun_score', 'rumpun_determined_at',
         'user_id',
         'program_studi_id',
         'rumpun_ilmu_id',
@@ -42,6 +42,8 @@ class Dosen extends Model
         'certifications' => 'array',
         'publications' => 'array',
         'industry_experience' => 'array',
+        'rumpun_score' => 'decimal:2',
+        'rumpun_determined_at' => 'datetime',
     ];
 
     public function user(): BelongsTo
@@ -99,6 +101,11 @@ class Dosen extends Model
     public function pengalamanIndustris(): HasMany
     {
         return $this->hasMany(DosenPengalamanIndustri::class);
+    }
+
+    public function profilingResults(): HasMany
+    {
+        return $this->hasMany(DosenProfilingResult::class);
     }
 
     public function riwayatMengajars(): HasMany

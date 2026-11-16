@@ -11,7 +11,7 @@ class PruneTenantSeeder extends Seeder
 {
     public function run(): void
     {
-        $defaultSlug = config('sifak.default_tenant_slug', 'fasilkom');
+        $defaultSlug = config('sifak.default_tenant_slug', 'ueu');
         $databasePrefix = Str::slug(env('PROJECT_NAME', env('DB_DATABASE', 'sifakueu')), '_') . '_tenant_';
 
         $this->pruneTenantDataFromCentralDatabase();

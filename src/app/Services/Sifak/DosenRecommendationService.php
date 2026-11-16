@@ -16,16 +16,28 @@ class DosenRecommendationService
 {
     public function __construct(
         private readonly DosenMatchingService $matching,
+        private readonly DosenWorkloadService $workloads,
         private readonly AuditService $audit,
     ) {}
 
     public function refreshForCourse(MataKuliah $mataKuliah, int $limit = 5, ?Semester $semester = null): Collection
     {
+        // Gambar 4.14: rumpun ilmu dosen dicocokkan dengan rumpun mata kuliah dan ketersediaan
+        // dosen diperiksa; dosen dengan beban overload tidak masuk daftar rekomendasi.
         $matrices = Dosen::query()
             ->where('status', 'active')
             ->get()
-            ->map(fn (Dosen $dosen) => $this->matching->calculate($dosen, $mataKuliah, $semester))
-            ->sortByDesc('final_score')
+            ->filter(fn (Dosen $dosen) => $this->workloads->isAvailable($dosen, $semester))
+            ->map(function (Dosen $dosen) use ($mataKuliah, $semester) {
+                $matrix = $this->matching->calculate($dosen, $mataKuliah, $semester);
+                $matrix->setAttribute('rumpun_match', $mataKuliah->rumpun_ilmu_id !== null && $dosen->rumpun_ilmu_id === $mataKuliah->rumpun_ilmu_id);
+
+                return $matrix;
+            })
+            ->sortBy([
+                fn (MatriksKesesuaian $a, MatriksKesesuaian $b) => (int) $b->getAttribute('rumpun_match') <=> (int) $a->getAttribute('rumpun_match'),
+                fn (MatriksKesesuaian $a, MatriksKesesuaian $b) => (float) $b->final_score <=> (float) $a->final_score,
+            ])
             ->values();
 
         RekomendasiPengampu::query()
@@ -42,7 +54,10 @@ class DosenRecommendationService
                 'dosen_id' => $matrix->dosen_id,
                 'ranking' => $index + 1,
                 'score' => $matrix->final_score,
-                'score_breakdown' => $matrix->score_breakdown,
+                'score_breakdown' => array_merge($matrix->score_breakdown ?? [], [
+                    'rumpun_match' => (bool) $matrix->getAttribute('rumpun_match'),
+                    'available' => true,
+                ]),
                 'summary_reason' => $this->summaryReason($matrix),
                 'status' => 'generated',
                 'generated_at' => now(),
@@ -119,6 +134,10 @@ class DosenRecommendationService
     private function summaryReason(MatriksKesesuaian $matrix): string
     {
         $parts = [];
+
+        if ($matrix->getAttribute('rumpun_match')) {
+            $parts[] = 'rumpun ilmu dosen sama dengan rumpun mata kuliah';
+        }
 
         if ($matrix->rumpun_score >= 80) {
             $parts[] = 'rumpun cocok';

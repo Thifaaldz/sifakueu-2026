@@ -14,7 +14,7 @@ class Krs extends Model
     protected $table = 'krs';
 
     protected $fillable = [
-        'tenant_id',
+        'tenant_id', 'source', 'krs_file_id', 'khs_file_id', 'ips', 'extracted_payload',
         'mahasiswa_id',
         'semester_id',
         'tahun_akademik_id',
@@ -38,6 +38,8 @@ class Krs extends Model
         'approved_at' => 'datetime',
         'finalized_at' => 'datetime',
         'validation_notes' => 'array',
+        'extracted_payload' => 'array',
+        'ips' => 'decimal:2',
     ];
 
     public function mahasiswa(): BelongsTo

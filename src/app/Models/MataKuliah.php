@@ -70,4 +70,14 @@ class MataKuliah extends Model
     {
         return $this->hasMany(PenawaranMataKuliah::class);
     }
+
+    public function cpmks()
+    {
+        return $this->hasMany(Cpmk::class)->orderBy('sequence');
+    }
+
+    public function rps()
+    {
+        return $this->hasMany(Rps::class);
+    }
 }

@@ -73,6 +73,12 @@ class DosenResource extends Resource
                 Tables\Columns\TextColumn::make('status')->badge(),
             ])
             ->actions([
+                Tables\Actions\Action::make('profiling')
+                    ->label('Profiling')
+                    ->icon('heroicon-o-academic-cap')
+                    ->color('info')
+                    ->url(fn (Dosen $record) => static::getUrl('profiling', ['record' => $record]))
+                    ->visible(fn (Dosen $record) => Pages\ProfilingDosen::canAccessFor($record)),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
@@ -85,6 +91,7 @@ class DosenResource extends Resource
             'index' => Pages\ListDosens::route('/'),
             'create' => Pages\CreateDosen::route('/create'),
             'edit' => Pages\EditDosen::route('/{record}/edit'),
+            'profiling' => Pages\ProfilingDosen::route('/{record}/profiling'),
         ];
     }
 }

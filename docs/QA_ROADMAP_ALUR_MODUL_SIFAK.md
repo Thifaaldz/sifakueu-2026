@@ -28,16 +28,16 @@ Catatan penting:
 
 | Area | File |
 |---|---|
-| Login Super Admin | `docs/screenshots/qa/01-superadmin-login.png` |
-| Login Admin Tenant | `docs/screenshots/qa/02-admin-tenant-login.png` |
-| Login Dosen | `docs/screenshots/qa/03-dosen-login.png` |
-| Login Mahasiswa | `docs/screenshots/qa/04-mahasiswa-login.png` |
-| Login Pimpinan | `docs/screenshots/qa/05-pimpinan-login.png` |
-| Dashboard Super Admin | `docs/screenshots/qa/06-superadmin-dashboard.png` |
-| Dashboard Admin Tenant | `docs/screenshots/qa/07-admin-tenant-dashboard.png` |
-| Dashboard Dosen | `docs/screenshots/qa/08-dosen-dashboard.png` |
-| Dashboard Mahasiswa | `docs/screenshots/qa/09-mahasiswa-dashboard.png` |
-| Dashboard Pimpinan | `docs/screenshots/qa/10-pimpinan-dashboard.png` |
+| Login Super Admin | `docs/_arsip/screenshots-qa-awal/01-superadmin-login.png` |
+| Login Admin Tenant | `docs/_arsip/screenshots-qa-awal/02-admin-tenant-login.png` |
+| Login Dosen | `docs/_arsip/screenshots-qa-awal/03-dosen-login.png` |
+| Login Mahasiswa | `docs/_arsip/screenshots-qa-awal/04-mahasiswa-login.png` |
+| Login Pimpinan | `docs/_arsip/screenshots-qa-awal/05-pimpinan-login.png` |
+| Dashboard Super Admin | `docs/_arsip/screenshots-qa-awal/06-superadmin-dashboard.png` |
+| Dashboard Admin Tenant | `docs/_arsip/screenshots-qa-awal/07-admin-tenant-dashboard.png` |
+| Dashboard Dosen | `docs/_arsip/screenshots-qa-awal/08-dosen-dashboard.png` |
+| Dashboard Mahasiswa | `docs/_arsip/screenshots-qa-awal/09-mahasiswa-dashboard.png` |
+| Dashboard Pimpinan | `docs/_arsip/screenshots-qa-awal/10-pimpinan-dashboard.png` |
 
 ## Hasil Verifikasi Teknis
 

@@ -11,13 +11,13 @@ use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
 /**
- * Formulir registrasi fakultas publik. Pendaftaran disimpan sebagai tenant berstatus
- * "pending"; database dan admin tenant baru dibuat setelah Super Admin menyetujui.
+ * Formulir registrasi universitas publik. Satu universitas = satu tenant (subdomain
+ * dan database sendiri); fakultas & prodi dikelola di dalam tenant oleh Admin
+ * Universitas. Pendaftaran disimpan sebagai tenant berstatus "pending"; database
+ * dan admin tenant baru dibuat setelah Super Admin menyetujui.
  */
-class RegisterFakultas extends Component
+class RegisterUniversitas extends Component
 {
-    public string $institution = '';
-
     public string $name = '';
 
     public string $code = '';
@@ -41,7 +41,6 @@ class RegisterFakultas extends Component
     protected function rules(): array
     {
         return [
-            'institution' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'code' => ['required', 'string', 'max:32', 'alpha_dash', 'unique:tenants,code'],
             'slug' => ['required', 'string', 'max:63'],
@@ -57,9 +56,8 @@ class RegisterFakultas extends Component
     protected function validationAttributes(): array
     {
         return [
-            'institution' => 'nama universitas',
-            'name' => 'nama fakultas',
-            'code' => 'kode fakultas',
+            'name' => 'nama universitas',
+            'code' => 'kode universitas',
             'slug' => 'subdomain',
             'contact_name' => 'nama penanggung jawab',
             'contact_position' => 'jabatan',
@@ -73,7 +71,7 @@ class RegisterFakultas extends Component
     protected function messages(): array
     {
         return [
-            'code.unique' => 'Kode fakultas sudah terdaftar.',
+            'code.unique' => 'Kode universitas sudah terdaftar.',
             'agree.accepted' => 'Centang persetujuan untuk melanjutkan.',
         ];
     }
@@ -94,7 +92,7 @@ class RegisterFakultas extends Component
 
     public function submit(TenantProvisioningService $provisioning): void
     {
-        $throttleKey = 'register-fakultas:' . request()->ip();
+        $throttleKey = 'register-universitas:' . request()->ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, 3)) {
             throw ValidationException::withMessages([
@@ -118,7 +116,6 @@ class RegisterFakultas extends Component
             'status' => 'pending',
             'settings' => [
                 'registration' => [
-                    'institution' => $data['institution'],
                     'contact_name' => $data['contact_name'],
                     'contact_position' => $data['contact_position'],
                     'contact_email' => $data['contact_email'],
@@ -133,17 +130,17 @@ class RegisterFakultas extends Component
         TenantAuditLog::create([
             'tenant_id' => $tenant->id,
             'action' => 'tenant.registration_submitted',
-            'description' => 'Pendaftaran fakultas ' . $tenant->name . ' dari landing page.',
+            'description' => 'Pendaftaran universitas ' . $tenant->name . ' dari landing page.',
             'properties' => ['contact_email' => $data['contact_email'], 'subdomain' => $tenant->subdomain],
         ]);
 
         $this->submittedSubdomain = $tenant->subdomain;
-        $this->reset(['institution', 'name', 'code', 'slug', 'contact_name', 'contact_position', 'contact_email', 'contact_phone', 'notes', 'agree']);
+        $this->reset(['name', 'code', 'slug', 'contact_name', 'contact_position', 'contact_email', 'contact_phone', 'notes', 'agree']);
     }
 
     public function render()
     {
-        return view('livewire.register-fakultas', [
+        return view('livewire.register-universitas', [
             'baseDomain' => config('sifak.base_domain'),
         ]);
     }

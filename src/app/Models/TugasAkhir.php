@@ -13,7 +13,7 @@ class TugasAkhir extends Model
     use BelongsToTenant;
 
     protected $fillable = [
-        'tenant_id',
+        'tenant_id', 'rumpun_ilmu_id', 'rumpun_score', 'rumpun_candidates', 'proposed_pembimbing_id', 'supervision_status', 'supervision_note', 'supervision_responded_at', 'compiled_pdf_file_id', 'compiled_docx_file_id', 'compiled_at', 'finalized_at',
         'mahasiswa_id',
         'program_studi_id',
         'pembimbing_1_id',
@@ -32,6 +32,11 @@ class TugasAkhir extends Model
     protected $casts = [
         'keywords' => 'array',
         'progress_percent' => 'decimal:2',
+        'rumpun_score' => 'decimal:2',
+        'rumpun_candidates' => 'array',
+        'supervision_responded_at' => 'datetime',
+        'compiled_at' => 'datetime',
+        'finalized_at' => 'datetime',
     ];
 
     public function mahasiswa(): BelongsTo
@@ -87,5 +92,30 @@ class TugasAkhir extends Model
     public function finalDocumentVersion(): BelongsTo
     {
         return $this->belongsTo(TaDocumentVersion::class, 'final_document_version_id');
+    }
+
+    public function rumpunIlmu(): BelongsTo
+    {
+        return $this->belongsTo(RumpunIlmu::class);
+    }
+
+    public function proposedPembimbing(): BelongsTo
+    {
+        return $this->belongsTo(Dosen::class, 'proposed_pembimbing_id');
+    }
+
+    public function compiledPdf(): BelongsTo
+    {
+        return $this->belongsTo(StoredFile::class, 'compiled_pdf_file_id');
+    }
+
+    public function compiledDocx(): BelongsTo
+    {
+        return $this->belongsTo(StoredFile::class, 'compiled_docx_file_id');
+    }
+
+    public function supervisionApproved(): bool
+    {
+        return $this->supervision_status === 'approved' || ($this->supervision_status === null && filled($this->pembimbing_1_id));
     }
 }

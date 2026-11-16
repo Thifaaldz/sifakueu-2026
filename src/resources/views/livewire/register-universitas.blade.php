@@ -6,42 +6,36 @@
             </div>
             <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Pendaftaran terkirim</h3>
             <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-400">
-                Tim SIFAK akan memverifikasi data fakultas Anda dan menghubungi penanggung jawab melalui email.
-                Setelah disetujui, fakultas dapat diakses di
+                Tim SIFAK akan memverifikasi data universitas Anda dan menghubungi penanggung jawab melalui email.
+                Setelah disetujui, universitas dapat diakses di
                 <span class="font-mono font-medium text-slate-900 dark:text-white">{{ $submittedSubdomain }}</span>.
             </p>
             <button type="button" wire:click="$set('submittedSubdomain', null)"
                     class="mt-6 text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
-                Daftarkan fakultas lain
+                Daftarkan universitas lain
             </button>
         </div>
     @else
         <form wire:submit="submit" class="space-y-6">
             <div>
-                <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Data fakultas</h3>
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Data universitas</h3>
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div class="sm:col-span-2">
-                        <label for="institution" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nama universitas</label>
-                        <input id="institution" type="text" wire:model="institution" placeholder="Universitas Esa Unggul"
-                               class="mt-1.5 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
-                        @error('institution') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nama fakultas</label>
-                        <input id="name" type="text" wire:model="name" placeholder="Fakultas Ilmu Komputer"
+                        <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nama universitas</label>
+                        <input id="name" type="text" wire:model="name" placeholder="Universitas Esa Unggul"
                                class="mt-1.5 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                         @error('name') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label for="code" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Kode fakultas</label>
-                        <input id="code" type="text" wire:model.blur="code" placeholder="FASILKOM"
+                        <label for="code" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Kode universitas</label>
+                        <input id="code" type="text" wire:model.blur="code" placeholder="UEU"
                                class="mt-1.5 block w-full rounded-lg border-slate-300 text-sm uppercase shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                         @error('code') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="slug" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Subdomain</label>
                         <div class="mt-1.5 flex rounded-lg shadow-sm">
-                            <input id="slug" type="text" wire:model.blur="slug" placeholder="fasilkom"
+                            <input id="slug" type="text" wire:model.blur="slug" placeholder="ueu"
                                    class="block w-full min-w-0 rounded-l-lg border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                             <span class="inline-flex items-center rounded-r-lg border border-l-0 border-slate-300 bg-slate-50 px-3 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">.{{ $baseDomain }}</span>
                         </div>
@@ -52,7 +46,7 @@
 
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Penanggung jawab</h3>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Akan menjadi Admin Fakultas pertama setelah disetujui.</p>
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Akan menjadi Admin Universitas pertama setelah disetujui. Fakultas dan prodi ditambahkan setelah tenant aktif.</p>
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                         <label for="contact_name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nama lengkap</label>
@@ -62,7 +56,7 @@
                     </div>
                     <div>
                         <label for="contact_position" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Jabatan</label>
-                        <input id="contact_position" type="text" wire:model="contact_position" placeholder="Kepala TU / Wakil Dekan"
+                        <input id="contact_position" type="text" wire:model="contact_position" placeholder="Kepala BAA / Wakil Rektor Akademik"
                                class="mt-1.5 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                         @error('contact_position') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
@@ -80,7 +74,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <label for="notes" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Catatan <span class="font-normal text-slate-400">(opsional)</span></label>
-                        <textarea id="notes" rows="3" wire:model="notes" placeholder="Jumlah prodi, perkiraan jumlah mahasiswa, modul yang paling dibutuhkan…"
+                        <textarea id="notes" rows="3" wire:model="notes" placeholder="Jumlah fakultas & prodi, perkiraan jumlah mahasiswa, modul yang paling dibutuhkan…"
                                   class="mt-1.5 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"></textarea>
                         @error('notes') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
@@ -90,7 +84,7 @@
             <div>
                 <label class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-400">
                     <input type="checkbox" wire:model="agree" class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800">
-                    <span>Saya menyatakan data di atas benar dan berwenang mendaftarkan fakultas ini ke SIFAK.</span>
+                    <span>Saya menyatakan data di atas benar dan berwenang mendaftarkan universitas ini ke SIFAK.</span>
                 </label>
                 @error('agree') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>

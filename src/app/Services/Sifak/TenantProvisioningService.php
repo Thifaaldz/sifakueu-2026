@@ -2,6 +2,9 @@
 
 namespace App\Services\Sifak;
 
+use App\Models\Fakultas;
+use App\Models\Kurikulum;
+use App\Models\ProgramStudi;
 use App\Models\Tenant;
 use App\Models\TenantAuditLog;
 use App\Models\User;
@@ -13,6 +16,12 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Alur pembuatan tenant universitas (Proposal Revisi 61, Gambar 4.18):
+ * Super Admin mengisi nama universitas dan slug -> validasi slug (regex, reserved, keunikan)
+ * -> tenant dan subdomain dibuat; DB tenant dibuat + migrasi -> admin tenant dan konfigurasi awal
+ * (fakultas, prodi, kurikulum, ambang) -> modul M1–M7 diaktifkan untuk tenant.
+ */
 class TenantProvisioningService
 {
     public function provision(array $data, ?User $actor = null): Tenant
@@ -150,6 +159,7 @@ class TenantProvisioningService
         );
 
         $roleNames = [
+            'admin_universitas',
             'admin_fakultas',
             'admin_prodi',
             'mahasiswa',
@@ -184,6 +194,58 @@ class TenantProvisioningService
                 'password' => $data['admin_password'] ?? 'password',
             ]);
         }
+
+        $this->seedInitialConfiguration($tenant, $data);
+    }
+
+    /**
+     * Konfigurasi awal tenant (Gambar 4.18): fakultas, program studi, kurikulum per prodi,
+     * dan ambang alert M3 bawaan. Ambang yang sudah dikonfigurasi tenant tidak ditimpa.
+     */
+    public function seedInitialConfiguration(Tenant $tenant, array $data = []): void
+    {
+        $context = app(TenantContext::class);
+        $context->set($tenant);
+
+        try {
+            if (filled($data['fakultas_name'] ?? null)) {
+                $fakultas = Fakultas::firstOrCreate(
+                    ['tenant_id' => $tenant->id, 'code' => Str::upper($data['fakultas_code'] ?? Str::slug($data['fakultas_name'], ''))],
+                    ['name' => $data['fakultas_name'], 'short_name' => $data['fakultas_code'] ?? null, 'status' => 'active']
+                );
+
+                $year = (int) ($data['kurikulum_year'] ?? now()->year);
+                $totalSks = (int) ($data['kurikulum_total_sks'] ?? config('sifak_flow.m4.default_total_sks', 144));
+
+                foreach ($data['program_studis'] ?? [] as $row) {
+                    if (blank($row['code'] ?? null) || blank($row['name'] ?? null)) {
+                        continue;
+                    }
+
+                    $prodi = ProgramStudi::firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'code' => Str::upper($row['code'])],
+                        ['fakultas_id' => $fakultas->id, 'name' => $row['name'], 'degree' => $row['degree'] ?? 'S1', 'status' => 'active']
+                    );
+
+                    Kurikulum::firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'code' => 'KUR-' . $prodi->code . '-' . $year],
+                        [
+                            'program_studi_id' => $prodi->id,
+                            'name' => 'Kurikulum ' . $prodi->name . ' ' . $year,
+                            'year' => $year,
+                            'start_year' => $year,
+                            'total_sks' => $totalSks,
+                            'status' => 'active',
+                            'is_active' => true,
+                        ]
+                    );
+                }
+            }
+
+            app(MonitoringRuleService::class)->ensureDefaults($tenant->id);
+        } finally {
+            $context->clear();
+        }
     }
 
     public function createTenantAdmin(Tenant $tenant, array $data): void
@@ -207,7 +269,7 @@ class TenantProvisioningService
             ->value('id');
 
         $adminRoleId = DB::connection('tenant')->table('roles')
-            ->where('name', 'admin_fakultas')
+            ->where('name', 'admin_universitas')
             ->where('guard_name', 'web')
             ->value('id');
 

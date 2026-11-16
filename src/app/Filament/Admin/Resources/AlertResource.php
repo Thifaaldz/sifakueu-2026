@@ -54,6 +54,11 @@ class AlertResource extends Resource
 
     public static function table(Table $table): Table
     {
+        return \App\Filament\Support\CardTable::apply(self::baseTable($table), 'filament.cards.alert', ['md' => 2]);
+    }
+
+    private static function baseTable(Table $table): Table
+    {
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('mahasiswa.nim')->label('NIM')->searchable(),
@@ -81,13 +86,6 @@ class AlertResource extends Resource
                 Tables\Columns\TextColumn::make('created_at')->dateTime()->sortable(),
             ])
             ->actions([
-                Tables\Actions\Action::make('acknowledge')
-                    ->label('Acknowledge')
-                    ->icon('heroicon-o-eye')
-                    ->visible(fn (Alert $record) => $record->status === 'open' && (
-                        auth()->user()?->can('acknowledge_own_alert') || auth()->user()?->can('update_alert')
-                    ))
-                    ->action(fn (Alert $record) => app(MonitoringAlertService::class)->acknowledge($record, auth()->id())),
                 Tables\Actions\Action::make('followUp')
                     ->label('Tindak lanjut')
                     ->icon('heroicon-o-check-circle')
@@ -104,46 +102,58 @@ class AlertResource extends Resource
                         ])->required(),
                         Forms\Components\Textarea::make('note')->label('Catatan')->required(),
                         Forms\Components\DatePicker::make('next_action_date')->label('Aksi berikutnya'),
+                        Forms\Components\Toggle::make('close')->label('Tutup alert setelah tindak lanjut dicatat')->default(true),
                     ])
                     ->action(fn (Alert $record, array $data) => app(MonitoringAlertService::class)->followUp(
                         $record,
                         $data['note'],
                         $data['action_type'],
                         $data['next_action_date'] ?? null,
-                        auth()->id()
+                        auth()->id(),
+                        (bool) ($data['close'] ?? false)
                     )),
-                Tables\Actions\Action::make('escalate')
-                    ->label('Eskalasi')
-                    ->icon('heroicon-o-arrow-up-circle')
-                    ->color('danger')
-                    ->visible(fn (Alert $record) => ! $record->escalated_at && (
-                        auth()->user()?->can('escalate_alert') || auth()->user()?->can('update_alert')
-                    ))
-                    ->form([
-                        Forms\Components\Select::make('to_role')->label('Tujuan')->options([
-                            'kaprodi' => 'Kaprodi',
-                            'admin_prodi' => 'Admin Prodi',
-                            'dekan' => 'Dekan',
-                            'wd' => 'Wakil Dekan',
-                        ])->required(),
-                        Forms\Components\Textarea::make('reason')->label('Alasan')->required(),
-                    ])
-                    ->action(fn (Alert $record, array $data) => app(MonitoringAlertService::class)->escalate(
-                        $record,
-                        $data['to_role'],
-                        $data['reason'],
-                        auth()->user()?->roles?->first()?->name,
-                        auth()->id()
-                    )),
-                Tables\Actions\Action::make('resolve')
-                    ->label('Resolve')
-                    ->icon('heroicon-o-check-badge')
-                    ->color('success')
-                    ->visible(fn (Alert $record) => ! in_array($record->status, ['resolved', 'closed'], true) && (
-                        auth()->user()?->can('resolve_alert') || auth()->user()?->can('update_alert')
-                    ))
-                    ->action(fn (Alert $record) => app(MonitoringAlertService::class)->resolve($record, auth()->id())),
-                Tables\Actions\EditAction::make(),
+                // Aksi pendukung dikumpulkan di menu ⋯ agar baris tabel tetap ringkas.
+                Tables\Actions\ActionGroup::make([
+                    Tables\Actions\Action::make('acknowledge')
+                        ->label('Acknowledge')
+                        ->icon('heroicon-o-eye')
+                        ->visible(fn (Alert $record) => $record->status === 'open' && (
+                            auth()->user()?->can('acknowledge_own_alert') || auth()->user()?->can('update_alert')
+                        ))
+                        ->action(fn (Alert $record) => app(MonitoringAlertService::class)->acknowledge($record, auth()->id())),
+                    Tables\Actions\Action::make('escalate')
+                        ->label('Eskalasi')
+                        ->icon('heroicon-o-arrow-up-circle')
+                        ->color('danger')
+                        ->visible(fn (Alert $record) => ! $record->escalated_at && (
+                            auth()->user()?->can('escalate_alert') || auth()->user()?->can('update_alert')
+                        ))
+                        ->form([
+                            Forms\Components\Select::make('to_role')->label('Tujuan')->options([
+                                'kaprodi' => 'Kaprodi',
+                                'admin_prodi' => 'Admin Prodi',
+                                'dekan' => 'Dekan',
+                                'wd' => 'Wakil Dekan',
+                            ])->required(),
+                            Forms\Components\Textarea::make('reason')->label('Alasan')->required(),
+                        ])
+                        ->action(fn (Alert $record, array $data) => app(MonitoringAlertService::class)->escalate(
+                            $record,
+                            $data['to_role'],
+                            $data['reason'],
+                            auth()->user()?->roles?->first()?->name,
+                            auth()->id()
+                        )),
+                    Tables\Actions\Action::make('resolve')
+                        ->label('Tutup')
+                        ->icon('heroicon-o-check-badge')
+                        ->color('success')
+                        ->visible(fn (Alert $record) => ! in_array($record->status, ['resolved', 'closed'], true) && $record->followups()->exists() && (
+                            auth()->user()?->can('resolve_alert') || auth()->user()?->can('update_alert')
+                        ))
+                        ->action(fn (Alert $record) => app(MonitoringAlertService::class)->resolve($record, auth()->id())),
+                    Tables\Actions\EditAction::make(),
+                ])->label('Lainnya')->icon('heroicon-m-ellipsis-vertical')->color('gray')->tooltip('Aksi lainnya'),
             ])
             ->bulkActions([]);
     }

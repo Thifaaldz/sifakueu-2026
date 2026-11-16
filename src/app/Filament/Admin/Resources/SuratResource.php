@@ -124,6 +124,11 @@ class SuratResource extends Resource
 
     public static function table(Table $table): Table
     {
+        return \App\Filament\Support\CardTable::apply(self::baseTable($table), 'filament.cards.surat', ['md' => 2]);
+    }
+
+    private static function baseTable(Table $table): Table
+    {
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('number')->label('Nomor')->searchable()->placeholder('-'),
@@ -138,6 +143,7 @@ class SuratResource extends Resource
                     'REJECTED', 'CANCELLED' => 'danger',
                     default => 'gray',
                 }),
+                Tables\Columns\TextColumn::make('rejection_reason')->label('Catatan perbaikan')->limit(40)->placeholder('-')->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')->label('Diajukan')->dateTime()->sortable(),
             ])
             ->actions([
@@ -148,21 +154,15 @@ class SuratResource extends Resource
                         auth()->user()?->can('submit_letter_request') || auth()->user()?->can('manage_surat')
                     ))
                     ->action(function (Surat $record) {
-                        app(LetterWorkflowService::class)->submit($record, auth()->user());
-                        Notification::make()->title('Pengajuan surat dikirim')->success()->send();
-                    }),
-                Tables\Actions\Action::make('verify')
-                    ->label('Verifikasi')
-                    ->icon('heroicon-o-clipboard-document-check')
-                    ->color('info')
-                    ->visible(fn (Surat $record) => in_array($record->status, ['SUBMITTED', 'UNDER_VERIFICATION'], true) && auth()->user()?->can('verify_letter_request'))
-                    ->form([Forms\Components\Textarea::make('note')->label('Catatan')])
-                    ->action(function (Surat $record, array $data) {
-                        app(LetterWorkflowService::class)->verify($record, auth()->user(), $data['note'] ?? null);
-                        Notification::make()->title('Surat terverifikasi')->success()->send();
+                        $surat = app(LetterWorkflowService::class)->submit($record, auth()->user());
+                        Notification::make()
+                            ->title('Pengajuan surat dikirim')
+                            ->body($surat->status === 'WAITING_APPROVAL' ? 'Template terisi data pemohon; menunggu persetujuan berjenjang.' : 'Surat disetujui; nomor dan PDF sedang diproses.')
+                            ->success()
+                            ->send();
                     }),
                 Tables\Actions\Action::make('approve')
-                    ->label('Approve')
+                    ->label('Setujui')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
                     ->visible(function (Surat $record): bool {
@@ -178,65 +178,92 @@ class SuratResource extends Resource
                     })
                     ->form([Forms\Components\Textarea::make('note')->label('Catatan')])
                     ->action(function (Surat $record, array $data) {
-                        app(LetterWorkflowService::class)->approve($record, auth()->user(), $data['note'] ?? null);
-                        Notification::make()->title('Approval diproses')->success()->send();
+                        $surat = app(LetterWorkflowService::class)->approve($record, auth()->user(), $data['note'] ?? null);
+                        Notification::make()
+                            ->title($surat->status === 'WAITING_APPROVAL' ? 'Diteruskan ke jenjang berikutnya' : 'Surat disetujui')
+                            ->body($surat->status === 'WAITING_APPROVAL' ? null : 'Nomor surat ' . $surat->number . ' diterbitkan; PDF ber-QR dibuat dan diarsipkan di latar belakang.')
+                            ->success()
+                            ->send();
                     }),
                 Tables\Actions\Action::make('revision')
-                    ->label('Minta Revisi')
+                    ->label('Kembalikan')
                     ->icon('heroicon-o-arrow-uturn-left')
                     ->color('warning')
-                    ->visible(fn (Surat $record) => in_array($record->status, ['UNDER_VERIFICATION', 'WAITING_APPROVAL'], true) && auth()->user()?->can('request_letter_revision'))
-                    ->form([Forms\Components\Textarea::make('note')->label('Catatan')->required()])
+                    ->visible(function (Surat $record): bool {
+                        if (! in_array($record->status, ['UNDER_VERIFICATION', 'WAITING_APPROVAL'], true)) {
+                            return false;
+                        }
+
+                        $pendingRole = $record->approvals()->where('status', 'PENDING')->orderBy('sequence')->value('role_name');
+
+                        return auth()->user()?->can('request_letter_revision')
+                            || auth()->user()?->can('approve_letter')
+                            || ($pendingRole && auth()->user()?->hasRole($pendingRole));
+                    })
+                    ->form([Forms\Components\Textarea::make('note')->label('Catatan perbaikan')->required()])
                     ->action(function (Surat $record, array $data) {
                         app(LetterWorkflowService::class)->requestRevision($record, auth()->user(), $data['note']);
-                        Notification::make()->title('Revisi diminta')->warning()->send();
+                        Notification::make()->title('Surat dikembalikan kepada pemohon')->warning()->send();
                     }),
-                Tables\Actions\Action::make('reject')
-                    ->label('Tolak')
-                    ->icon('heroicon-o-x-circle')
-                    ->color('danger')
-                    ->visible(fn (Surat $record) => ! in_array($record->status, ['REJECTED', 'ARCHIVED'], true) && (
-                        auth()->user()?->can('reject_letter_request') || auth()->user()?->can('reject_letter')
-                    ))
-                    ->form([Forms\Components\Textarea::make('reason')->label('Alasan')->required()])
-                    ->action(function (Surat $record, array $data) {
-                        app(LetterWorkflowService::class)->reject($record, auth()->user(), $data['reason']);
-                        Notification::make()->title('Surat ditolak')->danger()->send();
-                    }),
-                Tables\Actions\Action::make('number')
-                    ->label('Nomor')
-                    ->icon('heroicon-o-hashtag')
-                    ->visible(fn (Surat $record) => $record->status === 'APPROVED' && auth()->user()?->can('generate_letter_number'))
-                    ->action(function (Surat $record) {
-                        app(LetterWorkflowService::class)->generateNumber($record, auth()->user());
-                        Notification::make()->title('Nomor surat dibuat')->success()->send();
-                    }),
-                Tables\Actions\Action::make('generate')
-                    ->label('Generate')
-                    ->icon('heroicon-o-document-arrow-down')
-                    ->visible(fn (Surat $record) => in_array($record->status, ['APPROVED', 'NUMBERED'], true) && auth()->user()?->can('generate_letter_document'))
-                    ->action(function (Surat $record) {
-                        app(LetterWorkflowService::class)->generateDocument($record, auth()->user());
-                        Notification::make()->title('Dokumen surat dibuat')->success()->send();
-                    }),
-                Tables\Actions\Action::make('distribute')
-                    ->label('Distribusi')
-                    ->icon('heroicon-o-share')
-                    ->visible(fn (Surat $record) => $record->status === 'GENERATED' && auth()->user()?->can('distribute_letter'))
-                    ->action(fn (Surat $record) => app(LetterWorkflowService::class)->distribute($record, auth()->user())),
-                Tables\Actions\Action::make('archive')
-                    ->label('Arsip')
-                    ->icon('heroicon-o-archive-box')
-                    ->visible(fn (Surat $record) => in_array($record->status, ['GENERATED', 'DISTRIBUTED'], true) && auth()->user()?->can('archive_letter'))
-                    ->action(fn (Surat $record) => app(LetterWorkflowService::class)->archive($record, auth()->user())),
                 Tables\Actions\Action::make('download')
                     ->label('Download')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->visible(fn (Surat $record) => filled($record->generated_file_path))
                     ->url(fn (Surat $record) => route('letters.download', $record))
                     ->openUrlInNewTab(),
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                // Aksi pendukung dikumpulkan di menu ⋯ agar baris tabel tetap ringkas.
+                Tables\Actions\ActionGroup::make([
+                    Tables\Actions\Action::make('verify')
+                        ->label('Verifikasi')
+                        ->icon('heroicon-o-clipboard-document-check')
+                        ->color('info')
+                        ->visible(fn (Surat $record) => in_array($record->status, ['SUBMITTED', 'UNDER_VERIFICATION'], true) && auth()->user()?->can('verify_letter_request'))
+                        ->form([Forms\Components\Textarea::make('note')->label('Catatan')])
+                        ->action(function (Surat $record, array $data) {
+                            app(LetterWorkflowService::class)->verify($record, auth()->user(), $data['note'] ?? null);
+                            Notification::make()->title('Surat terverifikasi')->success()->send();
+                        }),
+                    Tables\Actions\Action::make('reject')
+                        ->label('Tolak')
+                        ->icon('heroicon-o-x-circle')
+                        ->color('danger')
+                        ->visible(fn (Surat $record) => ! in_array($record->status, ['REJECTED', 'ARCHIVED'], true) && (
+                            auth()->user()?->can('reject_letter_request') || auth()->user()?->can('reject_letter')
+                        ))
+                        ->form([Forms\Components\Textarea::make('reason')->label('Alasan')->required()])
+                        ->action(function (Surat $record, array $data) {
+                            app(LetterWorkflowService::class)->reject($record, auth()->user(), $data['reason']);
+                            Notification::make()->title('Surat ditolak')->danger()->send();
+                        }),
+                    Tables\Actions\Action::make('number')
+                        ->label('Nomor (manual)')
+                        ->icon('heroicon-o-hashtag')
+                        ->visible(fn (Surat $record) => $record->status === 'APPROVED' && auth()->user()?->can('generate_letter_number'))
+                        ->action(function (Surat $record) {
+                            app(LetterWorkflowService::class)->generateNumber($record, auth()->user());
+                            Notification::make()->title('Nomor surat dibuat')->success()->send();
+                        }),
+                    Tables\Actions\Action::make('generate')
+                        ->label('Terbitkan PDF')
+                        ->icon('heroicon-o-document-arrow-down')
+                        ->visible(fn (Surat $record) => in_array($record->status, ['APPROVED', 'NUMBERED'], true) && auth()->user()?->can('generate_letter_document'))
+                        ->action(function (Surat $record) {
+                            app(LetterWorkflowService::class)->produceAndArchive($record, auth()->user());
+                            Notification::make()->title('Surat PDF ber-QR dibuat dan diarsipkan')->success()->send();
+                        }),
+                    Tables\Actions\Action::make('distribute')
+                        ->label('Distribusi')
+                        ->icon('heroicon-o-share')
+                        ->visible(fn (Surat $record) => $record->status === 'GENERATED' && auth()->user()?->can('distribute_letter'))
+                        ->action(fn (Surat $record) => app(LetterWorkflowService::class)->distribute($record, auth()->user())),
+                    Tables\Actions\Action::make('archive')
+                        ->label('Arsip')
+                        ->icon('heroicon-o-archive-box')
+                        ->visible(fn (Surat $record) => in_array($record->status, ['GENERATED', 'DISTRIBUTED'], true) && auth()->user()?->can('archive_letter'))
+                        ->action(fn (Surat $record) => app(LetterWorkflowService::class)->archive($record, auth()->user())),
+                    Tables\Actions\EditAction::make(),
+                    Tables\Actions\DeleteAction::make(),
+                ])->label('Lainnya')->icon('heroicon-m-ellipsis-vertical')->color('gray')->tooltip('Aksi lainnya'),
             ])
             ->bulkActions([]);
     }

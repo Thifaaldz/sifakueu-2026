@@ -10,4 +10,5 @@ Artisan::command('inspire', function () {
 
 Schedule::command('sifak:shared:scheduler cleanup-temp-files --days=7')->dailyAt('02:00');
 Schedule::command('sifak:shared:scheduler evaluate-alerts')->dailyAt('03:00');
+Schedule::command('sifak:shared:scheduler escalate-alerts')->hourly();
 Schedule::command('sifak:m5:recalculate')->dailyAt('04:00');

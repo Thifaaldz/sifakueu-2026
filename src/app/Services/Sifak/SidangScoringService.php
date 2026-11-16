@@ -2,6 +2,7 @@
 
 namespace App\Services\Sifak;
 
+use App\Jobs\Sifak\ProcessSidangResultJob;
 use App\Models\Dosen;
 use App\Models\SidangExaminerSummary;
 use App\Models\SidangRegistration;
@@ -18,7 +19,7 @@ class SidangScoringService
 
     public function submitScores(SidangRegistration $registration, Dosen $examiner, array $scores, ?string $generalNote = null): SidangExaminerSummary
     {
-        if (! $registration->assignments()->where('dosen_id', $examiner->id)->whereIn('role', ['PENGUJI_1', 'PENGUJI_2', 'KETUA_SIDANG'])->exists()) {
+        if (! $registration->assignments()->where('dosen_id', $examiner->id)->whereIn('role', ['PENGUJI_1', 'PENGUJI_2', 'KETUA_SIDANG'])->whereIn('status', ['assigned', 'confirmed'])->exists()) {
             throw ValidationException::withMessages(['examiner' => 'Dosen ini bukan penguji sidang terkait.']);
         }
 
@@ -49,7 +50,23 @@ class SidangScoringService
 
         $this->audit->record('SIDANG_EXAMINER_SCORE_SUBMITTED', 'M1', $summary, [], $summary->toArray());
 
+        // Seluruh penguji telah menginput hasil -> hasil sidang difinalisasi dan job latar belakang berjalan.
+        if ($this->allExaminersSubmitted($registration) && ! $registration->result()->exists()) {
+            $this->finalizeResult($registration->fresh(), $generalNote);
+        }
+
         return $summary;
+    }
+
+    public function allExaminersSubmitted(SidangRegistration $registration): bool
+    {
+        $examinerIds = $registration->assignments()
+            ->whereIn('role', config('sifak_m1.policy.required_examiner_roles', ['PENGUJI_1', 'PENGUJI_2']))
+            ->whereIn('status', ['assigned', 'confirmed'])
+            ->pluck('dosen_id');
+
+        return $examinerIds->isNotEmpty()
+            && $registration->examinerSummaries()->whereIn('examiner_id', $examinerIds)->distinct()->count('examiner_id') >= $examinerIds->count();
     }
 
     /**
@@ -111,8 +128,11 @@ class SidangScoringService
             ]
         );
 
-        $registration->update(['status' => $decision === 'lulus_dengan_revisi' ? 'revision' : 'completed']);
+        $registration->update(['status' => 'completed']);
         $this->audit->record('SIDANG_RESULT_FINALIZED', 'M1', $result, [], $result->toArray());
+
+        // Gambar 4.10: hasil sidang memicu job latar belakang (berita acara PDF, status studi, arsip TA ke M7).
+        ProcessSidangResultJob::dispatchFlow($registration->tenant_id, $registration->id, Auth::id());
 
         return $result;
     }
@@ -126,20 +146,13 @@ class SidangScoringService
 
     private function recommendation(float $score): string
     {
-        if ($score >= config('sifak_m1.score.pass_threshold')) {
-            return 'lulus';
-        }
-
-        return $score >= config('sifak_m1.score.revision_threshold') ? 'revisi' : 'mengulang';
+        return $this->decision($score);
     }
 
+    /** Proposal Revisi 57 (Tabel 4.2): hasil sidang berupa lulus atau tidak lulus. */
     private function decision(float $score): string
     {
-        if ($score >= config('sifak_m1.score.pass_threshold')) {
-            return 'lulus';
-        }
-
-        return $score >= config('sifak_m1.score.revision_threshold') ? 'lulus_dengan_revisi' : 'mengulang';
+        return $score >= (float) config('sifak_m1.score.pass_threshold', 70) ? 'lulus' : 'tidak_lulus';
     }
 
     private function grade(float $score): string

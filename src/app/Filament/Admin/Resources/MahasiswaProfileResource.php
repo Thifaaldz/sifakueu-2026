@@ -9,9 +9,12 @@ use App\Services\Sifak\StudentProfileService;
 use App\Filament\Support\MahasiswaOwnership;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Arr;
+use Illuminate\Validation\ValidationException;
 
 class MahasiswaProfileResource extends Resource
 {
@@ -35,6 +38,11 @@ class MahasiswaProfileResource extends Resource
 
     public static function table(Table $table): Table
     {
+        return \App\Filament\Support\CardTable::apply(self::baseTable($table), 'filament.cards.mahasiswa-profile', ['md' => 2]);
+    }
+
+    private static function baseTable(Table $table): Table
+    {
         return $table->columns([
             Tables\Columns\TextColumn::make('mahasiswa.nim')->label('NIM')->searchable(),
             Tables\Columns\TextColumn::make('mahasiswa.name')->label('Mahasiswa')->searchable(),
@@ -48,6 +56,30 @@ class MahasiswaProfileResource extends Resource
                 ->icon('heroicon-o-arrow-path')
                 ->visible(fn () => auth()->user()?->can('recalculate_student_profile') || auth()->user()?->can('update_mahasiswa::profile'))
                 ->action(fn (MahasiswaProfile $record) => app(StudentProfileService::class)->recalculate($record->mahasiswa)),
+            // Gambar 4.15: bila SKS ditempuh >= 50% kurikulum, mahasiswa menginput keahlian yang ingin dicapai.
+            Tables\Actions\Action::make('targetSkills')
+                ->label('Keahlian Target')
+                ->icon('heroicon-o-light-bulb')
+                ->visible(fn (MahasiswaProfile $record) => $record->mahasiswa?->user_id === auth()->id() || auth()->user()?->can('recalculate_student_profile'))
+                ->fillForm(fn (MahasiswaProfile $record) => ['skills' => app(StudentProfileService::class)->targetSkills($record->mahasiswa)])
+                ->form(fn (MahasiswaProfile $record) => [
+                    Forms\Components\Placeholder::make('eligibility')
+                        ->label('Syarat rekomendasi')
+                        ->content(app(StudentProfileService::class)->eligibility($record->mahasiswa)['reason']),
+                    Forms\Components\TagsInput::make('skills')
+                        ->label('Keahlian yang ingin dicapai')
+                        ->placeholder('mis. Data Science, UI/UX, Cyber Security')
+                        ->disabled(! app(StudentProfileService::class)->eligibility($record->mahasiswa)['eligible'])
+                        ->required(),
+                ])
+                ->action(function (MahasiswaProfile $record, array $data) {
+                    try {
+                        app(StudentProfileService::class)->setTargetSkills($record->mahasiswa, $data['skills'] ?? []);
+                        Notification::make()->title('Rekomendasi profil lulusan diperbarui')->body('Tiga profil teratas beserta gap CPL tersedia di menu Rekomendasi Mahasiswa.')->success()->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->title('Rekomendasi profil lulusan belum ditampilkan')->body(implode("\n", Arr::flatten($exception->errors())))->warning()->send();
+                    }
+                }),
             Tables\Actions\EditAction::make(),
         ])->bulkActions([]);
     }

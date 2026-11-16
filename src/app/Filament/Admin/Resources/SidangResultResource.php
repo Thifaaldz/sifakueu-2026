@@ -24,15 +24,14 @@ class SidangResultResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')->searchable()->preload()->required(),
+            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->registration_number ?: ('Draft #' . $record->getKey() . ' — ' . ($record->mahasiswa?->name ?? '-')))
+                ->searchable()->preload()->required(),
             Forms\Components\TextInput::make('final_score')->numeric()->default(0),
             Forms\Components\TextInput::make('final_grade'),
             Forms\Components\Select::make('decision')->required()->options([
                 'lulus' => 'Lulus',
-                'lulus_dengan_revisi' => 'Lulus dengan Revisi',
-                'mengulang' => 'Mengulang',
                 'tidak_lulus' => 'Tidak Lulus',
-                'ditunda' => 'Ditunda',
             ]),
             Forms\Components\Textarea::make('decision_note')->columnSpanFull(),
             Forms\Components\DateTimePicker::make('published_at'),

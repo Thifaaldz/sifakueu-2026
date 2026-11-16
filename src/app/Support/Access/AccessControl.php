@@ -6,6 +6,7 @@ class AccessControl
 {
     public const ROLES = [
         'super_admin',
+        'admin_universitas',
         'admin_fakultas',
         'admin_prodi',
         'mahasiswa',
@@ -44,13 +45,26 @@ class AccessControl
     ];
 
     public const TENANT_BUSINESS_PERMISSIONS = [
+        // Tabel 4.1 (Revisi 57): Admin Fakultas mengurus fakultas sekaligus program studinya.
+        // M1 L,S,K; M2 L,K; M3 L,M; M4 –; M5 K (impor CSV publikasi); M6 L,M; M7 L,M.
         'admin_fakultas' => [
+            // Manajemen tenant dan data master (fakultas, prodi, kurikulum, dosen, mahasiswa).
             'manage_tenant_profile',
             'manage_tenant_users',
             'manage_tenant_roles',
             'manage_master_data',
             'view_tenant_reports',
             'manage_tenant_settings',
+            // M1: menghubungi dosen penguji, tindak lanjut ke Kaprodi, menyusun jadwal sidang.
+            'view_sidang',
+            'manage_sidang_registration',
+            'manage_sidang_requirement',
+            'confirm_examiner_availability',
+            'manage_sidang_schedule',
+            'finalize_sidang_schedule',
+            'publish_sidang_result',
+            'generate_sidang_minutes',
+            // M2: katalog, template, nomor, dan arsip surat.
             'manage_surat',
             'verify_surat',
             'generate_nomor_surat',
@@ -72,20 +86,22 @@ class AccessControl
             'archive_letter',
             'view_letter_archive',
             'export_letter_report',
-            'view_sidang',
-            'manage_sidang_registration',
-            'verify_sidang_registration',
-            'manage_sidang_schedule',
-            'generate_sidang_minutes',
+            // M3: lihat dan pantau dasbor.
             'view_faculty_monitoring',
             'view_monitoring_dashboard',
             'view_monitoring_trend',
             'export_monitoring_report',
-            'manage_ta_repository',
-            'finalize_ta_document',
-            'compile_ta_document',
-            'publish_ta_repository',
-            'change_repository_access',
+            // M5: kelola (impor CSV) data publikasi dosen.
+            'import_dosen_publication',
+            // M6: lihat dan pantau dasbor profil mahasiswa.
+            'view_student_profile',
+            'view_student_profile_dashboard',
+            'export_student_profile_report',
+            // M7: lihat dan pantau progres dokumen TA.
+            'view_ta_status',
+            'view_ta_monitoring',
+            'view_ta_progress',
+            'view_final_ta_document',
             'view_faculty_reports',
         ],
         'admin_prodi' => [
@@ -93,37 +109,19 @@ class AccessControl
             'manage_prodi_dosen',
             'manage_mata_kuliah',
             'manage_kurikulum',
-            'verify_sidang',
-            'verify_sidang_registration',
-            'assign_examiner',
             'manage_sidang_schedule',
             'manage_sidang_requirement',
-            'manage_sidang_assignment',
             'finalize_sidang_schedule',
             'finalize_sidang_result',
             'publish_sidang_result',
             'generate_sidang_minutes',
-            'manage_class_schedule',
-            'manage_krs_period',
-            'manage_course_offering',
             'view_krs_monitoring',
-            'view_course_demand',
-            'manage_class',
-            'manage_lecturer_plotting',
-            'view_lecturer_recommendation',
-            'accept_lecturer_recommendation',
-            'manage_schedule',
-            'view_schedule_conflict',
-            'resolve_schedule_conflict',
             'export_krs',
-            'export_schedule',
             'view_letter_request',
             'verify_letter_request',
             'request_letter_revision',
             'reject_letter_request',
-            'generate_dosen_matching',
             'review_dosen_recommendation',
-            'accept_dosen_recommendation',
             'view_prodi_monitoring',
             'view_prodi_alert',
             'escalate_alert',
@@ -159,12 +157,10 @@ class AccessControl
         'mahasiswa' => [
             'view_own_profile',
             'update_own_profile',
-            'create_krs',
             'create_own_krs',
             'update_own_krs',
             'submit_own_krs',
             'view_own_krs',
-            'view_schedule',
             'submit_sidang',
             'view_own_sidang',
             'create_own_sidang_registration',
@@ -196,12 +192,12 @@ class AccessControl
             'submit_ta_document',
             'view_own_ta_history',
             'download_ta_document',
-            'view_related_dosen_schedule',
         ],
         'dosen' => [
+            // M1: konfirmasi kesediaan menguji.
+            'respond_examiner_request',
             'view_own_dosen_profile',
             'update_own_dosen_profile',
-            'view_own_schedule',
             'view_own_workload',
             'manage_consultation_schedule',
             'manage_own_dosen_profile',
@@ -280,6 +276,9 @@ class AccessControl
             'view_examiner_history',
         ],
         'kaprodi' => [
+            // M1 (Revisi 57): persetujuan rekomendasi penguji dan perubahan penguji.
+            'approve_examiner_recommendation',
+            'change_sidang_examiner',
             'view_prodi_dashboard',
             'view_prodi_monitoring',
             'view_prodi_alert',
@@ -289,17 +288,12 @@ class AccessControl
             'view_monitoring_trend',
             'export_monitoring_report',
             'approve_prodi_process',
-            'validate_dosen_plotting',
             'view_dosen_matching',
             'review_dosen_recommendation',
-            'accept_dosen_recommendation',
-            'accept_lecturer_recommendation',
-            'finalize_schedule',
             'approve_sidang_process',
             'view_sidang_monitoring',
             'finalize_sidang_result',
             'view_krs_monitoring',
-            'view_course_demand',
             'view_dosen_workload',
             'view_competency_gap',
             'validate_rumpun',
@@ -426,56 +420,57 @@ class AccessControl
                 self::crudFor(['tenant', 'user', 'role', 'activity']),
                 ['widget_OverlookWidget', 'widget_LatestAccessLogs'],
             ))),
-            'admin_fakultas' => array_values(array_unique(array_merge(
+            // Tabel 4.1 (Revisi 57): Admin Fakultas mengelola seluruh program studi pada fakultas
+            // (M1 L,S,K; M2 L,K; M3 L,M; M4 –; M5 K; M6 L,M; M7 L,M). Admin Prodi memakai hak yang
+            // sama (proposal menggabungkan keduanya); Admin Universitas tanpa batas unit.
+            'admin_universitas', 'admin_fakultas', 'admin_prodi' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['admin_fakultas'],
                 self::crudFor(self::tenantAdminResources()),
+                self::crudFor(self::m1Resources()),
+                self::crudFor(self::m2Resources()),
+                self::readCrudFor(array_merge(['alert'], self::m3ReadOnlyResources())),
+                self::crudFor(['dosen::publikasi']),
+                self::readCrudFor(['dosen::profil']),
+                self::readCrudFor(self::m6ReadOnlyResources()),
+                self::readCrudFor(self::m7ReadOnlyResources()),
                 ['widget_OverlookWidget', 'widget_LatestAccessLogs'],
-            ))),
-            'admin_prodi' => array_values(array_unique(array_merge(
-                self::TENANT_BUSINESS_PERMISSIONS['admin_prodi'],
-                self::readCrudFor(array_merge(['fakultas', 'program::studi', 'mahasiswa', 'dosen', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'rumpun::ilmu', 'kbk', 'krs', 'jadwal::kuliah', 'pendaftaran::sidang', 'dokumen::ta', 'alert'], self::m2Resources(), self::m3Resources(), self::m4Resources(), self::m5Resources(), self::m6Resources(), self::m7ReadOnlyResources(), self::m1Resources())),
-                self::writeCrudFor(array_merge(['mahasiswa', 'dosen', 'mata::kuliah', 'kurikulum', 'krs', 'jadwal::kuliah', 'pendaftaran::sidang'], self::m2OperationalResources(), self::m3OperationalResources(), self::m4OperationalResources(), self::m5OperationalResources(), self::m6OperationalResources(), self::m1OperationalResources(), ['tugas::akhir', 'ta::document'])),
             ))),
             'mahasiswa' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['mahasiswa'],
-                self::readCrudFor(array_merge(['program::studi', 'mahasiswa', 'krs', 'krs::detail', 'krs::validation::result', 'penawaran::mata::kuliah', 'kelas::kuliah', 'jadwal::kuliah', 'jadwal::history', 'pendaftaran::sidang', 'surat', 'alert', 'dokumen::ta', 'dosen', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'jadwal::konsultasi'], self::m2MahasiswaResources(), self::m3MahasiswaResources(), self::m6MahasiswaResources(), self::m7MahasiswaResources(), self::m1MahasiswaResources())),
+                self::readCrudFor(array_merge(['program::studi', 'mahasiswa', 'krs', 'krs::detail', 'krs::validation::result', 'pendaftaran::sidang', 'surat', 'alert', 'dokumen::ta', 'dosen', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'jadwal::konsultasi'], self::m2MahasiswaResources(), self::m3MahasiswaResources(), self::m6MahasiswaResources(), self::m7MahasiswaResources(), self::m1MahasiswaResources())),
                 self::writeCrudFor(array_merge(['krs', 'krs::detail', 'pendaftaran::sidang', 'surat', 'dokumen::ta'], self::m2RequesterWritableResources(), ['tugas::akhir', 'ta::document', 'ta::document::version', 'ta::comment', 'sidang::registration', 'sidang::file'], self::m6MahasiswaWritableResources())),
                 ['update_mahasiswa', 'update_alert'],
             ))),
             'dosen' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['dosen'],
-                self::readCrudFor(array_merge(['program::studi', 'dosen', 'mahasiswa', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'rumpun::ilmu', 'kbk', 'jadwal::kuliah'], self::m2MahasiswaResources(), self::m5DosenResources())),
+                self::readCrudFor(array_merge(['program::studi', 'dosen', 'mahasiswa', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'rumpun::ilmu', 'kbk', 'sidang::registration', 'sidang::assignment'], self::m2MahasiswaResources(), self::m5DosenResources())),
                 self::writeCrudFor(array_merge(['dosen::profil', 'dosen::pendidikan', 'dosen::sertifikasi', 'dosen::publikasi', 'dosen::pengalaman::industri', 'dosen::preferensi::mk', 'jadwal::konsultasi', 'dosen::lokasi'], self::m2RequesterWritableResources())),
-                ['update_dosen'],
+                ['update_dosen', 'update_sidang::assignment'],
             ))),
             'dosen_pa' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['dosen_pa'],
-                self::readCrudFor(array_merge(['dosen', 'mahasiswa', 'jadwal::kuliah', 'jadwal::history', 'krs', 'krs::detail', 'krs::validation::result', 'alert'], self::m3DosenResources(), self::m5DosenResources(), self::m6DosenResources())),
+                self::readCrudFor(array_merge(['dosen', 'mahasiswa', 'krs', 'krs::detail', 'krs::validation::result', 'alert'], self::m3DosenResources(), self::m5DosenResources(), self::m6DosenResources())),
                 self::writeCrudFor(array_merge(['dosen::profil', 'dosen::pendidikan', 'dosen::sertifikasi', 'dosen::publikasi', 'dosen::pengalaman::industri', 'dosen::preferensi::mk', 'jadwal::konsultasi', 'dosen::lokasi'], ['alert::followup'])),
                 ['update_dosen', 'update_krs', 'update_alert'],
             ))),
             'dosen_pembimbing' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['dosen_pembimbing'],
-                self::readCrudFor(array_merge(['dosen', 'mahasiswa', 'jadwal::kuliah', 'dokumen::ta', 'pendaftaran::sidang'], self::m5DosenResources(), self::m7DosenResources(), self::m1DosenResources())),
+                self::readCrudFor(array_merge(['dosen', 'mahasiswa', 'dokumen::ta', 'pendaftaran::sidang'], self::m5DosenResources(), self::m7DosenResources(), self::m1DosenResources())),
                 self::writeCrudFor(array_merge(['dosen::profil', 'dosen::pendidikan', 'dosen::sertifikasi', 'dosen::publikasi', 'dosen::pengalaman::industri', 'dosen::preferensi::mk', 'jadwal::konsultasi', 'dosen::lokasi'], ['ta::review', 'ta::comment', 'ta::approval', 'sidang::revision'])),
                 ['update_dosen', 'update_dokumen::ta', 'update_ta::document'],
             ))),
             'dosen_penguji' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['dosen_penguji'],
-                self::readCrudFor(array_merge(['dosen', 'jadwal::kuliah', 'pendaftaran::sidang', 'dokumen::ta'], self::m5DosenResources(), self::m1DosenResources())),
+                self::readCrudFor(array_merge(['dosen', 'pendaftaran::sidang', 'dokumen::ta'], self::m5DosenResources(), self::m1DosenResources())),
                 self::writeCrudFor(['dosen::profil', 'dosen::pendidikan', 'dosen::sertifikasi', 'dosen::publikasi', 'dosen::pengalaman::industri', 'dosen::preferensi::mk', 'jadwal::konsultasi', 'dosen::lokasi', 'sidang::score', 'sidang::revision']),
-                ['update_dosen', 'update_pendaftaran::sidang', 'update_sidang::score'],
+                ['update_dosen', 'update_pendaftaran::sidang', 'update_sidang::score', 'update_sidang::assignment'],
             ))),
-            'kaprodi' => array_values(array_unique(array_merge(
-                self::TENANT_BUSINESS_PERMISSIONS['kaprodi'],
-                self::readCrudFor(array_merge(['fakultas', 'program::studi', 'mahasiswa', 'dosen', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'krs', 'jadwal::kuliah', 'pendaftaran::sidang', 'dokumen::ta', 'alert', 'rumpun::ilmu', 'kbk'], self::m2ReadOnlyResources(), self::m3Resources(), self::m4Resources(), self::m5Resources(), self::m6Resources(), self::m7ReadOnlyResources(), self::m1Resources())),
-                self::writeCrudFor(['alert::escalation', 'monitoring::override']),
-                ['update_pendaftaran::sidang', 'update_alert', 'update_alert::escalation', 'update_monitoring::override', 'update_rekomendasi::pengampu', 'update_jadwal::kuliah', 'update_jadwal::conflict', 'update_sidang::registration', 'update_sidang::assignment', 'update_sidang::result'],
-            ))),
-            'dekan', 'wd' => array_values(array_unique(array_merge(
+            // Tabel 4.1: Kaprodi, Dekan, dan Wakil Dekan memiliki akses penuh pada M1–M7.
+            'kaprodi', 'dekan', 'wd' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS[$role],
-                self::readCrudFor(array_merge(['fakultas', 'program::studi', 'mahasiswa', 'dosen', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'pendaftaran::sidang', 'surat', 'dokumen::ta', 'alert'], self::m2ReadOnlyResources(), self::m3ReadOnlyResources(), self::m4ReadOnlyResources(), self::m5ReadOnlyResources(), self::m6ReadOnlyResources(), self::m7ReadOnlyResources(), self::m1ReadOnlyResources())),
-                ['update_surat'],
+                self::moduleBusinessPermissions(),
+                self::crudFor(self::moduleResources()),
+                self::readCrudFor(['fakultas', 'program::studi', 'mahasiswa', 'dosen', 'mata::kuliah', 'kurikulum', 'tahun::akademik', 'semester', 'ruangan', 'rumpun::ilmu', 'kbk']),
             ))),
             'kbk' => array_values(array_unique(array_merge(
                 self::TENANT_BUSINESS_PERMISSIONS['kbk'],
@@ -500,11 +495,45 @@ class AccessControl
         };
     }
 
+    /**
+     * Resource modul M1–M7 (tanpa data master, pengguna, dan layanan sistem).
+     */
+    public static function moduleResources(): array
+    {
+        return array_values(array_unique(array_merge(
+            ['krs', 'alert'],
+            self::m1Resources(),
+            self::m2Resources(),
+            self::m3Resources(),
+            self::m4Resources(),
+            self::m5Resources(),
+            self::m6Resources(),
+            self::m7Resources(),
+        )));
+    }
+
+    /**
+     * Seluruh tindakan bisnis M1–M7 (dipakai peran berakses penuh), tanpa hak administrasi tenant.
+     */
+    public static function moduleBusinessPermissions(): array
+    {
+        $tenantAdministration = ['manage_tenant_profile', 'manage_tenant_users', 'manage_tenant_roles', 'manage_master_data', 'manage_tenant_settings', 'manage_prodi_students', 'manage_prodi_dosen'];
+
+        return array_values(array_diff(array_unique(array_merge(
+            self::TENANT_BUSINESS_PERMISSIONS['admin_fakultas'],
+            self::TENANT_BUSINESS_PERMISSIONS['admin_prodi'],
+            self::TENANT_BUSINESS_PERMISSIONS['kaprodi'],
+            self::TENANT_BUSINESS_PERMISSIONS['dekan'],
+        )), $tenantAdministration));
+    }
+
     public static function crudPermissions(): array
     {
         return self::crudFor(array_values(array_unique(array_merge(
             self::platformResources(),
             self::tenantAdminResources(),
+            self::moduleResources(),
+            ['jadwal::kuliah', 'penawaran::mata::kuliah', 'kelas::kuliah', 'plotting::dosen', 'jadwal::history', 'jadwal::conflict', 'periode::krs', 'pendaftaran::sidang', 'dokumen::ta'],
             ['activity'],
         ))));
     }
@@ -514,6 +543,9 @@ class AccessControl
         return ['tenant', 'user', 'role'];
     }
 
+    /**
+     * Data master dan layanan sistem tenant yang dikelola Admin Fakultas (Manajemen Tenant).
+     */
     public static function tenantAdminResources(): array
     {
         return [
@@ -530,24 +562,19 @@ class AccessControl
             'ruangan',
             'rumpun::ilmu',
             'kbk',
-            'krs',
-            'jadwal::kuliah',
-            ...self::m4Resources(),
-            'pendaftaran::sidang',
-            ...self::m1Resources(),
-            ...self::m2Resources(),
-            'alert',
-            ...self::m3Resources(),
-            'dokumen::ta',
-            ...self::m6Resources(),
-            ...self::m7Resources(),
+            'keahlian',
+            'cpl',
+            'plo',
+            'pemetaan::cpl::plo',
+            'pemetaan::mk::cpl',
+            'indikator::kinerja',
+            'graduate::profile',
             'audit::log',
             'sifak::notification',
             'notification::template',
             'stored::file',
             'workflow::history',
             'scheduled::task::log',
-            ...self::m5Resources(),
         ];
     }
 
@@ -581,12 +608,10 @@ class AccessControl
             'letter::form::field',
             'letter::request::value',
             'letter::attachment',
-            'letter::verification',
             'letter::number::sequence',
             'letter::number',
             'letter::template',
             'generated::letter',
-            'letter::verification::token',
             'letter::distribution',
             'letter::archive',
         ];
@@ -610,7 +635,6 @@ class AccessControl
             'surat::approval',
             'letter::request::value',
             'letter::attachment',
-            'letter::verification',
             'letter::number',
             'generated::letter',
             'letter::distribution',
@@ -693,6 +717,8 @@ class AccessControl
             'plo',
             'pemetaan::mk::cpl',
             'pemetaan::cpl::plo',
+            'indikator::kinerja',
+            'mahasiswa::ik::score',
             'mahasiswa::cpl::score',
             'mahasiswa::plo::score',
             'graduate::profile',
@@ -724,6 +750,8 @@ class AccessControl
             'mahasiswa::mbkm',
             'cpl',
             'plo',
+            'indikator::kinerja',
+            'mahasiswa::ik::score',
             'mahasiswa::cpl::score',
             'mahasiswa::plo::score',
             'graduate::profile',
@@ -765,42 +793,20 @@ class AccessControl
 
     public static function m4Resources(): array
     {
-        return [
-            'periode::krs',
-            'penawaran::mata::kuliah',
-            'krs::detail',
-            'krs::validation::result',
-            'kelas::kuliah',
-            'plotting::dosen',
-            'jadwal::history',
-            'jadwal::conflict',
-        ];
+        // Revisi 57: M4 dibatasi pada unggah, validasi, dan penyimpanan KRS dan KHS.
+        return ['krs::detail', 'krs::validation::result'];
     }
 
     public static function m4OperationalResources(): array
     {
-        return [
-            'periode::krs',
-            'penawaran::mata::kuliah',
-            'krs::detail',
-            'kelas::kuliah',
-            'plotting::dosen',
-            'jadwal::conflict',
-        ];
+        // Revisi 57: M4 dibatasi pada unggah, validasi, dan penyimpanan KRS dan KHS.
+        return ['krs::detail', 'krs::validation::result'];
     }
 
     public static function m4ReadOnlyResources(): array
     {
-        return [
-            'periode::krs',
-            'penawaran::mata::kuliah',
-            'krs::detail',
-            'krs::validation::result',
-            'kelas::kuliah',
-            'plotting::dosen',
-            'jadwal::history',
-            'jadwal::conflict',
-        ];
+        // Revisi 57: M4 dibatasi pada unggah, validasi, dan penyimpanan KRS dan KHS.
+        return ['krs::detail', 'krs::validation::result'];
     }
 
     public static function m1Resources(): array

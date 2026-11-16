@@ -24,27 +24,27 @@ Tambahkan host lokal jika belum ada:
 
 ```text
 127.0.0.1 sifakueu.test
-127.0.0.1 fasilkom.sifakueu.test
+127.0.0.1 ueu.sifakueu.test
 ```
 
 Link utama:
 
 ```text
 Super Admin      : https://sifakueu.test/admin
-Admin Tenant     : https://fasilkom.sifakueu.test/admin
-Mahasiswa Tenant : https://fasilkom.sifakueu.test/mahasiswa
-Dosen Tenant     : https://fasilkom.sifakueu.test/dosen
-Pimpinan Tenant  : https://fasilkom.sifakueu.test/pimpinan
+Admin Tenant     : https://ueu.sifakueu.test/admin
+Mahasiswa Tenant : https://ueu.sifakueu.test/mahasiswa
+Dosen Tenant     : https://ueu.sifakueu.test/dosen
+Pimpinan Tenant  : https://ueu.sifakueu.test/pimpinan
 ```
 
-Login bersama: semua role memakai satu halaman login per host (`https://fasilkom.sifakueu.test/login` atau `/admin/login`; pusat: `https://sifakueu.test/admin/login`). Setelah login, user diarahkan otomatis ke panel sesuai role (pemetaan di `src/app/Support/Access/PanelAccess.php`, policy `access-panel` di `src/app/Policies/PanelPolicy.php`). URL `/dosen/login`, `/mahasiswa/login`, `/pimpinan/login` diarahkan ke login bersama.
+Login bersama: semua role memakai satu halaman login per host (`https://ueu.sifakueu.test/login` atau `/admin/login`; pusat: `https://sifakueu.test/admin/login`). Setelah login, user diarahkan otomatis ke panel sesuai role (pemetaan di `src/app/Support/Access/PanelAccess.php`, policy `access-panel` di `src/app/Policies/PanelPolicy.php`). URL `/dosen/login`, `/mahasiswa/login`, `/pimpinan/login` diarahkan ke login bersama.
 
 Catatan: sertifikat SSL lokal berada di `nginx/ssl`. Jalankan `./scripts/sifak-local-setup.sh` untuk generate mkcert wildcard `sifakueu.test` dan `*.sifakueu.test`, sync `/etc/hosts`, lalu restart Nginx.
 
 Jika muncul `DNS_PROBE_FINISHED_NXDOMAIN`, berarti domain lokal belum terdaftar di `/etc/hosts`. Jalankan:
 
 ```bash
-sudo sh -c 'printf "\n127.0.0.1 sifakueu.test\n127.0.0.1 fasilkom.sifakueu.test\n" >> /etc/hosts'
+sudo sh -c 'printf "\n127.0.0.1 sifakueu.test\n127.0.0.1 ueu.sifakueu.test\n" >> /etc/hosts'
 ```
 
 Lalu buka ulang browser atau flush DNS cache browser.
@@ -70,18 +70,30 @@ Panel    : https://sifakueu.test/admin
 Admin FASILKOM
 Email    : admin.fasilkom@sifak.local
 Password : password
-Panel    : https://fasilkom.sifakueu.test/admin
+Panel    : https://ueu.sifakueu.test/admin
 
 Dosen
 Email    : dosen.pembimbing.fasilkom@sifak.local
 Password : password
-Panel    : https://fasilkom.sifakueu.test/dosen
+Panel    : https://ueu.sifakueu.test/dosen
 
 Mahasiswa
 Email    : mahasiswa.fasilkom@sifak.local
 Password : password
-Panel    : https://fasilkom.sifakueu.test/mahasiswa
+Panel    : https://ueu.sifakueu.test/mahasiswa
 ```
+
+## Data Seeder
+
+Sumber mentah ada di `docs/dataseeder`, hasil olahan di `src/database/seeders/data`:
+
+| Data | Sumber | Seeder |
+|---|---|---|
+| Kurikulum 2022 SI (55 MK, CPL, CPMK, Sub-CPMK, **RPS dummy/draf**) | `Kurikulum 2022 - Sistem Informasi.pdf` → `kurikulum_si_2022.json` | `SistemInformasiKurikulum2022Seeder` |
+| Kurikulum OBE SI 2026 (27 MK, **RPS asli**, 11 CPL, 43 IK resmi) | `seeder RPS 2026/` + `CPL & Indikator Kinerja.pdf` → `kurikulum_si_2026.json` (`scripts/rps/parse_rps_2026.py`, `scripts/rps/enrich_ik_2026.py`) | `SistemInformasiKurikulumObeSeeder` |
+| Dosen FASILKOM (63 dosen, NIDN, jabatan, serdos, homebase) + publikasi Google Scholar 2022–2024 | `Data Dosen Fasilkom 05 Juni 2026.xlsx` + `Penelitian Dosen SI (Google Schoolar).xlsx` → `dosen_fasilkom_2026.json` (`scripts/dosen/build_dosen_2026.py`) | `FasilkomDosenProfilingSeeder` |
+
+Setelah seeding, jalankan `php artisan sifak:m5:recalculate --slug=<slug>` agar rumpun ilmu dosen dihitung dari publikasinya (TF-IDF + cosine similarity).
 
 ## Modul Sistem
 
@@ -89,11 +101,11 @@ Panel    : https://fasilkom.sifakueu.test/mahasiswa
 M1 - Sidang Sempro & TA
 M2 - Surat Menyurat
 M3 - Monitoring & Alert
-M4 - KRS & Penjadwalan
+M4 - KRS & KHS (unggah dari SIAKAD)
 M5 - Profiling Dosen & Rekomendasi Pengajaran
 M6 - Profiling Mahasiswa & Rekomendasi Profil Lulusan
 M7 - Manajemen Dokumen TA & Repositori Digital
-MT - Multi-Tenant Fakultas
+MT - Multi-Tenant Universitas (fakultas & prodi di dalam tenant)
 ```
 
 ## Jobdesk Role
@@ -355,6 +367,7 @@ docker compose exec php php artisan optimize:clear
 ## Catatan Implementasi
 
 - Central/Super Admin lokal memakai `sifakueu.test/admin`.
-- Tenant aktif diselesaikan dari subdomain, misalnya `fasilkom.sifakueu.test`.
+- Tenant = universitas. Tenant aktif diselesaikan dari subdomain, misalnya `ueu.sifakueu.test` (Universitas Esa Unggul).
+- Di dalam tenant ada fakultas dan prodi. Kolom `users.fakultas_id` / `users.program_studi_id` membatasi data di panel admin & pimpinan (lihat `SifakResourceScope::forAcademicUnit`); user tanpa unit (`admin_universitas`) melihat seluruh universitas.
 - Isolasi data tenant dilakukan dengan database-per-tenant dan koneksi database dinamis.
 - Fitur PDF/DOCX final, WhatsApp gateway, SSO kampus, dan integrasi kalender masih disiapkan sebagai tahap lanjutan.

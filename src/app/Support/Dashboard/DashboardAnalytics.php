@@ -60,7 +60,7 @@ class DashboardAnalytics
                 'title' => 'Alur Surat',
                 'hint' => 'Diajukan → diverifikasi → disetujui → dinomori & dibuat → didistribusikan.',
                 'icon' => 'heroicon-o-envelope',
-                'roles' => ['admin_prodi', 'admin_fakultas', 'kaprodi', 'dekan', 'wd'],
+                'roles' => ['admin_prodi', 'admin_universitas', 'admin_fakultas', 'kaprodi', 'dekan', 'wd'],
                 'stages' => [
                     'masuk' => ['Masuk', ['SUBMITTED', 'UNDER_VERIFICATION', 'VERIFIED'], 'warning'],
                     'revisi' => ['Perlu Revisi', ['REVISION_REQUIRED'], 'danger'],
@@ -72,13 +72,14 @@ class DashboardAnalytics
             'sidang' => [
                 'resource' => R\SidangRegistrationResource::class,
                 'title' => 'Alur Pendaftaran Sidang',
-                'hint' => 'Diajukan → verifikasi syarat → plotting penguji → terjadwal → selesai.',
+                'hint' => 'Syarat valid → approval rekomendasi penguji (Kaprodi) → konfirmasi kesediaan → terjadwal → selesai.',
                 'icon' => 'heroicon-o-academic-cap',
-                'roles' => ['admin_prodi', 'kaprodi', 'dekan', 'wd', 'baak'],
+                'roles' => ['admin_prodi', 'admin_fakultas', 'kaprodi', 'dekan', 'wd', 'baak'],
                 'stages' => [
-                    'diajukan' => ['Diajukan', ['submitted', 'under_verification'], 'warning'],
-                    'perbaikan' => ['Perlu Perbaikan', ['draft', 'revision_required'], 'danger'],
-                    'plotting' => ['Siap Plotting', ['verified', 'ready_for_plotting'], 'info'],
+                    'perbaikan' => ['Draft / Ditolak', ['draft', 'rejected', 'revision_required'], 'danger'],
+                    'approval' => ['Approval Penguji', ['awaiting_examiner_approval'], 'warning'],
+                    'kesediaan' => ['Konfirmasi Kesediaan', ['awaiting_examiner_confirmation'], 'info'],
+                    'ubah' => ['Ubah Penguji', ['examiner_declined', 'examiner_change_required'], 'danger'],
                     'terjadwal' => ['Terjadwal', ['scheduled', 'revision'], 'info'],
                     'selesai' => ['Selesai', ['completed'], 'success'],
                 ],
@@ -237,7 +238,7 @@ class DashboardAnalytics
     public function kpis(): array
     {
         $kpis = [];
-        $staff = $this->user->hasAnyRole(['admin_fakultas', 'admin_prodi', 'kaprodi', 'dekan', 'wd', 'lpm', 'baak']);
+        $staff = $this->user->hasAnyRole(['admin_universitas', 'admin_fakultas', 'admin_prodi', 'kaprodi', 'dekan', 'wd', 'lpm', 'baak']);
 
         if ($staff && $this->can(R\MahasiswaResource::class)) {
             $kpis[] = $this->safeKpi(function () {
@@ -264,7 +265,7 @@ class DashboardAnalytics
             });
         }
 
-        if ($this->can(R\SuratResource::class) && $this->user->hasAnyRole(['admin_prodi', 'admin_fakultas', 'kaprodi', 'dekan', 'wd'])) {
+        if ($this->can(R\SuratResource::class) && $this->user->hasAnyRole(['admin_prodi', 'admin_universitas', 'admin_fakultas', 'kaprodi', 'dekan', 'wd'])) {
             $kpis[] = $this->safeKpi(function () {
                 $query = R\SuratResource::getEloquentQuery();
                 $done = (clone $query)->whereIn('status', ['DISTRIBUTED', 'ARCHIVED'])->where('updated_at', '>=', now()->startOfMonth())->count();
@@ -342,7 +343,7 @@ class DashboardAnalytics
             $charts[] = 'trend';
         }
 
-        if ($this->user->hasAnyRole(['admin_fakultas', 'admin_prodi', 'kaprodi', 'dekan', 'wd', 'lpm', 'baak'])) {
+        if ($this->user->hasAnyRole(['admin_universitas', 'admin_fakultas', 'admin_prodi', 'kaprodi', 'dekan', 'wd', 'lpm', 'baak'])) {
             $charts[] = 'risk';
         }
 
@@ -398,6 +399,7 @@ class DashboardAnalytics
             'baak' => ['Hasil sidang terpublikasi' => [R\SidangResultResource::class, 'published_at', fn (Builder $q) => $q->whereNotNull('published_at')]],
             'kbk' => ['Rekomendasi pengampu' => [R\RekomendasiPengampuResource::class, 'created_at', null]],
         ];
+        $candidates['admin_universitas'] = $candidates['admin_fakultas'];
 
         $series = [];
 
@@ -477,7 +479,7 @@ class DashboardAnalytics
             [
                 'label' => 'Daftar Sidang',
                 'detail' => $sidang ? DashboardData::statusLabel($sidang->status) : 'Belum mendaftar',
-                'done' => $sidang && ! in_array($sidang->status, ['draft', 'revision_required', 'submitted', 'under_verification'], true),
+                'done' => $sidang && ! in_array($sidang->status, ['draft', 'rejected', 'revision_required'], true),
                 'url' => $url(R\SidangRegistrationResource::class, $sidang ? 'index' : 'create'),
             ],
             [
@@ -548,7 +550,7 @@ class DashboardAnalytics
             'mahasiswa' => 'mahasiswa',
             'dosen' => 'dosen', 'dosen_pa' => 'dosen', 'dosen_pembimbing' => 'dosen', 'dosen_penguji' => 'dosen', 'kepala_laboratorium' => 'dosen', 'kbk' => 'dosen',
             'admin_prodi' => 'admin_prodi',
-            'admin_fakultas' => 'admin_fakultas', 'super_admin' => 'admin_fakultas',
+            'admin_universitas' => 'admin_fakultas', 'admin_fakultas' => 'admin_fakultas', 'super_admin' => 'admin_fakultas',
             'kaprodi' => 'pimpinan', 'dekan' => 'pimpinan', 'wd' => 'pimpinan',
             'lpm' => 'mutu', 'baak' => 'pimpinan',
         ];

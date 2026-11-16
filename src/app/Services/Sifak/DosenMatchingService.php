@@ -7,21 +7,23 @@ use App\Models\MataKuliah;
 use App\Models\MatriksKesesuaian;
 use App\Models\Semester;
 use App\Services\Shared\Audit\AuditService;
-use Illuminate\Support\Str;
 
 class DosenMatchingService
 {
     public function __construct(
         private readonly DosenWorkloadService $workloads,
+        private readonly DosenProfilingService $profiling,
         private readonly AuditService $audit,
     ) {}
 
     public function calculate(Dosen $dosen, MataKuliah $mataKuliah, ?Semester $semester = null): MatriksKesesuaian
     {
-        $rumpunScore = $this->scoreRumpun($dosen, $mataKuliah);
-        $historyScore = $this->scoreHistory($dosen, $mataKuliah);
-        $publicationScore = $this->scorePublications($dosen, $mataKuliah);
-        $certificationScore = $this->scoreCertifications($dosen, $mataKuliah);
+        // Rumpun, riwayat mengajar, publikasi, dan sertifikasi dihitung oleh profiling M5.
+        $profile = $this->profiling->scoreCourse($dosen, $mataKuliah, $semester);
+        $rumpunScore = (int) round($profile['rumpun']);
+        $historyScore = (int) round($profile['history']);
+        $publicationScore = (int) round($profile['publication']);
+        $certificationScore = (int) round($profile['certification']);
         $preferenceScore = $this->scorePreference($dosen, $mataKuliah, $semester);
         $overloadPenalty = $this->workloads->penaltyFor($dosen, $semester);
 
@@ -41,6 +43,7 @@ class DosenMatchingService
             'preference' => ['score' => $preferenceScore, 'weight' => $weights['preference'], 'weighted' => round($weights['preference'] * $preferenceScore, 2)],
             'overload_penalty' => $overloadPenalty,
             'threshold' => config('sifak_m5.matching.threshold'),
+            'evidence' => $profile['evidence'],
         ];
 
         $matrix = MatriksKesesuaian::updateOrCreate(
@@ -67,57 +70,6 @@ class DosenMatchingService
         $this->audit->record('MATCHING_MATRIX_CALCULATED', 'M5', $matrix, [], $matrix->toArray());
 
         return $matrix;
-    }
-
-    private function scoreRumpun(Dosen $dosen, MataKuliah $mataKuliah): int
-    {
-        if ($dosen->rumpun_ilmu_id && $dosen->rumpun_ilmu_id === $mataKuliah->rumpun_ilmu_id) {
-            return 100;
-        }
-
-        if ($dosen->kbk_id && $dosen->kbk?->name && Str::contains(Str::lower($mataKuliah->name), Str::lower($dosen->kbk->name))) {
-            return 80;
-        }
-
-        return 40;
-    }
-
-    private function scoreHistory(Dosen $dosen, MataKuliah $mataKuliah): int
-    {
-        $histories = $dosen->riwayatMengajars()->where('mata_kuliah_id', $mataKuliah->id)->get();
-
-        if ($histories->isEmpty()) {
-            return min(60, (int) $dosen->teaching_load_sks * 8);
-        }
-
-        $experience = min(70, $histories->count() * 20);
-        $evaluation = (float) $histories->avg('average_evaluation');
-
-        return min(100, $experience + ($evaluation > 0 ? (int) min(30, $evaluation * 6) : 10));
-    }
-
-    private function scorePublications(Dosen $dosen, MataKuliah $mataKuliah): int
-    {
-        $needle = Str::lower($mataKuliah->name . ' ' . $mataKuliah->rumpunIlmu?->name);
-
-        $matches = $dosen->publikasis()
-            ->get()
-            ->filter(fn ($publication) => Str::contains($needle, Str::lower((string) $publication->field))
-                || collect($publication->keywords ?? [])->contains(fn ($keyword) => Str::contains($needle, Str::lower((string) $keyword))));
-
-        return min(100, $matches->count() * 25);
-    }
-
-    private function scoreCertifications(Dosen $dosen, MataKuliah $mataKuliah): int
-    {
-        $needle = Str::lower($mataKuliah->name . ' ' . $mataKuliah->rumpunIlmu?->name);
-
-        $matches = $dosen->sertifikasis()
-            ->where('validation_status', 'validated')
-            ->get()
-            ->filter(fn ($certification) => Str::contains($needle, Str::lower((string) $certification->field)));
-
-        return min(100, $matches->count() * 30);
     }
 
     private function scorePreference(Dosen $dosen, MataKuliah $mataKuliah, ?Semester $semester): int

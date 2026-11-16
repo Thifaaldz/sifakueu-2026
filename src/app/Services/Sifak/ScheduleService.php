@@ -4,6 +4,7 @@ namespace App\Services\Sifak;
 
 use App\Models\JadwalHistory;
 use App\Models\JadwalKuliah;
+use App\Models\Mahasiswa;
 use App\Services\Shared\Audit\AuditService;
 use App\Services\Shared\Notification\NotificationService;
 use Illuminate\Support\Facades\Auth;
@@ -38,6 +39,9 @@ class ScheduleService
         ]);
 
         $this->audit->record('SCHEDULE_FINALIZED', 'M4', $schedule, $old, $schedule->fresh()->toArray());
+
+        // Fitur pendukung di luar alur proposal Revisi 61: jadwal ditetapkan dan notifikasi dikirim ke dosen pengampu dan mahasiswa peserta.
+        $this->notifyScheduleFinalized($schedule->fresh(['dosen', 'mataKuliah', 'ruangan']));
 
         return $schedule->fresh();
     }
@@ -75,6 +79,25 @@ class ScheduleService
         $this->notifyScheduleChanged($schedule, $reason);
 
         return $schedule->fresh();
+    }
+
+    private function notifyScheduleFinalized(JadwalKuliah $schedule): void
+    {
+        $days = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        $studentUserIds = Mahasiswa::query()
+            ->whereIn('id', $this->conflicts->studentIds($schedule))
+            ->pluck('user_id');
+
+        $this->notifications->notifyMany(
+            collect([$schedule->dosen?->user_id])->merge($studentUserIds),
+            'SCHEDULE_FINALIZED',
+            'Jadwal Kuliah Ditetapkan',
+            ($schedule->mataKuliah?->name ?? 'Mata kuliah') . ': ' . ($days[(int) $schedule->day_of_week] ?? '-') . ' '
+                . substr((string) $schedule->starts_at, 0, 5) . '-' . substr((string) $schedule->ends_at, 0, 5)
+                . ($schedule->ruangan?->name ? ', ruang ' . $schedule->ruangan->name : '') . '.',
+            $schedule,
+            email: false
+        );
     }
 
     private function notifyScheduleChanged(JadwalKuliah $schedule, string $reason): void

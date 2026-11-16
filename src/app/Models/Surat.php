@@ -12,7 +12,7 @@ class Surat extends Model
     use BelongsToTenant;
 
     protected $fillable = [
-        'tenant_id',
+        'tenant_id', 'rendered_content',
         'jenis_surat_id',
         'requester_id',
         'requester_type',

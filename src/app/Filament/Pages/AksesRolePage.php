@@ -47,7 +47,7 @@ class AksesRolePage extends Page
         }
 
         if ($panelId === 'admin') {
-            $roles = array_values(array_intersect($roles, ['admin_fakultas', 'admin_prodi']));
+            $roles = array_values(array_intersect($roles, ['admin_universitas', 'admin_fakultas', 'admin_prodi']));
         }
 
         if ($panelId === 'mahasiswa') {

@@ -56,14 +56,29 @@ class DosenWorkloadService
         return $workload;
     }
 
-    public function penaltyFor(Dosen $dosen, ?Semester $semester = null): int
+    /**
+     * Beban dosen yang sudah tercatat; dihitung bila belum ada (tanpa menulis ulang setiap kali).
+     */
+    public function current(Dosen $dosen, ?Semester $semester = null): BebanDosen
     {
-        $workload = BebanDosen::query()
+        return BebanDosen::query()
             ->where('dosen_id', $dosen->id)
             ->when($semester, fn ($query) => $query->where('semester_id', $semester->id), fn ($query) => $query->whereNull('semester_id'))
             ->first() ?? $this->calculate($dosen, $semester);
+    }
 
-        return config('sifak_m5.workload.penalties.' . $workload->workload_status, 0);
+    /**
+     * Ketersediaan dosen (M5): beban berstatus overload dianggap tidak tersedia.
+     */
+    public function isAvailable(Dosen $dosen, ?Semester $semester = null): bool
+    {
+        return $dosen->status === 'active'
+            && ! in_array($this->current($dosen, $semester)->workload_status, config('sifak_flow.m5.unavailable_workload_statuses', ['overload']), true);
+    }
+
+    public function penaltyFor(Dosen $dosen, ?Semester $semester = null): int
+    {
+        return config('sifak_m5.workload.penalties.' . $this->current($dosen, $semester)->workload_status, 0);
     }
 
     private function statusForScore(float $score): string

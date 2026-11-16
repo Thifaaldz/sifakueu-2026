@@ -77,27 +77,27 @@ class DashboardData
             ],
             // Admin Prodi
             'admin_prodi' => [
-                [R\SidangRegistrationResource::class, 'Pendaftaran sidang perlu verifikasi', 'Periksa syarat lalu Verifikasi / Minta Perbaikan.', fn (Builder $q) => $q->whereIn('status', ['submitted', 'under_verification']), 'warning', 'heroicon-o-shield-check'],
-                [R\SidangRegistrationResource::class, 'Siap plotting & penjadwalan', 'Pendaftaran terverifikasi tanpa jadwal final.', fn (Builder $q) => $q->whereIn('status', ['verified', 'ready_for_plotting']), 'info', 'heroicon-o-user-group'],
+                [R\SidangRegistrationResource::class, 'Konfirmasi kesediaan penguji', 'Hubungi dosen penguji yang disetujui Kaprodi.', fn (Builder $q) => $q->where('status', 'awaiting_examiner_confirmation'), 'warning', 'heroicon-o-phone-arrow-up-right'],
+                [R\SidangRegistrationResource::class, 'Penguji tidak bersedia', 'Tindak lanjuti ke Kaprodi untuk mengubah penguji.', fn (Builder $q) => $q->where('status', 'examiner_declined'), 'danger', 'heroicon-o-arrow-up-circle'],
                 [R\SidangScheduleResource::class, 'Jadwal sidang bentrok', 'Jadwalkan ulang lalu finalisasi.', fn (Builder $q) => $q->where('status', 'conflict'), 'danger', 'heroicon-o-exclamation-triangle'],
                 [R\SuratResource::class, 'Surat perlu verifikasi', 'Pengajuan surat yang baru masuk.', fn (Builder $q) => $q->whereIn('status', ['SUBMITTED', 'UNDER_VERIFICATION']), 'warning', 'heroicon-o-envelope-open'],
-                [R\KrsResource::class, 'KRS siap difinalkan', 'Sudah disetujui Dosen PA.', fn (Builder $q) => $q->where('status', 'approved'), 'info', 'heroicon-o-lock-closed'],
-                [R\RekomendasiPengampuResource::class, 'Rekomendasi pengampu menunggu', 'Terima/tolak kandidat dosen pengampu.', fn (Builder $q) => $q->whereIn('status', ['generated', 'reviewed']), 'info', 'heroicon-o-sparkles'],
                 [R\AlertResource::class, 'Alert akademik terbuka', 'Mahasiswa yang perlu perhatian.', fn (Builder $q) => $q->whereIn('status', ['open', 'acknowledged', 'escalated']), 'danger', 'heroicon-o-bell-alert'],
             ],
             // Admin Fakultas / TU
             'admin_fakultas' => [
+                [R\SidangRegistrationResource::class, 'Konfirmasi kesediaan penguji', 'Hubungi dosen penguji yang disetujui Kaprodi.', fn (Builder $q) => $q->where('status', 'awaiting_examiner_confirmation'), 'warning', 'heroicon-o-phone-arrow-up-right'],
+                [R\SidangRegistrationResource::class, 'Penguji tidak bersedia', 'Tindak lanjuti ke Kaprodi untuk mengubah penguji.', fn (Builder $q) => $q->where('status', 'examiner_declined'), 'danger', 'heroicon-o-arrow-up-circle'],
                 [R\SuratResource::class, 'Surat menunggu approval TU', 'Langkah acknowledgement Admin Fakultas.', fn (Builder $q) => $q->where('status', 'WAITING_APPROVAL')->whereHas('approvals', fn (Builder $a) => $a->where('status', 'PENDING')->where('role_name', 'admin_fakultas')), 'warning', 'heroicon-o-inbox-arrow-down'],
                 [R\SuratResource::class, 'Surat siap dinomori / dibuat', 'Sudah disetujui; beri nomor lalu Generate.', fn (Builder $q) => $q->whereIn('status', ['APPROVED', 'NUMBERED']), 'info', 'heroicon-o-hashtag'],
                 [R\SuratResource::class, 'Surat siap didistribusikan', 'Dokumen sudah dibuat.', fn (Builder $q) => $q->where('status', 'GENERATED'), 'info', 'heroicon-o-paper-airplane'],
-                [R\TugasAkhirResource::class, 'TA siap finalisasi', 'Semua bab wajib sudah disetujui.', fn (Builder $q) => $q->where('status', 'ready_for_finalization'), 'info', 'heroicon-o-document-check'],
-                [R\RepositoryItemResource::class, 'Repositori belum dipublish', 'Periksa metadata lalu Publish.', fn (Builder $q) => $q->where('status', '!=', 'published'), 'warning', 'heroicon-o-archive-box'],
+                [R\TugasAkhirResource::class, 'Progres dokumen TA', 'TA yang seluruh bab wajibnya sudah disetujui.', fn (Builder $q) => $q->where('status', 'ready_for_finalization'), 'info', 'heroicon-o-document-check'],
             ],
             // Kaprodi
             'kaprodi' => [
                 [R\SuratResource::class, 'Surat menunggu approval Anda', 'Langkah approval Kaprodi.', fn (Builder $q) => $q->where('status', 'WAITING_APPROVAL')->whereHas('approvals', fn (Builder $a) => $a->where('status', 'PENDING')->where('role_name', 'kaprodi')), 'warning', 'heroicon-o-inbox-arrow-down'],
                 [R\AlertResource::class, 'Alert dieskalasi', 'Butuh keputusan pimpinan prodi.', fn (Builder $q) => $q->where('status', 'escalated'), 'danger', 'heroicon-o-arrow-up-circle'],
-                [R\RekomendasiPengampuResource::class, 'Rekomendasi pengampu menunggu', 'Validasi kandidat dosen pengampu.', fn (Builder $q) => $q->whereIn('status', ['generated', 'reviewed']), 'info', 'heroicon-o-sparkles'],
+                [R\SidangRegistrationResource::class, 'Rekomendasi penguji menunggu persetujuan', 'Setujui rekomendasi penguji dari sistem.', fn (Builder $q) => $q->where('status', 'awaiting_examiner_approval'), 'warning', 'heroicon-o-check-badge'],
+                [R\SidangRegistrationResource::class, 'Penguji perlu diubah', 'Dosen tidak bersedia atau pemeriksaan penetapan gagal.', fn (Builder $q) => $q->where('status', 'examiner_change_required'), 'danger', 'heroicon-o-arrows-right-left'],
                 [R\SidangResultResource::class, 'Hasil sidang belum dipublish', 'Hasil yang sudah difinalisasi.', fn (Builder $q) => $q->whereNull('published_at'), 'info', 'heroicon-o-megaphone'],
             ],
             'dekan' => $this->pimpinanTasks('dekan'),
@@ -115,6 +115,7 @@ class DashboardData
                 [R\TugasAkhirResource::class, 'TA belum final', 'Mahasiswa yang TA-nya belum selesai.', fn (Builder $q) => $q->whereNotIn('status', ['finalized', 'archived']), 'warning', 'heroicon-o-document-text'],
             ],
         ];
+        $definitions['admin_universitas'] = $definitions['admin_fakultas'];
 
         $tasks = [];
 
@@ -212,6 +213,7 @@ class DashboardData
                 [R\BebanDosenResource::class, 'index', 'Beban Dosen', 'heroicon-o-scale'],
             ],
         ];
+        $definitions['admin_universitas'] = $definitions['admin_fakultas'];
 
         $actions = [];
 
@@ -313,7 +315,7 @@ class DashboardData
 
     public function showsRiskOverview(): bool
     {
-        return $this->user->hasAnyRole(['admin_fakultas', 'admin_prodi', 'kaprodi', 'dekan', 'wd', 'lpm', 'baak']);
+        return $this->user->hasAnyRole(['admin_universitas', 'admin_fakultas', 'admin_prodi', 'kaprodi', 'dekan', 'wd', 'lpm', 'baak']);
     }
 
     private function pimpinanTasks(string $role): array
@@ -368,7 +370,10 @@ class DashboardData
             'final' => 'Final', 'finalized' => 'Final',
             'under_verification' => 'Diverifikasi', 'UNDER_VERIFICATION' => 'Diverifikasi',
             'verified' => 'Terverifikasi', 'VERIFIED' => 'Terverifikasi',
-            'ready_for_plotting' => 'Menunggu Plotting',
+            'awaiting_examiner_approval' => 'Menunggu Persetujuan Penguji',
+            'awaiting_examiner_confirmation' => 'Menunggu Kesediaan Penguji',
+            'examiner_declined' => 'Penguji Tidak Bersedia',
+            'examiner_change_required' => 'Penguji Perlu Diubah',
             'scheduled' => 'Terjadwal',
             'revision' => 'Revisi',
             'completed' => 'Selesai',

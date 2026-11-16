@@ -2,6 +2,8 @@
 
 namespace App\Services\Sifak;
 
+use App\Models\KrsDetail;
+use App\Models\MataKuliah;
 use App\Models\SidangRegistration;
 use App\Models\SidangRequirement;
 use App\Models\SidangRequirementResult;
@@ -69,6 +71,28 @@ class SidangRequirementService
         return $this->missingRequired($registration, ignoreManual: true)->isEmpty();
     }
 
+    /**
+     * Alasan penolakan untuk ditampilkan ke mahasiswa (Gambar 4.10: "Pendaftaran ditolak; alasan ditampilkan").
+     *
+     * @return list<string>
+     */
+    public function failures(SidangRegistration $registration, bool $ignoreManual = true): array
+    {
+        $this->validate($registration);
+
+        return $this->missingRequired($registration, $ignoreManual)
+            ->map(function (SidangRequirement $requirement) use ($registration) {
+                $note = SidangRequirementResult::query()
+                    ->where('sidang_registration_id', $registration->id)
+                    ->where('sidang_requirement_id', $requirement->id)
+                    ->value('note');
+
+                return $requirement->name . ($note ? ': ' . $note : '');
+            })
+            ->values()
+            ->all();
+    }
+
     private function missingRequired(SidangRegistration $registration, bool $ignoreManual = false)
     {
         return $registration->type
@@ -101,21 +125,29 @@ class SidangRequirementService
                 $mahasiswa ? $mahasiswa::class : null,
                 $mahasiswa?->id,
             ],
+            'MIN_IPK' => [
+                (float) ($mahasiswa?->ipk ?? 0) >= (float) ($rule['min_ipk'] ?? 0) ? 'valid' : 'invalid',
+                'IPK: ' . number_format((float) ($mahasiswa?->ipk ?? 0), 2) . ' / minimal ' . number_format((float) ($rule['min_ipk'] ?? 0), 2) . '.',
+                $mahasiswa ? $mahasiswa::class : null,
+                $mahasiswa?->id,
+            ],
+            'PRASYARAT_MK' => $this->evaluatePrerequisites($registration, $rule),
+            'BERKAS_ADMIN', 'BERKAS_LENGKAP' => $this->evaluateFiles($registration, $requirement, $rule),
             'TA_READY' => [
                 $ta && $this->taProgress->readiness($ta)['document_ready'] ? 'valid' : 'invalid',
-                $ta ? 'Readiness dokumen M7 diperiksa.' : 'Tugas akhir belum terhubung.',
+                $ta ? ($this->taProgress->readiness($ta)['document_ready'] ? 'Seluruh bab wajib telah disetujui.' : 'Bab belum disetujui: ' . implode(', ', $this->taProgress->readiness($ta)['pending_sections']) . '.') : 'Tugas akhir belum terhubung.',
                 $ta ? $ta::class : null,
                 $ta?->id,
             ],
             'TA_FINAL_DOCUMENT' => [
                 $ta && $this->taProgress->readiness($ta)['final_document_available'] ? 'valid' : 'invalid',
-                $ta ? 'Dokumen final M7 diperiksa.' : 'Tugas akhir belum terhubung.',
+                $ta ? ($ta->final_document_version_id ? 'Dokumen utuh hasil kompilasi M7 tersedia.' : 'Dokumen utuh belum dikompilasi di M7.') : 'Tugas akhir belum terhubung.',
                 $ta ? $ta::class : null,
                 $ta?->id,
             ],
             'PEMBIMBING_VALID' => [
-                $ta?->pembimbing_1_id ? 'valid' : 'invalid',
-                $ta?->pembimbing_1_id ? 'Pembimbing utama tersedia.' : 'Pembimbing utama belum ditetapkan.',
+                $ta?->pembimbing_1_id && $ta->supervisionApproved() ? 'valid' : 'invalid',
+                $ta?->pembimbing_1_id && $ta->supervisionApproved() ? 'Pembimbing utama telah menyetujui (acc).' : 'Pembimbing belum menyetujui pembimbingan (M7).',
                 $ta ? $ta::class : null,
                 $ta?->id,
             ],
@@ -126,5 +158,69 @@ class SidangRequirementService
                 null,
             ],
         };
+    }
+
+    /**
+     * Mata kuliah prasyarat sidang harus lulus pada KHS (rule: {"courses": ["KODE", ...]}).
+     */
+    private function evaluatePrerequisites(SidangRegistration $registration, array $rule): array
+    {
+        $codes = collect($rule['courses'] ?? [])->filter()->values();
+        $mahasiswa = $registration->mahasiswa;
+
+        if ($codes->isEmpty() || ! $mahasiswa) {
+            return ['valid', 'Tidak ada mata kuliah prasyarat yang dikonfigurasi.', null, null];
+        }
+
+        $courseIds = MataKuliah::query()->whereIn('code', $codes)->pluck('id', 'code');
+        $passingGrades = config('sifak_flow.m4.passing_grades', []);
+        $passed = KrsDetail::query()
+            ->whereHas('krs', fn ($query) => $query->where('mahasiswa_id', $mahasiswa->id))
+            ->whereIn('mata_kuliah_id', $courseIds->values())
+            ->where(fn ($query) => $query->whereNotNull('passed_at')->orWhereIn('final_grade', $passingGrades))
+            ->pluck('mata_kuliah_id')
+            ->unique();
+
+        $missing = $courseIds->reject(fn ($id) => $passed->contains($id))->keys()
+            ->merge($codes->diff($courseIds->keys()))
+            ->unique()
+            ->values();
+
+        return [
+            $missing->isEmpty() ? 'valid' : 'invalid',
+            $missing->isEmpty() ? 'Seluruh mata kuliah prasyarat telah lulus.' : 'Prasyarat belum lulus: ' . $missing->implode(', ') . '.',
+            $mahasiswa::class,
+            $mahasiswa->id,
+        ];
+    }
+
+    /**
+     * Kelengkapan berkas diperiksa otomatis dari berkas yang diunggah pada pendaftaran
+     * (rule opsional: {"file_types": ["transkrip", "bukti_bimbingan"]}).
+     */
+    private function evaluateFiles(SidangRegistration $registration, SidangRequirement $requirement, array $rule): array
+    {
+        $files = $registration->files()->get();
+        $required = collect($rule['file_types'] ?? []);
+
+        if ($required->isEmpty()) {
+            $complete = $files->where('sidang_requirement_id', $requirement->id)->isNotEmpty() || $files->isNotEmpty();
+
+            return [
+                $complete ? 'valid' : 'invalid',
+                $complete ? 'Berkas pendaftaran telah diunggah.' : 'Berkas pendaftaran belum diunggah.',
+                null,
+                null,
+            ];
+        }
+
+        $missing = $required->diff($files->pluck('file_type'))->values();
+
+        return [
+            $missing->isEmpty() ? 'valid' : 'invalid',
+            $missing->isEmpty() ? 'Berkas lengkap.' : 'Berkas belum lengkap: ' . $missing->implode(', ') . '.',
+            null,
+            null,
+        ];
     }
 }

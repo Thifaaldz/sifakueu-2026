@@ -14,30 +14,31 @@ it('serves one shared login page per host and redirects role panel logins to it'
     ])->get('/admin/login')->assertOk()->assertSee('Masuk ke SIFAK');
 
     $this->withServerVariables([
-        'HTTP_HOST' => 'fasilkom.sifakueu.test',
+        'HTTP_HOST' => 'ueu.sifakueu.test',
         'HTTPS' => 'on',
     ])->get('/admin/login')->assertOk()->assertSee('Masuk ke SIFAK');
 
     foreach (['dosen', 'mahasiswa', 'pimpinan'] as $path) {
         $this->withServerVariables([
-            'HTTP_HOST' => 'fasilkom.sifakueu.test',
+            'HTTP_HOST' => 'ueu.sifakueu.test',
             'HTTPS' => 'on',
         ])->get("/{$path}/login")->assertRedirectContains('/admin/login');
     }
 
     $this->withServerVariables([
-        'HTTP_HOST' => 'fasilkom.sifakueu.test',
+        'HTTP_HOST' => 'ueu.sifakueu.test',
         'HTTPS' => 'on',
     ])->get('/login')->assertRedirectContains('/admin/login');
 });
 
 it('routes every registered role to exactly its home panel after the shared login', function (array $roles, ?string $home) {
-    app(TenantContext::class)->set(new Tenant(['slug' => 'fasilkom']));
+    app(TenantContext::class)->set(new Tenant(['slug' => 'ueu']));
 
     expect(PanelAccess::homePanelId(panelAccessUser($roles)))->toBe($home);
 
     app(TenantContext::class)->clear();
 })->with([
+    'admin universitas' => [['admin_universitas'], 'admin'],
     'admin fakultas' => [['admin_fakultas'], 'admin'],
     'admin prodi' => [['admin_prodi'], 'admin'],
     'kaprodi yang juga dosen' => [['dosen', 'kaprodi'], 'pimpinan'],
@@ -48,7 +49,7 @@ it('routes every registered role to exactly its home panel after the shared logi
 ]);
 
 it('denies tenant panels to a user without a matching role and blocks inactive users', function () {
-    app(TenantContext::class)->set(new Tenant(['slug' => 'fasilkom']));
+    app(TenantContext::class)->set(new Tenant(['slug' => 'ueu']));
 
     $mahasiswa = panelAccessUser(['mahasiswa']);
 
@@ -67,7 +68,7 @@ it('maps every registered panel role in AccessControl except portal-only roles',
 });
 
 it('allows each seeded actor role to access its assigned panel', function (string $role, string $panelId) {
-    app(TenantContext::class)->set(new Tenant(['slug' => 'fasilkom']));
+    app(TenantContext::class)->set(new Tenant(['slug' => 'ueu']));
 
     $user = panelAccessUser([$role]);
     $panel = Filament::getPanel($panelId);
@@ -76,6 +77,7 @@ it('allows each seeded actor role to access its assigned panel', function (strin
 
     app(TenantContext::class)->clear();
 })->with([
+    ['admin_universitas', 'admin'],
     ['admin_fakultas', 'admin'],
     ['admin_prodi', 'admin'],
     ['dosen', 'dosen'],
@@ -93,7 +95,7 @@ it('allows each seeded actor role to access its assigned panel', function (strin
 ]);
 
 it('allows one lecturer account to carry all lecturer access roles', function () {
-    app(TenantContext::class)->set(new Tenant(['slug' => 'fasilkom']));
+    app(TenantContext::class)->set(new Tenant(['slug' => 'ueu']));
 
     $user = panelAccessUser(['dosen', 'dosen_pa', 'dosen_pembimbing', 'dosen_penguji']);
     $panel = Filament::getPanel('dosen');

@@ -25,9 +25,26 @@ class SidangRegistration extends Model
         'verified_at',
         'verified_by',
         'rejection_reason',
+        'examiner_note',
+        'declined_dosen_ids',
+    ];
+
+    /** Status alur M1 sesuai flowchart Gambar 4.10 (Proposal Revisi 57). */
+    public const STATUS_LABELS = [
+        'draft' => 'Draft',
+        'rejected' => 'Ditolak (syarat belum terpenuhi)',
+        'revision_required' => 'Perlu perbaikan',
+        'awaiting_examiner_approval' => 'Menunggu persetujuan rekomendasi penguji',
+        'awaiting_examiner_confirmation' => 'Menunggu konfirmasi kesediaan penguji',
+        'examiner_declined' => 'Penguji tidak bersedia',
+        'examiner_change_required' => 'Penguji perlu diubah Kaprodi',
+        'scheduled' => 'Terjadwal',
+        'completed' => 'Selesai',
+        'cancelled' => 'Dibatalkan',
     ];
 
     protected $casts = [
+        'declined_dosen_ids' => 'array',
         'submitted_at' => 'datetime',
         'verified_at' => 'datetime',
     ];
@@ -75,6 +92,14 @@ class SidangRegistration extends Model
     public function verifications(): HasMany
     {
         return $this->hasMany(SidangVerification::class);
+    }
+
+    public function examinerAssignments(): HasMany
+    {
+        return $this->hasMany(SidangAssignment::class)
+            ->where('role', 'like', 'PENGUJI%')
+            ->whereIn('status', SidangAssignment::ACTIVE_STATUSES)
+            ->orderBy('role');
     }
 
     public function assignments(): HasMany

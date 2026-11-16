@@ -28,7 +28,9 @@ class RoleNavigation
 
         foreach (RoleFeatureRegistry::visibleFor(auth()->user()) as $group => $items) {
             $groups[] = NavigationGroup::make($group)
+                ->icon(null)
                 ->collapsible()
+                ->collapsed(in_array($group, RoleFeatureRegistry::COLLAPSED_GROUPS, true))
                 ->items(array_map(fn (array $item) => NavigationItem::make($item['label'])
                     ->icon($item['icon'] ?? 'heroicon-o-squares-2x2')
                     ->url($item['url'])
@@ -37,6 +39,7 @@ class RoleNavigation
 
         $groups[] = NavigationGroup::make('Bantuan')
             ->collapsible()
+            ->collapsed()
             ->items([
                 NavigationItem::make('Modul & Hak Akses')
                     ->icon('heroicon-o-question-mark-circle')

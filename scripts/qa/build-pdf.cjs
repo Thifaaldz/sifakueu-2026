@@ -100,7 +100,7 @@ function cover(m) {
     <h1>${esc(m.title)}</h1>
     <div class="sub">${esc(m.purpose)}</div>
     <div class="meta">
-      <div><b>Alamat login</b>${m.id === 'mt' ? 'https://sifakueu.test/admin (Super Admin)' : 'https://fasilkom.sifakueu.test/&lt;panel&gt;/login'}</div>
+      <div><b>Alamat login</b>${m.id === 'mt' ? 'https://sifakueu.test/admin (Super Admin)' : 'https://ueu.sifakueu.test/&lt;panel&gt;/login'}</div>
       <div><b>Versi manual</b>3.0 — ${today}</div>
       <div><b>Pengguna modul</b>${esc(m.actors.join(', '))}</div>
       <div><b>Jumlah langkah</b>${m.steps.length} langkah, semuanya dengan screenshot</div>
@@ -147,12 +147,12 @@ function loginSection(m, loginData) {
     <p>SIFAK adalah aplikasi web multi-fakultas (multi-tenant). Tidak ada aplikasi yang perlu dipasang: cukup buka <b>browser</b> (Chrome/Firefox/Edge) dan ketik alamat login sesuai jenis akun Anda.</p>
     <table><tr><th style="width:24%">Jenis akun</th><th>Alamat (URL) login</th></tr>
       <tr><td><b>Super Admin</b> (pengelola platform)</td><td><code>https://sifakueu.test/admin</code> — domain pusat, tanpa nama fakultas.</td></tr>
-      <tr><td><b>Admin Fakultas / TU, Admin Prodi</b></td><td><code>https://fasilkom.sifakueu.test/admin</code></td></tr>
-      <tr><td><b>Dosen</b> (PA, pembimbing, penguji)</td><td><code>https://fasilkom.sifakueu.test/dosen</code></td></tr>
-      <tr><td><b>Mahasiswa</b></td><td><code>https://fasilkom.sifakueu.test/mahasiswa</code></td></tr>
-      <tr><td><b>Pimpinan</b> (Kaprodi, Dekan, WD, KBK, LPM, BAAK, Kepala Lab)</td><td><code>https://fasilkom.sifakueu.test/pimpinan</code></td></tr>
+      <tr><td><b>Admin Universitas, Admin Fakultas / TU, Admin Prodi</b></td><td><code>https://ueu.sifakueu.test/admin</code></td></tr>
+      <tr><td><b>Dosen</b> (PA, pembimbing, penguji)</td><td><code>https://ueu.sifakueu.test/dosen</code></td></tr>
+      <tr><td><b>Mahasiswa</b></td><td><code>https://ueu.sifakueu.test/mahasiswa</code></td></tr>
+      <tr><td><b>Pimpinan</b> (Kaprodi, Dekan, WD, KBK, LPM, BAAK, Kepala Lab)</td><td><code>https://ueu.sifakueu.test/pimpinan</code></td></tr>
     </table>
-    <p class="small">Bagian depan alamat adalah <b>slug fakultas</b>: FASILKOM memakai <code>fasilkom.sifakueu.test</code>; fakultas lain memakai slug-nya sendiri, mis. <code>teknik.sifakueu.test</code>. Bagian belakang (<code>/admin</code>, <code>/dosen</code>, <code>/mahasiswa</code>, <code>/pimpinan</code>) adalah panel sesuai peran. Login di panel yang salah akan ditolak walaupun email & password benar.</p>
+    <p class="small">Bagian depan alamat adalah <b>slug universitas</b> (tenant): Universitas Esa Unggul memakai <code>ueu.sifakueu.test</code>; universitas lain memakai slug-nya sendiri. Fakultas (mis. FASILKOM) dan prodi (Teknik Informatika, Sistem Informasi) berada di dalam tenant yang sama dan datanya dipisah sesuai unit akun. Bagian belakang (<code>/admin</code>, <code>/dosen</code>, <code>/mahasiswa</code>, <code>/pimpinan</code>) adalah panel sesuai peran. Login di panel yang salah akan ditolak walaupun email & password benar.</p>
     <h3>Akun yang dipakai pada modul ini</h3>
     <table><tr><th>Akun</th><th>Panel</th><th>URL login</th><th>Email</th><th>Password</th></tr>${roleRows}</table>
     <p class="small">Akun di atas adalah akun contoh hasil seeder lingkungan lokal${isCentral ? '' : ' (Rina/Budi Demo QA dibuat oleh <code>php artisan db:seed --class=QaDemoSeeder</code>)'}. Di lingkungan produksi gunakan akun masing-masing.</p>
@@ -207,7 +207,7 @@ function stepsSection(m, parts) {
 function troubleshooting() {
   return `<section class="page-break"><div class="mod-head"><div class="code">4. MASALAH YANG SERING TERJADI</div><h1>Troubleshooting</h1></div>
     <table><tr><th style="width:34%">Gejala</th><th>Penyebab & solusi</th></tr>
-      <tr><td>Browser menampilkan <code>DNS_PROBE_FINISHED_NXDOMAIN</code></td><td>Domain lokal belum terdaftar. Jalankan <code>./scripts/sifak-local-setup.sh</code> (atau tambahkan <code>127.0.0.1 sifakueu.test</code> dan <code>127.0.0.1 fasilkom.sifakueu.test</code> ke <code>/etc/hosts</code>), lalu buka ulang browser.</td></tr>
+      <tr><td>Browser menampilkan <code>DNS_PROBE_FINISHED_NXDOMAIN</code></td><td>Domain lokal belum terdaftar. Jalankan <code>./scripts/sifak-local-setup.sh</code> (atau tambahkan <code>127.0.0.1 sifakueu.test</code> dan <code>127.0.0.1 ueu.sifakueu.test</code> ke <code>/etc/hosts</code>), lalu buka ulang browser.</td></tr>
       <tr><td>"Kredensial yang diberikan tidak dapat ditemukan."</td><td>Email/password salah atau login di panel yang salah (mis. akun mahasiswa di <code>/admin</code>). Cek tabel akun pada bab 2.</td></tr>
       <tr><td>"Terlalu banyak percobaan login"</td><td>Batas 5 kali percobaan per menit. Tunggu sekitar 1 menit lalu coba lagi.</td></tr>
       <tr><td>Peringatan sertifikat / "Your connection is not private"</td><td>Sertifikat lokal belum dipercaya browser. Jalankan <code>./scripts/sifak-local-setup.sh</code> (membuat sertifikat mkcert) lalu restart browser.</td></tr>

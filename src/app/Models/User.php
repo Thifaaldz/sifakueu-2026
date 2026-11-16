@@ -25,6 +25,8 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
      */
     protected $fillable = [
         'tenant_id',
+        'fakultas_id',
+        'program_studi_id',
         'avatar_url',
         'name',
         'email',
@@ -83,6 +85,55 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);
+    }
+
+    public function fakultas(): BelongsTo
+    {
+        return $this->belongsTo(Fakultas::class);
+    }
+
+    public function programStudi(): BelongsTo
+    {
+        return $this->belongsTo(ProgramStudi::class);
+    }
+
+    /**
+     * ID prodi yang boleh dilihat user di panel admin/pimpinan.
+     * null = seluruh universitas (Admin Universitas / user tanpa unit).
+     *
+     * @return array<int, int>|null
+     */
+    public function scopedProgramStudiIds(): ?array
+    {
+        if ($this->program_studi_id) {
+            return [(int) $this->program_studi_id];
+        }
+
+        if ($this->fakultas_id) {
+            return once(fn () => ProgramStudi::query()
+                ->where('fakultas_id', $this->fakultas_id)
+                ->pluck('id')
+                ->map(fn ($id) => (int) $id)
+                ->all());
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array<int, int>|null
+     */
+    public function scopedFakultasIds(): ?array
+    {
+        if ($this->fakultas_id) {
+            return [(int) $this->fakultas_id];
+        }
+
+        if ($this->program_studi_id) {
+            return once(fn () => array_values(array_filter([(int) ProgramStudi::query()->whereKey($this->program_studi_id)->value('fakultas_id')])));
+        }
+
+        return null;
     }
 
     public function mahasiswa(): HasOne

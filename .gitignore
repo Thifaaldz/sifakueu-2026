@@ -11,3 +11,7 @@ src/node_modules/
 .env
 src/.env
 docs/manual-guides/tmp/
+# Unduhan RPS mentah (besar, sumber scripts/rps/parse_rps_2026.py)
+docs/seeder RPS 2026/
+# Cache Python
+__pycache__/

@@ -64,35 +64,50 @@ class FasilkomActorSeeder extends Seeder
 {
     public function run(): void
     {
-        $tenant = Tenant::query()->where('slug', 'fasilkom')->firstOrFail();
+        $tenant = Tenant::query()->where('slug', config('sifak.default_tenant_slug', 'ueu'))->firstOrFail();
         app(TenantContext::class)->set($tenant);
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $programStudi = ProgramStudi::query()->where('code', 'IF')->firstOrFail();
+        $sistemInformasi = ProgramStudi::query()->where('code', 'SI')->firstOrFail();
+        $fakultasUnit = ['fakultas_id' => $programStudi->fakultas_id];
         $rumpunIlmu = RumpunIlmu::query()->where('name', 'Rekayasa Perangkat Lunak')->firstOrFail();
         $kbk = Kbk::query()->where('name', 'Sistem Informasi')->firstOrFail();
 
         $this->removeSplitLecturerAccounts($tenant);
 
-        $this->seedUser($tenant, 'Admin FASILKOM', 'admin.fasilkom@sifak.local', 'admin_fakultas');
-        $this->seedUser($tenant, 'Admin Prodi Informatika', 'admin.prodi.fasilkom@sifak.local', 'admin_prodi');
-        $this->seedUser($tenant, 'BAAK FASILKOM', 'baak.fasilkom@sifak.local', 'baak');
-        $this->seedUser($tenant, 'LPM FASILKOM', 'lpm.fasilkom@sifak.local', 'lpm');
-        $this->seedUser($tenant, 'Dekan FASILKOM', 'dekan.fasilkom@sifak.local', 'dekan');
-        $this->seedUser($tenant, 'Wakil Dekan FASILKOM', 'wd.fasilkom@sifak.local', 'wd');
+        // Unit akademik user menentukan cakupan data: tanpa unit = seluruh
+        // universitas, fakultas_id = satu fakultas, program_studi_id = satu prodi.
+        $this->seedUser($tenant, EsaUnggulTenantSeeder::ADMIN_NAME, EsaUnggulTenantSeeder::ADMIN_EMAIL, 'admin_universitas');
+        $this->seedUser($tenant, 'Admin FASILKOM', 'admin.fasilkom@sifak.local', 'admin_fakultas', $fakultasUnit);
+        $this->seedUser($tenant, 'Admin Prodi Teknik Informatika', 'admin.prodi.fasilkom@sifak.local', 'admin_prodi', $this->prodiUnit($programStudi));
+        $this->seedUser($tenant, 'Admin Prodi Sistem Informasi', 'admin.prodi.si.fasilkom@sifak.local', 'admin_prodi', $this->prodiUnit($sistemInformasi));
+        $this->seedUser($tenant, 'BAAK FASILKOM', 'baak.fasilkom@sifak.local', 'baak', $fakultasUnit);
+        $this->seedUser($tenant, 'LPM FASILKOM', 'lpm.fasilkom@sifak.local', 'lpm', $fakultasUnit);
+        $this->seedUser($tenant, 'Dekan FASILKOM', 'dekan.fasilkom@sifak.local', 'dekan', $fakultasUnit);
+        $this->seedUser($tenant, 'Wakil Dekan FASILKOM', 'wd.fasilkom@sifak.local', 'wd', $fakultasUnit);
 
         $this->seedLecturer($tenant, $programStudi, $rumpunIlmu, $kbk, [
             'name' => 'Kaprodi Informatika',
             'email' => 'kaprodi.fasilkom@sifak.local',
             'role' => 'kaprodi',
             'nidn' => '0011223301',
-            'position' => 'Kepala Program Studi',
+            'position' => 'Kepala Program Studi Teknik Informatika',
+        ]);
+
+        $this->seedLecturer($tenant, $sistemInformasi, $rumpunIlmu, $kbk, [
+            'name' => 'Kaprodi Sistem Informasi',
+            'email' => 'kaprodi.si.fasilkom@sifak.local',
+            'role' => 'kaprodi',
+            'nidn' => '0011223304',
+            'position' => 'Kepala Program Studi Sistem Informasi',
         ]);
 
         $this->seedLecturer($tenant, $programStudi, $rumpunIlmu, $kbk, [
             'name' => 'Koordinator KBK Sistem Informasi',
             'email' => 'kbk.fasilkom@sifak.local',
             'role' => 'kbk',
+            'unit' => 'fakultas',
             'nidn' => '0011223302',
             'position' => 'Koordinator KBK',
         ]);
@@ -101,6 +116,7 @@ class FasilkomActorSeeder extends Seeder
             'name' => 'Kepala Laboratorium Komputasi',
             'email' => 'kalab.fasilkom@sifak.local',
             'role' => 'kepala_laboratorium',
+            'unit' => 'fakultas',
             'nidn' => '0011223303',
             'position' => 'Kepala Laboratorium',
         ]);
@@ -278,31 +294,25 @@ class FasilkomActorSeeder extends Seeder
             $surat = $workflow->submit($surat, $mahasiswa->user);
         }
 
-        if (in_array($surat->status, ['SUBMITTED', 'UNDER_VERIFICATION'], true)) {
-            $surat = $workflow->verify($surat, $adminProdi, 'Data mahasiswa dan kebutuhan surat valid.');
-        }
-
+        // Gambar 4.11: submit -> persetujuan berjenjang -> nomor otomatis -> surat PDF -> arsip.
         foreach ([$kaprodi, $adminFakultas] as $approver) {
             if ($surat->status === 'WAITING_APPROVAL') {
                 $surat = $workflow->approve($surat, $approver, 'Disetujui dari seeder M2.');
             }
         }
 
-        if ($surat->status === 'APPROVED') {
-            $workflow->generateNumber($surat, $adminFakultas);
-            $surat->refresh();
-        }
+        $surat->refresh();
 
-        if (in_array($surat->status, ['NUMBERED', 'APPROVED'], true) && ! $surat->generatedLetters()->exists()) {
-            $workflow->generateDocument($surat, $adminFakultas);
-            $surat->refresh();
+        // Seeder menjalankan isi job secara sinkron agar data contoh langsung lengkap.
+        if (in_array($surat->status, ['APPROVED', 'NUMBERED', 'GENERATED'], true)) {
+            $workflow->produceAndArchive($surat, $adminFakultas);
         }
     }
 
     /**
      * @param string|array<int, string> $roles
      */
-    private function seedUser(Tenant $tenant, string $name, string $email, string|array $roles): User
+    private function seedUser(Tenant $tenant, string $name, string $email, string|array $roles, array $unit = []): User
     {
         $roles = (array) $roles;
 
@@ -314,6 +324,8 @@ class FasilkomActorSeeder extends Seeder
             ['email' => $email],
             [
                 'tenant_id' => $tenant->id,
+                'fakultas_id' => $unit['fakultas_id'] ?? null,
+                'program_studi_id' => $unit['program_studi_id'] ?? null,
                 'name' => $name,
                 'password' => Hash::make('password'),
                 'status' => 'active',
@@ -326,7 +338,15 @@ class FasilkomActorSeeder extends Seeder
     }
 
     /**
-     * @param array{name:string,email:string,role?:string,roles?:array<int, string>,nidn:string,position:string} $actor
+     * @return array{fakultas_id: int|null, program_studi_id: int}
+     */
+    private function prodiUnit(ProgramStudi $programStudi): array
+    {
+        return ['fakultas_id' => $programStudi->fakultas_id, 'program_studi_id' => $programStudi->id];
+    }
+
+    /**
+     * @param array{name:string,email:string,role?:string,roles?:array<int, string>,unit?:string,nidn:string,position:string} $actor
      */
     private function seedLecturer(
         Tenant $tenant,
@@ -335,7 +355,10 @@ class FasilkomActorSeeder extends Seeder
         Kbk $kbk,
         array $actor
     ): void {
-        $user = $this->seedUser($tenant, $actor['name'], $actor['email'], $actor['roles'] ?? $actor['role']);
+        $unit = ($actor['unit'] ?? 'prodi') === 'fakultas'
+            ? ['fakultas_id' => $programStudi->fakultas_id]
+            : $this->prodiUnit($programStudi);
+        $user = $this->seedUser($tenant, $actor['name'], $actor['email'], $actor['roles'] ?? $actor['role'], $unit);
 
         $dosen = Dosen::updateOrCreate(
             ['tenant_id' => $tenant->id, 'nidn' => $actor['nidn']],
@@ -730,6 +753,12 @@ class FasilkomActorSeeder extends Seeder
                 [
                     'dosen_id' => $assignment[1],
                     'status' => 'assigned',
+                    // Revisi 57: rekomendasi disetujui Kaprodi dan dosen menyatakan bersedia.
+                    'approval_status' => 'approved',
+                    'approved_at' => now()->subDays(6),
+                    'willingness_status' => 'willing',
+                    'contacted_at' => now()->subDays(6),
+                    'responded_at' => now()->subDays(5),
                     'assigned_at' => now()->subDays(5),
                     'justification' => 'Seeder assignment M1 FASILKOM.',
                 ]
@@ -828,7 +857,7 @@ class FasilkomActorSeeder extends Seeder
     private function seedStudent(Tenant $tenant, ProgramStudi $programStudi, array $actor): void
     {
         $role = $actor['role'] ?? 'mahasiswa';
-        $user = $this->seedUser($tenant, $actor['name'], $actor['email'], $role);
+        $user = $this->seedUser($tenant, $actor['name'], $actor['email'], $role, $this->prodiUnit($programStudi));
 
         Mahasiswa::updateOrCreate(
             ['tenant_id' => $tenant->id, 'nim' => $actor['nim']],

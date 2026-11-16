@@ -24,7 +24,7 @@ class PanelAccess
      */
     public const PANEL_ROLES = [
         'super-admin' => ['super_admin'],
-        'admin' => ['admin_fakultas', 'admin_prodi'],
+        'admin' => ['admin_universitas', 'admin_fakultas', 'admin_prodi'],
         'pimpinan' => ['kaprodi', 'dekan', 'wd', 'kbk', 'lpm', 'baak', 'kepala_laboratorium'],
         'dosen' => ['dosen', 'dosen_pembimbing', 'dosen_penguji', 'dosen_pa'],
         'mahasiswa' => ['mahasiswa'],
@@ -62,7 +62,7 @@ class PanelAccess
             return false;
         }
 
-        // Panel platform hanya di domain pusat, panel fakultas hanya di subdomain tenant.
+        // Panel platform hanya di domain pusat, panel universitas hanya di subdomain tenant.
         if (($panelId === self::CENTRAL_PANEL) !== self::isCentral()) {
             return false;
         }

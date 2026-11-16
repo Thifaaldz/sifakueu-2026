@@ -44,11 +44,6 @@ class DosenPanelProvider extends PanelProvider
             ])
             ->resources([
                 \App\Filament\Admin\Resources\DosenResource::class,
-                \App\Filament\Admin\Resources\JadwalKuliahResource::class,
-                \App\Filament\Admin\Resources\JadwalHistoryResource::class,
-                \App\Filament\Admin\Resources\JadwalConflictResource::class,
-                \App\Filament\Admin\Resources\KelasKuliahResource::class,
-                \App\Filament\Admin\Resources\PlottingDosenResource::class,
                 \App\Filament\Admin\Resources\MahasiswaResource::class,
                 \App\Filament\Admin\Resources\KrsResource::class,
                 \App\Filament\Admin\Resources\KrsDetailResource::class,

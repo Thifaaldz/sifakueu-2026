@@ -3,6 +3,7 @@
 namespace App\Services\Sifak;
 
 use App\Models\JadwalKuliah;
+use App\Models\SidangAssignment;
 use App\Models\SidangRegistration;
 use App\Models\SidangSchedule;
 use Illuminate\Support\Collection;
@@ -12,7 +13,10 @@ class SidangConflictService
     public function check(SidangRegistration $registration, string $date, string $start, string $end, ?int $roomId = null, ?int $ignoreScheduleId = null): array
     {
         $conflicts = collect();
-        $dosenIds = $registration->assignments()->pluck('dosen_id')->all();
+        // Penguji yang tidak bersedia/diganti tidak ikut diperiksa; pembimbing selalu ikut.
+        $dosenIds = $registration->assignments()->whereIn('status', SidangAssignment::ACTIVE_STATUSES)->pluck('dosen_id')->all();
+        $tugasAkhir = $registration->tugasAkhir;
+        $dosenIds = array_values(array_unique(array_filter(array_merge($dosenIds, [$tugasAkhir?->pembimbing_1_id, $tugasAkhir?->pembimbing_2_id]))));
 
         SidangSchedule::query()
             ->where('tanggal', $date)
@@ -32,7 +36,8 @@ class SidangConflictService
                     $conflicts->push(['type' => 'STUDENT_CONFLICT', 'schedule_id' => $schedule->id]);
                 }
 
-                $overlappedDosen = array_intersect($dosenIds, $schedule->registration?->assignments?->pluck('dosen_id')->all() ?? []);
+                $otherDosen = $schedule->registration?->assignments?->whereIn('status', SidangAssignment::ACTIVE_STATUSES)->pluck('dosen_id')->all() ?? [];
+                $overlappedDosen = array_intersect($dosenIds, $otherDosen);
 
                 foreach ($overlappedDosen as $dosenId) {
                     $conflicts->push(['type' => 'EXAMINER_CONFLICT', 'dosen_id' => $dosenId, 'schedule_id' => $schedule->id]);

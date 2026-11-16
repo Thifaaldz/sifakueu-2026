@@ -4,12 +4,16 @@ namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\UserResource\Pages;
 use App\Filament\Concerns\AppliesSifakResourceScope;
+use App\Models\Fakultas;
+use App\Models\ProgramStudi;
 use App\Models\User;
+use App\Support\Access\SifakResourceScope;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
 
@@ -64,6 +68,23 @@ class UserResource extends Resource
                             ->label('Tenant')
                             ->helperText('Kosongkan untuk akun platform seperti Super Admin.')
                             ->columnSpan('full'),
+                        Forms\Components\Select::make('fakultas_id')
+                            ->relationship('fakultas', 'name', fn (Builder $query) => SifakResourceScope::apply($query, Fakultas::class))
+                            ->label('Fakultas')
+                            ->searchable()
+                            ->preload()
+                            ->live()
+                            ->afterStateUpdated(fn (Forms\Set $set) => $set('program_studi_id', null))
+                            ->required(fn () => auth()->user()?->scopedFakultasIds() !== null)
+                            ->helperText('Kosongkan untuk akun tingkat universitas (Admin Universitas).'),
+                        Forms\Components\Select::make('program_studi_id')
+                            ->relationship('programStudi', 'name', fn (Builder $query, Forms\Get $get) => SifakResourceScope::apply($query, ProgramStudi::class)
+                                ->when($get('fakultas_id'), fn (Builder $query, $fakultasId) => $query->where('fakultas_id', $fakultasId)))
+                            ->label('Program Studi')
+                            ->searchable()
+                            ->preload()
+                            ->required(fn () => auth()->user()?->program_studi_id !== null)
+                            ->helperText('Isi untuk akun tingkat prodi (Admin Prodi, Kaprodi, Dosen, Mahasiswa).'),
                         Forms\Components\FileUpload::make('avatar_url')
                             ->label('Avatar')
                             ->image()
@@ -97,7 +118,9 @@ class UserResource extends Resource
                         Forms\Components\Select::make('roles')
                             ->required()
                             ->multiple()
-                            ->relationship('roles', 'name')
+                            // Akun terikat fakultas/prodi tidak boleh membuat akun tingkat universitas/platform.
+                            ->relationship('roles', 'name', fn (Builder $query) => $query
+                                ->when(auth()->user()?->scopedProgramStudiIds() !== null, fn (Builder $query) => $query->whereNotIn('name', ['super_admin', 'admin_universitas'])))
                             ->label('Roles'),
                     ])
                     ->columns(1),
@@ -127,6 +150,14 @@ class UserResource extends Resource
                     ->sortable()
                     ->searchable()
                     ->placeholder('Platform'),
+                Tables\Columns\TextColumn::make('fakultas.short_name')
+                    ->label('Fakultas')
+                    ->sortable()
+                    ->placeholder('Universitas'),
+                Tables\Columns\TextColumn::make('programStudi.name')
+                    ->label('Prodi')
+                    ->sortable()
+                    ->placeholder('-'),
                 Tables\Columns\TextColumn::make('roles.name')
                     ->badge()
                     ->sortable()

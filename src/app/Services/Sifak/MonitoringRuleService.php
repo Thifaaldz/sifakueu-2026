@@ -8,8 +8,9 @@ class MonitoringRuleService
 {
     public function ensureDefaults(int $tenantId): void
     {
+        // firstOrCreate: ambang yang sudah dikonfigurasi tenant tidak ditimpa ulang (aturan dapat dikonfigurasi).
         foreach ($this->defaults() as $rule) {
-            MonitoringRule::updateOrCreate(
+            MonitoringRule::firstOrCreate(
                 ['tenant_id' => $tenantId, 'code' => $rule['code']],
                 $rule + ['tenant_id' => $tenantId]
             );
@@ -19,6 +20,35 @@ class MonitoringRuleService
     public function defaults(): array
     {
         return [
+            // Tiga aturan utama proposal (Tabel 4.2 M3).
+            [
+                'code' => 'SKS_LULUS_LOW',
+                'name' => 'SKS lulus < 50% kurikulum pada semester 6',
+                'domain' => 'STUDY_PROGRESS',
+                'description' => 'SKS lulus kurang dari 50% total SKS kurikulum ketika mahasiswa sudah berada pada semester 6 atau lebih.',
+                'source_module' => 'M4',
+                'metric_key' => 'sks_lulus_ratio',
+                'operator' => '<',
+                'threshold_value' => 50,
+                'warning_value' => 60,
+                'severity' => 'high',
+                'priority' => 100,
+                'active' => true,
+            ],
+            [
+                'code' => 'SEMPRO_ELIGIBLE_NOT_REGISTERED',
+                'name' => 'SKS cukup tetapi belum mendaftar Sempro',
+                'domain' => 'SIDANG',
+                'description' => 'SKS lulus sudah memenuhi syarat Sempro, namun mahasiswa belum mendaftar Sempro.',
+                'source_module' => 'M1',
+                'metric_key' => 'sempro_eligible_not_registered',
+                'operator' => '>=',
+                'threshold_value' => 8,
+                'warning_value' => 0,
+                'severity' => 'medium',
+                'priority' => 92,
+                'active' => true,
+            ],
             [
                 'code' => 'KRS_NOT_FINAL',
                 'name' => 'KRS belum final',
@@ -49,9 +79,9 @@ class MonitoringRuleService
             ],
             [
                 'code' => 'IPK_LOW',
-                'name' => 'IPK di bawah batas aman',
+                'name' => 'IPK di bawah 2,5',
                 'domain' => 'ACADEMIC',
-                'description' => 'IPK mahasiswa di bawah threshold akademik.',
+                'description' => 'IPK mahasiswa di bawah 2,5 (kuning) dan di bawah 2,0 (merah).',
                 'source_module' => 'M6',
                 'metric_key' => 'ipk',
                 'operator' => '<',

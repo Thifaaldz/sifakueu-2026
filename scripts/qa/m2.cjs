@@ -72,7 +72,7 @@ run('m2', meta, async (f) => {
   await f.shot('Mahasiswa melihat surat selesai', 'Status Arsip, nomor surat tersedia dan tombol Download aktif.', { highlight: f.row(subject).locator('a', { hasText: 'Download' }) });
 
   // ---- Publik: verifikasi keaslian ----
-  const out = execSync(`docker compose exec -T php php artisan tinker --execute='app(\\App\\Support\\Tenancy\\TenantContext::class)->set(\\App\\Models\\Tenant::where("slug","fasilkom")->first()); $s=\\App\\Models\\Surat::where("subject", ${JSON.stringify(subject)})->first(); echo "TOKEN=".$s->qr_public_token;'`, { cwd: root }).toString();
+  const out = execSync(`docker compose exec -T php php artisan tinker --execute='app(\\App\\Support\\Tenancy\\TenantContext::class)->set(\\App\\Models\\Tenant::where("slug","ueu")->first()); $s=\\App\\Models\\Surat::where("subject", ${JSON.stringify(subject)})->first(); echo "TOKEN=".$s->qr_public_token;'`, { cwd: root }).toString();
   const token = (out.match(/TOKEN=(\S+)/) || [])[1];
   if (token) {
     const page = await f.sessions.mahasiswa.context.newPage();

@@ -9,9 +9,11 @@ use App\Models\TaDocument;
 use App\Services\Sifak\TaDocumentService;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Arr;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 
@@ -56,6 +58,11 @@ class TaDocumentResource extends Resource
 
     public static function table(Table $table): Table
     {
+        return \App\Filament\Support\CardTable::apply(self::baseTable($table), 'filament.cards.ta-document', ['md' => 2]);
+    }
+
+    private static function baseTable(Table $table): Table
+    {
         return $table->columns([
             Tables\Columns\TextColumn::make('tugasAkhir.mahasiswa.nim')->label('NIM')->searchable(),
             Tables\Columns\TextColumn::make('tugasAkhir.mahasiswa.name')->label('Mahasiswa')->searchable(),
@@ -64,31 +71,26 @@ class TaDocumentResource extends Resource
             Tables\Columns\TextColumn::make('status')->badge(),
             Tables\Columns\TextColumn::make('approved_at')->dateTime()->sortable(),
         ])->actions([
-            Tables\Actions\Action::make('uploadVersion')
-                ->label('Upload Versi')
-                ->icon('heroicon-o-arrow-up-tray')
-                ->visible(fn (TaDocument $record) => auth()->user()?->can('upload_own_ta_document') || auth()->user()?->can('update', $record))
+            // Gambar 4.16: input daftar isi, daftar pustaka, dan bab 1-5 berbasis template; tiap simpan = versi baru.
+            Tables\Actions\Action::make('writeContent')
+                ->label('Tulis / Revisi Isi')
+                ->icon('heroicon-o-pencil')
+                ->visible(fn (TaDocument $record) => in_array($record->status, ['draft', 'revision_required'], true)
+                    && (auth()->user()?->can('upload_own_ta_document') || auth()->user()?->can('update', $record)))
+                ->fillForm(fn (TaDocument $record) => [
+                    'content' => $record->currentVersion?->content ?: app(TaDocumentService::class)->templateFor($record),
+                ])
                 ->form([
-                    Forms\Components\FileUpload::make('file')
-                        ->label('File Dokumen')
-                        ->storeFiles(false)
-                        ->acceptedFileTypes([
-                            'application/pdf',
-                            'application/msword',
-                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                        ])
-                        ->maxSize(config('sifak_m7.upload.max_kb', 10240))
-                        ->required(),
-                    Forms\Components\Textarea::make('summary')->label('Ringkasan Perubahan'),
+                    Forms\Components\Textarea::make('content')->label('Isi (berbasis template)')->rows(20)->required(),
+                    Forms\Components\TextInput::make('summary')->label('Ringkasan perubahan'),
                 ])
                 ->action(function (TaDocument $record, array $data) {
-                    $file = is_array($data['file']) ? reset($data['file']) : $data['file'];
-
-                    if (! $file instanceof UploadedFile) {
-                        throw ValidationException::withMessages(['file' => 'File dokumen tidak valid.']);
+                    try {
+                        $version = app(TaDocumentService::class)->saveContent($record, $data['content'], $data['summary'] ?? null);
+                        Notification::make()->title('Versi ' . $version->version_number . ' disimpan')->body('Perubahan dicatat pada log revisi.')->success()->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->title('Tidak dapat menyimpan')->body(implode("\n", Arr::flatten($exception->errors())))->danger()->send();
                     }
-
-                    app(TaDocumentService::class)->uploadVersion($record, $file, $data['summary'] ?? null);
                 }),
             Tables\Actions\Action::make('submit')
                 ->label('Submit')
@@ -100,7 +102,10 @@ class TaDocumentResource extends Resource
                 ->icon('heroicon-o-check')
                 ->color('success')
                 ->visible(fn (TaDocument $record) => $record->current_version_id && in_array($record->status, ['submitted', 'under_review'], true) && auth()->user()?->can('approve_ta_document'))
-                ->form([Forms\Components\Textarea::make('note')->label('Catatan')])
+                ->form([
+                    Forms\Components\TextInput::make('score')->label('Nilai bab (0-100)')->numeric()->minValue(0)->maxValue(100),
+                    Forms\Components\Textarea::make('note')->label('Komentar'),
+                ])
                 ->action(function (TaDocument $record, array $data) {
                     $dosen = Dosen::query()->where('user_id', auth()->id())->first();
 
@@ -108,7 +113,12 @@ class TaDocumentResource extends Resource
                         throw ValidationException::withMessages(['dosen' => 'Akun ini belum terhubung ke data dosen.']);
                     }
 
-                    app(TaDocumentService::class)->approve($record->currentVersion, $dosen, $data['note'] ?? null);
+                    try {
+                        app(TaDocumentService::class)->approve($record->currentVersion, $dosen, $data['note'] ?? null, filled($data['score'] ?? null) ? (float) $data['score'] : null);
+                        Notification::make()->title('Bab disetujui')->success()->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->title('Tidak dapat menyetujui')->body(implode("\n", Arr::flatten($exception->errors())))->danger()->send();
+                    }
                 }),
             Tables\Actions\Action::make('revision')
                 ->label('Minta Revisi')
@@ -125,7 +135,41 @@ class TaDocumentResource extends Resource
 
                     app(TaDocumentService::class)->requestRevision($record->currentVersion, $dosen, $data['summary']);
                 }),
-            Tables\Actions\EditAction::make(),
+            // Aksi pendukung dikumpulkan di menu ⋯ agar baris tabel tetap ringkas.
+            Tables\Actions\ActionGroup::make([
+                Tables\Actions\Action::make('uploadVersion')
+                    ->label('Upload Versi')
+                    ->icon('heroicon-o-arrow-up-tray')
+                    ->visible(fn (TaDocument $record) => auth()->user()?->can('upload_own_ta_document') || auth()->user()?->can('update', $record))
+                    ->form([
+                        Forms\Components\FileUpload::make('file')
+                            ->label('File Dokumen')
+                            ->storeFiles(false)
+                            ->acceptedFileTypes([
+                                'application/pdf',
+                                'application/msword',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                            ])
+                            ->maxSize(config('sifak_m7.upload.max_kb', 10240))
+                            ->required(),
+                        Forms\Components\Textarea::make('summary')->label('Ringkasan Perubahan'),
+                    ])
+                    ->action(function (TaDocument $record, array $data) {
+                        $file = is_array($data['file']) ? reset($data['file']) : $data['file'];
+
+                        if (! $file instanceof UploadedFile) {
+                            throw ValidationException::withMessages(['file' => 'File dokumen tidak valid.']);
+                        }
+
+                        try {
+                            app(TaDocumentService::class)->uploadVersion($record, $file, $data['summary'] ?? null);
+                            Notification::make()->title('Versi baru diunggah')->success()->send();
+                        } catch (ValidationException $exception) {
+                            Notification::make()->title('Tidak dapat mengunggah')->body(implode("\n", Arr::flatten($exception->errors())))->danger()->send();
+                        }
+                    }),
+                Tables\Actions\EditAction::make(),
+            ])->label('Lainnya')->icon('heroicon-m-ellipsis-vertical')->color('gray')->tooltip('Aksi lainnya'),
         ])->bulkActions([]);
     }
 

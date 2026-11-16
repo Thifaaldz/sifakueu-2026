@@ -14,11 +14,11 @@ it('validates workflow transitions centrally', function () {
 });
 
 it('builds tenant-aware storage paths and rejects traversal', function () {
-    app(TenantContext::class)->set(new Tenant(['slug' => 'fasilkom']));
+    app(TenantContext::class)->set(new Tenant(['slug' => 'ueu']));
 
     $storage = app(TenantStorageService::class);
 
-    expect($storage->path('ta', '2026/bab-1.pdf'))->toBe('tenants/fasilkom/ta/2026/bab-1.pdf');
+    expect($storage->path('ta', '2026/bab-1.pdf'))->toBe('tenants/ueu/ta/2026/bab-1.pdf');
 
     $storage->path('ta', '../secret.pdf');
 })->throws(InvalidArgumentException::class, 'PATH_TRAVERSAL_DETECTED');

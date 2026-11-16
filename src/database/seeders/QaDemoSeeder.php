@@ -28,7 +28,7 @@ class QaDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        $tenant = Tenant::query()->where('slug', 'fasilkom')->firstOrFail();
+        $tenant = Tenant::query()->where('slug', config('sifak.default_tenant_slug', 'ueu'))->firstOrFail();
         app(TenantContext::class)->set($tenant);
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
@@ -42,6 +42,8 @@ class QaDemoSeeder extends Seeder
             ['email' => 'mahasiswa.demo@sifak.local'],
             [
                 'tenant_id' => $tenant->id,
+                'fakultas_id' => $programStudi->fakultas_id,
+                'program_studi_id' => $programStudi->id,
                 'name' => 'Rina Demo QA',
                 'password' => Hash::make('password'),
                 'status' => 'active',
@@ -85,6 +87,8 @@ class QaDemoSeeder extends Seeder
             ['email' => 'mahasiswa.demo2@sifak.local'],
             [
                 'tenant_id' => $tenant->id,
+                'fakultas_id' => $programStudi->fakultas_id,
+                'program_studi_id' => $programStudi->id,
                 'name' => 'Budi Demo QA',
                 'password' => Hash::make('password'),
                 'status' => 'active',

@@ -9,6 +9,7 @@ use App\Models\BebanDosen;
 use App\Models\Cpl;
 use App\Models\DokumenTa;
 use App\Models\Dosen;
+use App\Models\Fakultas;
 use App\Models\DosenLokasi;
 use App\Models\DosenPendidikan;
 use App\Models\DosenPengalamanIndustri;
@@ -59,6 +60,7 @@ use App\Models\Plo;
 use App\Models\PenawaranMataKuliah;
 use App\Models\PeriodeKrs;
 use App\Models\PlottingDosen;
+use App\Models\ProgramStudi;
 use App\Models\RekomendasiPengampu;
 use App\Models\RiwayatMengajar;
 use App\Models\RepositoryItem;
@@ -84,11 +86,18 @@ use App\Models\TaProgressLog;
 use App\Models\TaReview;
 use App\Models\TaSection;
 use App\Models\TugasAkhir;
+use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Schema;
 
 class SifakResourceScope
 {
+    /**
+     * @var array<string, array<int, string>>
+     */
+    private static array $columnCache = [];
+
     public static function apply(Builder $query, ?string $model): Builder
     {
         $user = auth()->user();
@@ -98,8 +107,12 @@ class SifakResourceScope
             return $query->whereRaw('1 = 0');
         }
 
-        if (in_array($panelId, ['super-admin', 'admin', 'pimpinan'], true)) {
+        if ($panelId === 'super-admin') {
             return $query;
+        }
+
+        if (in_array($panelId, ['admin', 'pimpinan'], true)) {
+            return self::forAcademicUnit($query, $model, $user);
         }
 
         return match ($panelId) {
@@ -127,6 +140,7 @@ class SifakResourceScope
             MahasiswaOrganization::class,
             MahasiswaMbkm::class,
             MahasiswaCplScore::class,
+            \App\Models\MahasiswaIkScore::class,
             MahasiswaPloScore::class,
             MahasiswaGraduateProfileScore::class,
             CompetencyGap::class,
@@ -296,6 +310,7 @@ class SifakResourceScope
             MahasiswaOrganization::class,
             MahasiswaMbkm::class,
             MahasiswaCplScore::class,
+            \App\Models\MahasiswaIkScore::class,
             MahasiswaPloScore::class,
             MahasiswaGraduateProfileScore::class,
             CompetencyGap::class,
@@ -317,7 +332,9 @@ class SifakResourceScope
             Plo::class,
             GraduateProfile::class => $query,
             TugasAkhir::class => $query->where(function (Builder $builder) use ($dosenId) {
-                $builder->where('pembimbing_1_id', $dosenId)->orWhere('pembimbing_2_id', $dosenId);
+                // Termasuk permohonan pembimbingan yang menunggu acc dosen ini (M7, Gambar 4.16).
+                $builder->where('pembimbing_1_id', $dosenId)->orWhere('pembimbing_2_id', $dosenId)
+                    ->orWhere(fn (Builder $pending) => $pending->where('proposed_pembimbing_id', $dosenId)->where('supervision_status', 'pending'));
             }),
             RevisionCycle::class,
             TaProgressLog::class,
@@ -340,6 +357,59 @@ class SifakResourceScope
             TaSection::class => $query,
             default => $query->whereRaw('1 = 0'),
         };
+    }
+
+    /**
+     * Tenant = universitas. User yang terikat fakultas/prodi hanya melihat data
+     * unitnya; user tanpa unit (Admin Universitas) melihat seluruh universitas.
+     * Data dengan prodi/fakultas kosong dianggap berlaku lintas unit.
+     */
+    private static function forAcademicUnit(Builder $query, ?string $model, User $user): Builder
+    {
+        $prodiIds = $user->scopedProgramStudiIds();
+
+        if ($prodiIds === null || ! $model) {
+            return $query;
+        }
+
+        $fakultasIds = $user->scopedFakultasIds() ?? [];
+        $table = $query->getModel()->getTable();
+        $columns = self::columnsFor($query);
+
+        $dosenInUnit = fn () => Dosen::query()->select('id')->where(fn (Builder $builder) => $builder
+            ->whereIn('program_studi_id', $prodiIds)
+            ->orWhereNull('program_studi_id'));
+        $mahasiswaInUnit = fn () => Mahasiswa::query()->select('id')->whereIn('program_studi_id', $prodiIds);
+
+        return match (true) {
+            $model === Fakultas::class => $query->whereIn($table . '.id', $fakultasIds),
+            $model === ProgramStudi::class => $query->whereIn($table . '.id', $prodiIds),
+            $model === User::class => $query->where(fn (Builder $builder) => $builder
+                ->whereIn($table . '.program_studi_id', $prodiIds)
+                ->orWhere(fn (Builder $unit) => $unit->whereNull($table . '.program_studi_id')->whereIn($table . '.fakultas_id', $fakultasIds))
+                ->orWhereIn($table . '.id', Mahasiswa::query()->select('user_id')->whereNotNull('user_id')->whereIn('program_studi_id', $prodiIds))
+                ->orWhereIn($table . '.id', Dosen::query()->select('user_id')->whereNotNull('user_id')->whereIn('program_studi_id', $prodiIds))),
+            in_array('program_studi_id', $columns, true) => $query->where(fn (Builder $builder) => $builder
+                ->whereIn($table . '.program_studi_id', $prodiIds)
+                ->orWhereNull($table . '.program_studi_id')),
+            in_array('mahasiswa_id', $columns, true) => $query->whereIn($table . '.mahasiswa_id', $mahasiswaInUnit()),
+            in_array('dosen_id', $columns, true) => $query->whereIn($table . '.dosen_id', $dosenInUnit()),
+            in_array('fakultas_id', $columns, true) => $query->where(fn (Builder $builder) => $builder
+                ->whereIn($table . '.fakultas_id', $fakultasIds)
+                ->orWhereNull($table . '.fakultas_id')),
+            default => $query,
+        };
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private static function columnsFor(Builder $query): array
+    {
+        $model = $query->getModel();
+        $key = ($model->getConnectionName() ?? 'default') . '.' . $model->getConnection()->getDatabaseName() . '.' . $model->getTable();
+
+        return self::$columnCache[$key] ??= Schema::connection($model->getConnectionName())->getColumnListing($model->getTable());
     }
 
     private static function mahasiswaIdForUser(int $userId): ?int

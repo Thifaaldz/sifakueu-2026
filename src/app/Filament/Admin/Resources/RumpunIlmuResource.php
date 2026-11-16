@@ -39,7 +39,14 @@ class RumpunIlmuResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('code')->label('Kode')->badge()->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('name')->label('Rumpun ilmu')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('description')->label('Deskripsi')->limit(60),
+                // Gambar 4.14: sebaran rumpun ilmu dan statistik dosen yang dilihat Kaprodi.
+                Tables\Columns\TextColumn::make('dosens_count')->label('Jumlah dosen')->counts('dosens')->sortable(),
+                Tables\Columns\TextColumn::make('mata_kuliahs_count')->label('Jumlah MK')->counts('mataKuliahs')->sortable(),
+                Tables\Columns\TextColumn::make('publikasi')->label('Publikasi dosen')
+                    ->state(fn ($record) => \App\Models\DosenPublikasi::query()->whereIn('dosen_id', $record->dosens()->select('id'))->count()),
+                Tables\Columns\TextColumn::make('rata_skor')->label('Rata-rata skor rumpun')
+                    ->state(fn ($record) => ($avg = $record->dosens()->avg('rumpun_score')) !== null ? round((float) $avg, 1) : '-'),
+                Tables\Columns\TextColumn::make('description')->label('Deskripsi')->limit(60)->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('status')->badge(),
             ])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])

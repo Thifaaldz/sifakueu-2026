@@ -24,7 +24,9 @@ class SidangRevisionResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')->searchable()->preload()->required(),
+            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->registration_number ?: ('Draft #' . $record->getKey() . ' — ' . ($record->mahasiswa?->name ?? '-')))
+                ->searchable()->preload()->required(),
             Forms\Components\Select::make('examiner_id')->relationship('examiner', 'name')->searchable()->preload(),
             Forms\Components\Textarea::make('description')->required()->columnSpanFull(),
             Forms\Components\TextInput::make('category'),

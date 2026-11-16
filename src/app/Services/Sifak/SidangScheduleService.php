@@ -2,11 +2,13 @@
 
 namespace App\Services\Sifak;
 
+use App\Models\Ruangan;
 use App\Models\SidangRegistration;
 use App\Models\SidangSchedule;
 use App\Models\SidangScheduleHistory;
 use App\Services\Shared\Audit\AuditService;
 use App\Services\Shared\Notification\NotificationService;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
@@ -18,10 +20,77 @@ class SidangScheduleService
         private readonly NotificationService $notifications,
     ) {}
 
+    /**
+     * Gambar 4.10: cari slot sidang (tanggal, ruang, waktu) yang bebas bentrok untuk mahasiswa,
+     * pembimbing, penguji, dan ruangan. Mengembalikan null bila tidak ada slot dalam rentang konfigurasi.
+     *
+     * @return array{tanggal: string, jam_mulai: string, jam_selesai: string, ruangan_id: int|null}|null
+     */
+    public function findSlot(SidangRegistration $registration, ?Carbon $from = null): ?array
+    {
+        $config = config('sifak_flow.m1');
+        $duration = (int) config('sifak_m1.duration_minutes.' . ($registration->type?->code ?? 'SIDANG_TA'), 120);
+        $start = ($from ?? now())->copy()->startOfDay()->addDays((int) $config['min_days_from_today']);
+        $rooms = Ruangan::query()
+            ->where(fn ($query) => $query->whereNull('status')->orWhere('status', 'active'))
+            ->orderBy('capacity')
+            ->get();
+
+        for ($offset = 0; $offset <= (int) $config['slot_days_ahead']; $offset++) {
+            $date = $start->copy()->addDays($offset);
+
+            if (! in_array((int) $date->format('N'), $config['working_days'], true)) {
+                continue;
+            }
+
+            foreach ($config['slot_start_times'] as $time) {
+                $begin = Carbon::parse($date->toDateString() . ' ' . $time);
+                $slot = [
+                    'tanggal' => $date->toDateString(),
+                    'jam_mulai' => $begin->format('H:i:s'),
+                    'jam_selesai' => $begin->copy()->addMinutes($duration)->format('H:i:s'),
+                ];
+
+                // Bentrok peserta (mahasiswa, pembimbing, penguji) diperiksa tanpa ruangan dulu.
+                if ($this->conflicts->hasHardConflict($this->conflicts->check($registration, $slot['tanggal'], $slot['jam_mulai'], $slot['jam_selesai']))) {
+                    continue;
+                }
+
+                if ($rooms->isEmpty()) {
+                    return $slot + ['ruangan_id' => null];
+                }
+
+                foreach ($rooms as $room) {
+                    $roomConflicts = $this->conflicts->check($registration, $slot['tanggal'], $slot['jam_mulai'], $slot['jam_selesai'], $room->id);
+
+                    if (! $this->conflicts->hasHardConflict($roomConflicts)) {
+                        return $slot + ['ruangan_id' => $room->id];
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Alokasikan jadwal sidang bebas bentrok lalu tetapkan (event "jadwal ditetapkan" + notifikasi).
+     */
+    public function autoSchedule(SidangRegistration $registration, ?Carbon $from = null): SidangSchedule
+    {
+        $slot = $this->findSlot($registration, $from);
+
+        if (! $slot) {
+            throw ValidationException::withMessages(['schedule' => 'Tidak ditemukan slot sidang bebas bentrok untuk pembimbing dan penguji terpilih. Pilih ulang penguji.']);
+        }
+
+        return $this->finalize($this->createDraft($registration, $slot + ['mode' => 'onsite']));
+    }
+
     public function createDraft(SidangRegistration $registration, array $data): SidangSchedule
     {
-        if (! in_array($registration->status, ['verified', 'ready_for_plotting', 'scheduled'], true)) {
-            throw ValidationException::withMessages(['registration' => 'Sidang hanya dapat dijadwalkan setelah pendaftaran terverifikasi.']);
+        if (! in_array($registration->status, ['verified', 'scheduled'], true)) {
+            throw ValidationException::withMessages(['registration' => 'Sidang hanya dapat dijadwalkan setelah seluruh penguji disetujui Kaprodi dan bersedia.']);
         }
 
         $conflicts = $this->conflicts->check($registration, $data['tanggal'], $data['jam_mulai'], $data['jam_selesai'], $data['ruangan_id'] ?? null);
@@ -123,18 +192,15 @@ class SidangScheduleService
     {
         $registration = $schedule->registration;
         $recipients = collect([$registration->mahasiswa?->user_id])
-            ->merge($registration->assignments()->with('dosen')->get()->pluck('dosen.user_id'))
-            ->filter()
-            ->unique();
+            ->merge($registration->assignments()->with('dosen')->get()->pluck('dosen.user_id'));
 
-        foreach ($recipients as $userId) {
-            $this->notifications->create(
-                $userId,
-                'SIDANG_SCHEDULED',
-                'Jadwal Sidang Telah Ditetapkan',
-                'Sidang dijadwalkan pada ' . $schedule->tanggal?->format('Y-m-d') . ' pukul ' . $schedule->jam_mulai . '.',
-                reference: $schedule
-            );
-        }
+        $this->notifications->notifyMany(
+            $recipients,
+            'SIDANG_SCHEDULED',
+            'Jadwal Sidang Telah Ditetapkan',
+            'Sidang ' . ($registration->type?->name ?? '') . ' dijadwalkan pada ' . $schedule->tanggal?->format('Y-m-d') . ' pukul ' . substr((string) $schedule->jam_mulai, 0, 5)
+                . ($schedule->ruangan?->name ? ' di ' . $schedule->ruangan->name : '') . '.',
+            $schedule
+        );
     }
 }

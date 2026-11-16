@@ -3,7 +3,13 @@
 namespace App\Services\Sifak;
 
 use App\Models\CompetencyGap;
-use App\Models\Dosen;
+use App\Models\Cpl;
+use App\Models\Cpmk;
+use App\Models\IndikatorKinerja;
+use App\Models\MahasiswaIkScore;
+use App\Models\Keahlian;
+use App\Models\Kurikulum;
+use App\Models\MahasiswaInterest;
 use App\Models\GraduateProfile;
 use App\Models\KrsDetail;
 use App\Models\Mahasiswa;
@@ -11,18 +17,21 @@ use App\Models\MahasiswaCplScore;
 use App\Models\MahasiswaGraduateProfileScore;
 use App\Models\MahasiswaPloScore;
 use App\Models\MahasiswaProfile;
-use App\Models\MataKuliah;
 use App\Models\PemetaanCplPlo;
 use App\Models\PemetaanMkCpl;
 use App\Models\RecommendationHistory;
 use App\Models\StudentRecommendation;
 use App\Services\Shared\Audit\AuditService;
 use Illuminate\Support\Collection;
+use App\Support\Profiling\TextSimilarity;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class StudentProfileService
 {
-    private const MODEL_VERSION = 'M6-RULE-V1';
+    private const MODEL_VERSION = 'M6-RPS-IK-V3';
+
+    public const TARGET_SKILL_SOURCE = 'target_skill';
 
     public function __construct(private readonly AuditService $audit) {}
 
@@ -61,6 +70,10 @@ class StudentProfileService
                     'summary_payload' => [
                         'ipk' => $mahasiswa->ipk,
                         'sks_lulus' => $mahasiswa->sks_lulus,
+                        'eligibility' => $this->eligibility($mahasiswa),
+                        'keahlian' => $this->skillAchievements($mahasiswa),
+                        'target_skills' => $this->targetSkills($mahasiswa),
+                        'ik_average' => round((float) MahasiswaIkScore::query()->where('mahasiswa_id', $mahasiswa->id)->avg('score'), 2),
                         'cpl_average' => round($cplAverage, 2),
                         'plo_average' => round($ploAverage, 2),
                         'recommendation_count' => StudentRecommendation::query()->where('mahasiswa_id', $mahasiswa->id)->where('status', 'generated')->count(),
@@ -75,6 +88,106 @@ class StudentProfileService
         });
     }
 
+    /**
+     * Gerbang rekomendasi profil lulusan (Tabel 4.5): SKS ditempuh minimal 50% kurikulum.
+     *
+     * @return array{eligible: bool, sks_ditempuh: int, total_sks: int, ratio: float, min_ratio: float, reason: string}
+     */
+    public function eligibility(Mahasiswa $mahasiswa): array
+    {
+        $taken = (int) KrsDetail::query()
+            ->whereHas('krs', fn ($query) => $query->where('mahasiswa_id', $mahasiswa->id)->whereIn('status', ['approved', 'final']))
+            ->get(['mata_kuliah_id', 'sks'])
+            ->unique('mata_kuliah_id')
+            ->sum('sks');
+        $taken = max($taken, (int) $mahasiswa->sks_lulus);
+        $total = (int) (Kurikulum::query()
+            ->where('program_studi_id', $mahasiswa->program_studi_id)
+            ->where(fn ($query) => $query->where('is_active', true)->orWhere('status', 'active'))
+            ->latest('year')
+            ->value('total_sks') ?: config('sifak_flow.m4.default_total_sks', 144));
+        $minRatio = (float) config('sifak_flow.m6.min_curriculum_ratio', 0.5);
+        $ratio = round($taken / max(1, $total), 4);
+        $eligible = $ratio >= $minRatio;
+
+        return [
+            'eligible' => $eligible,
+            'sks_ditempuh' => $taken,
+            'total_sks' => $total,
+            'ratio' => $ratio,
+            'min_ratio' => $minRatio,
+            'reason' => $eligible
+                ? 'SKS ditempuh telah mencapai ' . round($ratio * 100) . '% kurikulum.'
+                : 'Rekomendasi profil lulusan belum ditampilkan: SKS ditempuh ' . $taken . ' dari ' . $total . ' (minimal ' . round($minRatio * 100) . '%).',
+        ];
+    }
+
+    /**
+     * Mahasiswa menginput keahlian yang ingin dicapai (hanya setelah memenuhi syarat 50% kurikulum).
+     *
+     * @param  list<string>  $skills
+     */
+    public function setTargetSkills(Mahasiswa $mahasiswa, array $skills): MahasiswaProfile
+    {
+        if (! $this->eligibility($mahasiswa)['eligible']) {
+            throw ValidationException::withMessages(['skills' => $this->eligibility($mahasiswa)['reason']]);
+        }
+
+        $skills = collect($skills)->map(fn ($skill) => trim((string) $skill))->filter()->unique()->values();
+
+        MahasiswaInterest::query()
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->where('source', self::TARGET_SKILL_SOURCE)
+            ->delete();
+
+        $skills->each(fn (string $skill) => MahasiswaInterest::create([
+            'tenant_id' => $mahasiswa->tenant_id,
+            'mahasiswa_id' => $mahasiswa->id,
+            'interest_area' => $skill,
+            'level' => 'high',
+            'source' => self::TARGET_SKILL_SOURCE,
+            'verified' => false,
+        ]));
+
+        $this->audit->record('STUDENT_TARGET_SKILLS_SET', 'M6', $mahasiswa, [], ['skills' => $skills->all()]);
+
+        return $this->recalculate($mahasiswa->fresh());
+    }
+
+    /**
+     * Mahasiswa memutuskan sendiri pilihan profil lulusan/arah kariernya (human-in-the-loop).
+     */
+    public function choose(StudentRecommendation $recommendation): StudentRecommendation
+    {
+        StudentRecommendation::query()
+            ->where('mahasiswa_id', $recommendation->mahasiswa_id)
+            ->where('recommendation_type', $recommendation->recommendation_type)
+            ->where('status', 'chosen')
+            ->update(['status' => 'generated']);
+
+        $recommendation->update(['status' => 'chosen']);
+        $this->audit->record('STUDENT_RECOMMENDATION_CHOSEN', 'M6', $recommendation, [], $recommendation->toArray());
+
+        return $recommendation->fresh();
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function targetSkills(Mahasiswa $mahasiswa): array
+    {
+        return MahasiswaInterest::query()
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->where('source', self::TARGET_SKILL_SOURCE)
+            ->pluck('interest_area')
+            ->all();
+    }
+
+    /**
+     * Proposal Revisi 57 (Gambar 4.15, ERD M6 Gambar 4.22): capaian IK dihitung dari nilai KHS yang dipetakan
+     * melalui CPMK (pemetaan_cpmk_ik berbobot), lalu capaian CPL dihitung dari IK yang menyusunnya.
+     * Mata kuliah tanpa RPS memakai pemetaan MK–CPL kurikulum sebagai cadangan.
+     */
     private function calculateCplScores(Mahasiswa $mahasiswa): void
     {
         $details = KrsDetail::query()
@@ -83,31 +196,96 @@ class StudentProfileService
             ->whereNotNull('final_score')
             ->get();
 
-        $grouped = collect();
+        $rps = Cpmk::query()
+            ->with(['ikMappings.indikatorKinerja', 'subCpmks'])
+            ->whereIn('mata_kuliah_id', $details->pluck('mata_kuliah_id')->unique())
+            ->get()
+            ->groupBy('mata_kuliah_id');
+
+        $ikItems = collect();
+        $fallbackCpl = collect();
 
         foreach ($details as $detail) {
+            $cpmks = $rps->get($detail->mata_kuliah_id, collect())->filter(fn (Cpmk $cpmk) => $cpmk->ikMappings->isNotEmpty());
+
+            if ($cpmks->isNotEmpty()) {
+                foreach ($cpmks as $cpmk) {
+                    // Bobot CPMK pada RPS; bila kosong dijumlahkan dari bobot Sub-CPMK.
+                    $cpmkWeight = (float) $cpmk->bobot ?: (float) $cpmk->subCpmks->sum('bobot') ?: 1.0;
+                    $mappingTotal = max((float) $cpmk->ikMappings->sum('bobot'), 0.01);
+
+                    foreach ($cpmk->ikMappings as $mapping) {
+                        $items = $ikItems->get($mapping->indikator_kinerja_id, collect());
+                        $items->push([
+                            'score' => (float) $detail->final_score,
+                            'weight' => max($cpmkWeight * (float) $mapping->bobot / $mappingTotal, 0.01),
+                            'mata_kuliah' => $detail->mataKuliah?->code,
+                            'cpmk' => $cpmk->code,
+                            'sub_cpmk' => $cpmk->subCpmks->pluck('code')->all(),
+                            'source' => 'RPS',
+                        ]);
+                        $ikItems->put($mapping->indikator_kinerja_id, $items);
+                    }
+                }
+
+                continue;
+            }
+
             PemetaanMkCpl::query()
                 ->where('mata_kuliah_id', $detail->mata_kuliah_id)
-                ->with('cpl')
                 ->get()
-                ->each(function (PemetaanMkCpl $mapping) use ($grouped, $detail) {
-                    $cplId = $mapping->cpl_id;
-                    $items = $grouped->get($cplId, collect());
+                ->each(function (PemetaanMkCpl $mapping) use ($fallbackCpl, $detail) {
+                    $items = $fallbackCpl->get($mapping->cpl_id, collect());
                     $items->push([
                         'score' => (float) $detail->final_score,
                         'weight' => max((float) $mapping->weight, 0.01),
                         'mata_kuliah' => $detail->mataKuliah?->code,
+                        'source' => 'PEMETAAN_MK_CPL',
                     ]);
-                    $grouped->put($cplId, $items);
+                    $fallbackCpl->put($mapping->cpl_id, $items);
                 });
         }
 
-        $grouped->each(function (Collection $items, int $cplId) use ($mahasiswa) {
-            $totalWeight = $items->sum('weight');
-            $score = $totalWeight > 0
-                ? $items->sum(fn (array $item) => $item['score'] * $item['weight']) / $totalWeight
-                : 0;
+        // 1) skor_ik_mahasiswa
+        $indicators = IndikatorKinerja::query()->whereIn('id', $ikItems->keys())->get()->keyBy('id');
+        MahasiswaIkScore::query()->where('mahasiswa_id', $mahasiswa->id)->whereNotIn('indikator_kinerja_id', $ikItems->keys())->delete();
 
+        $ikScores = $ikItems->map(function (Collection $items, int $ikId) use ($mahasiswa) {
+            $score = round($this->weightedAverage($items), 2);
+
+            MahasiswaIkScore::updateOrCreate(
+                ['tenant_id' => $mahasiswa->tenant_id, 'mahasiswa_id' => $mahasiswa->id, 'indikator_kinerja_id' => $ikId],
+                ['score' => $score, 'calculated_at' => now(), 'payload' => ['items' => $items->values()->all()]]
+            );
+
+            return $score;
+        });
+
+        // 2) skor_cpl_mahasiswa dari skor IK pada CPL yang sama (berbobot IK).
+        $cplItems = collect();
+
+        foreach ($ikScores as $ikId => $score) {
+            $indicator = $indicators->get($ikId);
+
+            if (! $indicator) {
+                continue;
+            }
+
+            $items = $cplItems->get($indicator->cpl_id, collect());
+            $items->push([
+                'score' => $score,
+                'weight' => max((float) $indicator->bobot, 0.01),
+                'ik' => $indicator->code,
+                'source' => 'IK',
+            ]);
+            $cplItems->put($indicator->cpl_id, $items);
+        }
+
+        foreach ($fallbackCpl as $cplId => $items) {
+            $cplItems->put($cplId, $cplItems->get($cplId, collect())->merge($items));
+        }
+
+        $cplItems->each(function (Collection $items, int $cplId) use ($mahasiswa) {
             MahasiswaCplScore::updateOrCreate(
                 [
                     'tenant_id' => $mahasiswa->tenant_id,
@@ -116,13 +294,20 @@ class StudentProfileService
                     'semester' => (string) $mahasiswa->semester,
                 ],
                 [
-                    'score' => round($score, 2),
+                    'score' => round($this->weightedAverage($items), 2),
                     'source' => 'M6',
                     'calculated_at' => now(),
                     'payload' => ['items' => $items->values()->all()],
                 ]
             );
         });
+    }
+
+    private function weightedAverage(Collection $items): float
+    {
+        $totalWeight = $items->sum('weight');
+
+        return $totalWeight > 0 ? $items->sum(fn (array $item) => $item['score'] * $item['weight']) / $totalWeight : 0.0;
     }
 
     private function calculatePloScores(Mahasiswa $mahasiswa): void
@@ -210,6 +395,22 @@ class StudentProfileService
                 }
             });
 
+        // Keahlian yang ingin dicapai mahasiswa ikut menentukan profil lulusan (arah karier).
+        $targets = implode(' ', $this->targetSkills($mahasiswa));
+        $skillWeight = (float) config('sifak_flow.m6.target_skill_weight', 0.25);
+
+        if ($targets !== '' && $items->isNotEmpty()) {
+            $similarity = (new TextSimilarity())->fit($items->map(fn (array $item) => $this->profileText($item['profile'])));
+
+            $items = $items->map(function (array $item) use ($similarity, $targets, $skillWeight) {
+                $match = round(min(1.0, $similarity->similarity($targets, $this->profileText($item['profile'])) / 0.45) * 100, 2);
+                $item['breakdown'][] = ['target_skill_match' => $match, 'weight' => $skillWeight];
+                $item['score'] = round((1 - $skillWeight) * $item['score'] + $skillWeight * $match, 2);
+
+                return $item;
+            });
+        }
+
         $items->sortByDesc('score')->values()->each(function (array $item, int $index) use ($mahasiswa) {
             MahasiswaGraduateProfileScore::updateOrCreate(
                 ['tenant_id' => $mahasiswa->tenant_id, 'mahasiswa_id' => $mahasiswa->id, 'graduate_profile_id' => $item['profile']->id],
@@ -246,18 +447,19 @@ class StudentProfileService
             ->update(['status' => 'superseded']);
 
         $recommendations = collect()
-            ->merge($this->courseRecommendations($mahasiswa))
+            // Gambar 4.15: M6 hanya merekomendasikan profil lulusan sebagai arah karier beserta gap CPL.
+            // Rekomendasi pembimbing ditangani M7 (TaSupervisionService).
             ->merge($this->graduateProfileRecommendations($mahasiswa))
-            ->merge($this->careerRecommendations($mahasiswa))
-            ->merge($this->thesisTopicRecommendations($mahasiswa))
-            ->merge($this->supervisorRecommendations($mahasiswa));
+            ->merge($this->careerRecommendations($mahasiswa));
 
         $recommendations
             ->groupBy('recommendation_type')
             ->each(function (Collection $items, string $type) use ($mahasiswa) {
                 $payload = [];
 
-                $items->sortByDesc('score')->values()->take(5)->each(function (array $item, int $index) use ($mahasiswa, &$payload) {
+                $limit = in_array($type, ['GRADUATE_PROFILE', 'CAREER'], true) ? (int) config('sifak_flow.m6.top_profiles', 3) : 5;
+
+                $items->sortByDesc('score')->values()->take($limit)->each(function (array $item, int $index) use ($mahasiswa, &$payload) {
                     $recommendation = StudentRecommendation::create($item + [
                         'tenant_id' => $mahasiswa->tenant_id,
                         'mahasiswa_id' => $mahasiswa->id,
@@ -280,126 +482,120 @@ class StudentProfileService
             });
     }
 
-    private function courseRecommendations(Mahasiswa $mahasiswa): Collection
-    {
-        $takenCourseIds = KrsDetail::query()
-            ->whereHas('krs', fn ($query) => $query->where('mahasiswa_id', $mahasiswa->id))
-            ->where(function ($query) {
-                $query->where('validation_status', 'valid')->orWhereNotNull('final_score');
-            })
-            ->pluck('mata_kuliah_id')
-            ->all();
-
-        return CompetencyGap::query()
-            ->where('mahasiswa_id', $mahasiswa->id)
-            ->where('competency_type', 'CPL')
-            ->where('gap_score', '>', 0)
-            ->orderByDesc('gap_score')
-            ->get()
-            ->flatMap(function (CompetencyGap $gap) use ($takenCourseIds) {
-                return PemetaanMkCpl::query()
-                    ->where('cpl_id', $gap->competency_reference_id)
-                    ->whereNotIn('mata_kuliah_id', $takenCourseIds)
-                    ->with('mataKuliah')
-                    ->get()
-                    ->map(fn (PemetaanMkCpl $mapping) => [
-                        'recommendation_type' => 'COURSE',
-                        'reference_type' => MataKuliah::class,
-                        'reference_id' => $mapping->mata_kuliah_id,
-                        'score' => min(100, (float) $gap->gap_score * 3 + ((float) $mapping->weight * 10)),
-                        'reason_summary' => 'Mata kuliah ' . ($mapping->mataKuliah?->name ?? '-') . ' relevan untuk menutup gap CPL.',
-                        'payload' => ['gap_id' => $gap->id, 'cpl_id' => $gap->competency_reference_id, 'weight' => (float) $mapping->weight],
-                    ]);
-            });
-    }
-
     private function graduateProfileRecommendations(Mahasiswa $mahasiswa): Collection
     {
-        return MahasiswaGraduateProfileScore::query()
-            ->where('mahasiswa_id', $mahasiswa->id)
-            ->with('graduateProfile')
-            ->orderBy('rank_order')
-            ->limit(5)
-            ->get()
+        if (! $this->eligibility($mahasiswa)['eligible']) {
+            return collect();
+        }
+
+        return $this->topProfiles($mahasiswa)
             ->map(fn (MahasiswaGraduateProfileScore $score) => [
                 'recommendation_type' => 'GRADUATE_PROFILE',
                 'reference_type' => GraduateProfile::class,
                 'reference_id' => $score->graduate_profile_id,
                 'score' => (float) $score->score,
-                'reason_summary' => 'Profil lulusan cocok berdasarkan PLO dominan dan capaian CPL.',
-                'payload' => ['profile_name' => $score->graduateProfile?->name, 'breakdown' => $score->payload['breakdown'] ?? []],
+                'reason_summary' => 'Profil lulusan cocok berdasarkan capaian CPL dan keahlian yang ingin dicapai.',
+                'payload' => [
+                    'profile_name' => $score->graduateProfile?->name,
+                    'breakdown' => $score->payload['breakdown'] ?? [],
+                    'cpl_gaps' => $this->profileCplGaps($mahasiswa, $score->graduateProfile),
+                ],
             ]);
     }
 
     private function careerRecommendations(Mahasiswa $mahasiswa): Collection
     {
-        return MahasiswaGraduateProfileScore::query()
-            ->where('mahasiswa_id', $mahasiswa->id)
-            ->with('graduateProfile')
-            ->orderBy('rank_order')
-            ->limit(3)
-            ->get()
+        if (! $this->eligibility($mahasiswa)['eligible']) {
+            return collect();
+        }
+
+        return $this->topProfiles($mahasiswa)
             ->map(fn (MahasiswaGraduateProfileScore $score) => [
                 'recommendation_type' => 'CAREER',
                 'reference_type' => GraduateProfile::class,
                 'reference_id' => $score->graduate_profile_id,
                 'score' => (float) $score->score,
-                'reason_summary' => 'Arah karier ' . ($score->graduateProfile?->name ?? 'profil lulusan') . ' sesuai capaian PLO saat ini.',
-                'payload' => ['career_area' => $score->graduateProfile?->name],
+                'reason_summary' => 'Arah karier ' . ($score->graduateProfile?->name ?? 'profil lulusan') . ' sesuai capaian CPL saat ini.',
+                'payload' => [
+                    'career_area' => $score->graduateProfile?->name,
+                    'cpl_gaps' => $this->profileCplGaps($mahasiswa, $score->graduateProfile),
+                ],
             ]);
     }
 
-    private function thesisTopicRecommendations(Mahasiswa $mahasiswa): Collection
+    private function topProfiles(Mahasiswa $mahasiswa): Collection
     {
-        $interests = $mahasiswa->interests()->orderByRaw("FIELD(level, 'high', 'medium', 'low')")->pluck('interest_area')->all();
-        $topCpl = $mahasiswa->cplScores()->with('cpl')->orderByDesc('score')->limit(3)->get()->map(fn ($score) => $score->cpl?->name ?? $score->cpl?->code)->filter()->all();
-        $topics = array_values(array_unique(array_merge($interests, $topCpl, ['Software Engineering', 'Data Analytics', 'Academic Information System'])));
-
-        return collect($topics)->take(5)->values()->map(fn (string $topic, int $index) => [
-            'recommendation_type' => 'THESIS_TOPIC',
-            'reference_type' => null,
-            'reference_id' => null,
-            'score' => 90 - ($index * 5),
-            'reason_summary' => 'Topik sesuai minat dan kekuatan kompetensi mahasiswa.',
-            'payload' => ['topic_area' => $topic],
-        ]);
+        return MahasiswaGraduateProfileScore::query()
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->with('graduateProfile.plos')
+            ->orderBy('rank_order')
+            ->limit((int) config('sifak_flow.m6.top_profiles', 3))
+            ->get();
     }
 
-    private function supervisorRecommendations(Mahasiswa $mahasiswa): Collection
+    /**
+     * Gap CPL untuk satu profil lulusan: CPL yang terpetakan ke PLO profil dengan skor di bawah target.
+     *
+     * @return list<array{cpl: string|null, score: float, target: float, gap: float}>
+     */
+    private function profileCplGaps(Mahasiswa $mahasiswa, ?GraduateProfile $profile): array
     {
-        $keywords = collect($mahasiswa->interests()->pluck('interest_area')->all())
-            ->merge($mahasiswa->tugasAkhirs()->pluck('topik')->filter()->all())
-            ->flatMap(fn ($item) => str($item)->lower()->explode(' '))
-            ->filter(fn ($item) => strlen($item) >= 4)
-            ->unique()
-            ->values();
+        if (! $profile) {
+            return [];
+        }
 
-        return Dosen::query()
-            ->where('status', 'active')
-            ->with(['profil', 'bebanDosens'])
+        $target = (float) config('sifak_flow.m6.cpl_target', 80);
+        $cplIds = PemetaanCplPlo::query()->whereIn('plo_id', $profile->plos->pluck('id'))->pluck('cpl_id')->unique();
+        $scores = MahasiswaCplScore::query()->where('mahasiswa_id', $mahasiswa->id)->whereIn('cpl_id', $cplIds)->get()->keyBy('cpl_id');
+
+        return Cpl::query()
+            ->whereIn('id', $cplIds)
             ->get()
-            ->map(function (Dosen $dosen) use ($keywords) {
-                $haystack = str(implode(' ', array_filter([
-                    $dosen->name,
-                    $dosen->academic_position,
-                    implode(' ', $dosen->skills ?? []),
-                    $dosen->profil?->expertise_focus,
-                    $dosen->profil?->profile_summary,
-                ])))->lower();
+            ->map(fn (Cpl $cpl) => [
+                'cpl' => $cpl->code ?? $cpl->name,
+                'score' => (float) ($scores->get($cpl->id)?->score ?? 0),
+                'target' => $target,
+                'gap' => round(max(0, $target - (float) ($scores->get($cpl->id)?->score ?? 0)), 2),
+            ])
+            ->filter(fn (array $row) => $row['gap'] > 0)
+            ->sortByDesc('gap')
+            ->values()
+            ->all();
+    }
 
-                $matchCount = $keywords->filter(fn ($keyword) => $haystack->contains($keyword))->count();
-                $loadPenalty = min((int) $dosen->guidance_load * 2, 20);
-                $score = max(0, min(100, 60 + ($matchCount * 10) - $loadPenalty));
+    private function profileText(GraduateProfile $profile): string
+    {
+        return implode(' ', array_filter([$profile->name, $profile->name, $profile->description, implode(' ', (array) ($profile->metadata['skills'] ?? []))]));
+    }
 
-                return [
-                    'recommendation_type' => 'SUPERVISOR',
-                    'reference_type' => Dosen::class,
-                    'reference_id' => $dosen->id,
-                    'score' => $score,
-                    'reason_summary' => $matchCount > 0 ? 'Keahlian dosen selaras dengan minat/topik mahasiswa.' : 'Kandidat pembimbing aktif tersedia untuk review Kaprodi/Admin.',
-                    'payload' => ['matched_keywords' => $matchCount, 'guidance_load' => $dosen->guidance_load],
-                ];
-            });
+    /**
+     * Capaian keahlian mahasiswa: rata-rata nilai MK per rumpun ilmu, dipetakan ke master keahlian.
+     *
+     * @return list<array{keahlian: string, score: float}>
+     */
+    private function skillAchievements(Mahasiswa $mahasiswa): array
+    {
+        $byRumpun = KrsDetail::query()
+            ->with('mataKuliah')
+            ->whereHas('krs', fn ($query) => $query->where('mahasiswa_id', $mahasiswa->id)->whereIn('status', ['approved', 'final']))
+            ->whereNotNull('final_score')
+            ->get()
+            ->filter(fn (KrsDetail $detail) => $detail->mataKuliah?->rumpun_ilmu_id)
+            ->groupBy(fn (KrsDetail $detail) => $detail->mataKuliah->rumpun_ilmu_id)
+            ->map(fn (Collection $items) => round((float) $items->avg('final_score'), 2));
+
+        if ($byRumpun->isEmpty()) {
+            return [];
+        }
+
+        return Keahlian::query()
+            ->whereIn('rumpun_ilmu_id', $byRumpun->keys())
+            ->get()
+            ->map(fn (Keahlian $keahlian) => ['keahlian' => $keahlian->name, 'score' => $byRumpun->get($keahlian->rumpun_ilmu_id)])
+            ->sortByDesc('score')
+            ->values()
+            ->take(10)
+            ->all();
     }
 
     private function upsertGap(Mahasiswa $mahasiswa, string $type, int $referenceId, float $currentScore, float $target): void

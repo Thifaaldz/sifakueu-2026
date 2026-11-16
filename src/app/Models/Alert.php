@@ -12,7 +12,7 @@ class Alert extends Model
     use BelongsToTenant;
 
     protected $fillable = [
-        'tenant_id',
+        'tenant_id', 'notified_at',
         'mahasiswa_id',
         'monitoring_snapshot_id',
         'rule_id',
@@ -42,6 +42,7 @@ class Alert extends Model
         'resolved_at' => 'datetime',
         'closed_at' => 'datetime',
         'due_at' => 'datetime',
+        'notified_at' => 'datetime',
         'payload' => 'array',
     ];
 

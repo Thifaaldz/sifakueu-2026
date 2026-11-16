@@ -12,7 +12,7 @@ class TaDocumentVersion extends Model
     use BelongsToTenant;
 
     protected $fillable = [
-        'tenant_id',
+        'tenant_id', 'content', 'score',
         'ta_document_id',
         'version_number',
         'stored_file_id',

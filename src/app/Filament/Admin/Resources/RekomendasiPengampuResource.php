@@ -3,17 +3,15 @@
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\RekomendasiPengampuResource\Pages;
-use App\Filament\Admin\Resources\RekomendasiPengampuResource\RelationManagers;
 use App\Filament\Concerns\AppliesSifakResourceScope;
 use App\Models\RekomendasiPengampu;
-use App\Services\Sifak\DosenRecommendationService;
+use App\Support\Access\SifakResourceScope;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class RekomendasiPengampuResource extends Resource
 {
@@ -53,41 +51,44 @@ class RekomendasiPengampuResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('ranking')->label('#')->sortable(),
-                Tables\Columns\TextColumn::make('mataKuliah.name')->label('MK')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('mataKuliah.name')->label('Mata kuliah')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('mataKuliah.rumpunIlmu.name')->label('Rumpun MK')->placeholder('-'),
+                Tables\Columns\TextColumn::make('ranking')->label('Peringkat')->sortable(),
                 Tables\Columns\TextColumn::make('dosen.name')->label('Dosen')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('dosen.rumpunIlmu.name')->label('Rumpun dosen')->placeholder('-'),
                 Tables\Columns\TextColumn::make('score')->label('Skor')->badge()->sortable(),
-                Tables\Columns\TextColumn::make('status')->badge(),
                 Tables\Columns\TextColumn::make('summary_reason')->label('Alasan')->limit(60),
             ])
+            ->defaultSort('mata_kuliah_id')
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('mata_kuliah_id')->label('Mata kuliah')->relationship('mataKuliah', 'name')->searchable()->preload(),
             ])
+            // Proposal Revisi 57 (Gambar 4.7, 4.14): rekomendasi hanya dilihat Kaprodi sebagai
+            // informasi, tanpa memilih atau menetapkan dosen pengampu di dalam SIFAK.
             ->actions([
-                Tables\Actions\Action::make('accept')
-                    ->label('Accept')
-                    ->icon('heroicon-o-check')
-                    ->visible(fn (RekomendasiPengampu $record) => in_array($record->status, ['generated', 'reviewed'], true) && (auth()->user()?->can('accept_dosen_recommendation') || auth()->user()?->can('update_rekomendasi::pengampu')))
-                    ->form([
-                        Forms\Components\Textarea::make('justification')->label('Justifikasi')->helperText('Wajib jika skor di bawah threshold.'),
-                    ])
-                    ->action(fn (RekomendasiPengampu $record, array $data) => app(DosenRecommendationService::class)->accept($record, $data['justification'] ?? null)),
-                Tables\Actions\Action::make('reject')
-                    ->label('Reject')
-                    ->icon('heroicon-o-x-mark')
-                    ->color('danger')
-                    ->visible(fn (RekomendasiPengampu $record) => in_array($record->status, ['generated', 'reviewed'], true) && (auth()->user()?->can('accept_dosen_recommendation') || auth()->user()?->can('update_rekomendasi::pengampu')))
-                    ->form([
-                        Forms\Components\Textarea::make('justification')->label('Alasan'),
-                    ])
-                    ->action(fn (RekomendasiPengampu $record, array $data) => app(DosenRecommendationService::class)->reject($record, $data['justification'] ?? null)),
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->bulkActions([]);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return SifakResourceScope::apply(parent::getEloquentQuery(), static::$model)->where('status', 'generated');
+    }
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit($record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete($record): bool
+    {
+        return false;
     }
 
     public static function getRelations(): array
@@ -101,8 +102,7 @@ class RekomendasiPengampuResource extends Resource
     {
         return [
             'index' => Pages\ListRekomendasiPengampus::route('/'),
-            'create' => Pages\CreateRekomendasiPengampu::route('/create'),
-            'edit' => Pages\EditRekomendasiPengampu::route('/{record}/edit'),
+            'view' => Pages\ViewRekomendasiPengampu::route('/{record}'),
         ];
     }
 }

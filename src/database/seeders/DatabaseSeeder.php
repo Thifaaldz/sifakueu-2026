@@ -14,9 +14,14 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PruneTenantSeeder::class,
             RoleSeeder::class,
-            FasilkomTenantSeeder::class,
+            EsaUnggulTenantSeeder::class,
             FasilkomAcademicSeeder::class,
             FasilkomActorSeeder::class,
+            // Dosen FASILKOM asli (Data Dosen 2026 + publikasi Google Scholar); memanggil
+            // SistemInformasiKurikulum2022Seeder (Kurikulum 2022, RPS dummy) terlebih dahulu.
+            FasilkomDosenProfilingSeeder::class,
+            // Kurikulum OBE SI 2026: RPS asli + CPL & IK resmi SIAKAD.
+            SistemInformasiKurikulumObeSeeder::class,
         ]);
     }
 }

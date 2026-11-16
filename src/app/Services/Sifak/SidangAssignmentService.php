@@ -37,15 +37,13 @@ class SidangAssignmentService
                 'dosen_id' => $dosen->id,
                 'recommendation_id' => $recommendationId,
                 'status' => 'assigned',
+                'approval_status' => 'approved',
+                'willingness_status' => 'willing',
                 'assigned_by' => Auth::id(),
                 'assigned_at' => now(),
                 'justification' => $justification,
             ]
         );
-
-        if ($registration->status === 'ready_for_plotting') {
-            $registration->update(['status' => 'verified']);
-        }
 
         $this->audit->record('SIDANG_ASSIGNMENT_SET', 'M1', $assignment, [], $assignment->toArray());
 

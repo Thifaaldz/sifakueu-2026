@@ -20,7 +20,7 @@ class TenantResource extends Resource
 
     protected static ?string $navigationGroup = 'Platform';
 
-    protected static ?string $navigationLabel = 'Fakultas / Tenant';
+    protected static ?string $navigationLabel = 'Universitas / Tenant';
 
     protected static ?int $navigationSort = 1;
 
@@ -32,11 +32,11 @@ class TenantResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Section::make('Identitas Fakultas')
+            Forms\Components\Section::make('Identitas Universitas')
                 ->columns(2)
                 ->schema([
                     Forms\Components\TextInput::make('name')
-                        ->label('Nama fakultas')
+                        ->label('Nama universitas')
                         ->required()
                         ->maxLength(255),
                     Forms\Components\TextInput::make('code')
@@ -45,7 +45,7 @@ class TenantResource extends Resource
                         ->maxLength(32),
                     Forms\Components\TextInput::make('slug')
                         ->required()
-                        ->helperText('Huruf kecil, angka, dan tanda hubung. Contoh: fasilkom.')
+                        ->helperText('Huruf kecil, angka, dan tanda hubung. Contoh: ueu. Fakultas & prodi dikelola di dalam tenant.')
                         ->live(onBlur: true)
                         ->afterStateUpdated(fn (?string $state, Forms\Set $set) => $set('slug', app(TenantProvisioningService::class)->normalizeSlug($state ?? ''))),
                     Forms\Components\Select::make('status')
@@ -64,7 +64,7 @@ class TenantResource extends Resource
                     Forms\Components\KeyValue::make('settings')
                         ->columnSpanFull(),
                 ]),
-            Forms\Components\Section::make('Admin Tenant Awal')
+            Forms\Components\Section::make('Admin Universitas Awal')
                 ->columns(2)
                 ->visible(fn (string $operation) => $operation === 'create')
                 ->schema([
@@ -82,6 +82,37 @@ class TenantResource extends Resource
                         ->default('password')
                         ->required(),
                 ]),
+            // Gambar 4.18: konfigurasi awal tenant (fakultas, prodi, kurikulum, ambang).
+            Forms\Components\Section::make('Konfigurasi Awal')
+                ->description('Fakultas, program studi, dan kurikulum awal. Ambang alert M3 bawaan dibuat otomatis dan dapat diubah admin tenant.')
+                ->columns(2)
+                ->visible(fn (string $operation) => $operation === 'create')
+                ->schema([
+                    Forms\Components\TextInput::make('fakultas_code')
+                        ->label('Kode fakultas')
+                        ->maxLength(32),
+                    Forms\Components\TextInput::make('fakultas_name')
+                        ->label('Nama fakultas')
+                        ->maxLength(255),
+                    Forms\Components\TextInput::make('kurikulum_year')
+                        ->label('Tahun kurikulum')
+                        ->numeric()
+                        ->default(now()->year),
+                    Forms\Components\TextInput::make('kurikulum_total_sks')
+                        ->label('Total SKS kurikulum')
+                        ->numeric()
+                        ->default(144),
+                    Forms\Components\Repeater::make('program_studis')
+                        ->label('Program studi')
+                        ->columnSpanFull()
+                        ->columns(3)
+                        ->defaultItems(0)
+                        ->schema([
+                            Forms\Components\TextInput::make('code')->label('Kode')->required()->maxLength(16),
+                            Forms\Components\TextInput::make('name')->label('Nama')->required(),
+                            Forms\Components\Select::make('degree')->label('Jenjang')->options(['D3' => 'D3', 'S1' => 'S1', 'S2' => 'S2', 'S3' => 'S3'])->default('S1'),
+                        ]),
+                ]),
         ]);
     }
 
@@ -89,7 +120,7 @@ class TenantResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('Fakultas')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('name')->label('Universitas')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('code')->label('Kode')->badge()->searchable(),
                 Tables\Columns\TextColumn::make('slug')->searchable(),
                 Tables\Columns\TextColumn::make('subdomain')->copyable()->searchable(),
@@ -121,7 +152,7 @@ class TenantResource extends Resource
                     ->visible(fn (Tenant $record) => $record->status === 'pending')
                     ->modalHeading(fn (Tenant $record) => 'Setujui pendaftaran ' . $record->name)
                     ->modalDescription(fn (Tenant $record) => collect($record->settings['registration'] ?? [])
-                        ->only(['institution', 'contact_position', 'contact_phone', 'notes'])
+                        ->only(['contact_position', 'contact_phone', 'notes'])
                         ->filter()
                         ->implode(' · '))
                     ->fillForm(fn (Tenant $record) => [
@@ -141,7 +172,7 @@ class TenantResource extends Resource
                             ->maxLength(255),
                         Forms\Components\TextInput::make('password')
                             ->label('Password awal')
-                            ->helperText('Sampaikan ke penanggung jawab fakultas.')
+                            ->helperText('Sampaikan ke penanggung jawab universitas.')
                             ->password()
                             ->revealable()
                             ->required(),
@@ -161,12 +192,12 @@ class TenantResource extends Resource
                             'tenant_id' => $record->id,
                             'actor_id' => auth()->id(),
                             'action' => 'tenant.registration_approved',
-                            'description' => 'Pendaftaran fakultas ' . $record->name . ' disetujui dan diprovisioning.',
+                            'description' => 'Pendaftaran universitas ' . $record->name . ' disetujui dan diprovisioning.',
                             'properties' => ['admin_email' => $data['email'], 'subdomain' => $record->subdomain],
                         ]);
 
                         Notification::make()
-                            ->title('Fakultas aktif')
+                            ->title('Universitas aktif')
                             ->body($record->subdomain . ' · login: ' . $data['email'])
                             ->success()
                             ->send();
@@ -182,7 +213,7 @@ class TenantResource extends Resource
                         \App\Models\TenantAuditLog::create([
                             'actor_id' => auth()->id(),
                             'action' => 'tenant.registration_rejected',
-                            'description' => 'Pendaftaran fakultas ' . $record->name . ' ditolak.',
+                            'description' => 'Pendaftaran universitas ' . $record->name . ' ditolak.',
                             'properties' => ['code' => $record->code, 'slug' => $record->slug] + ($record->settings['registration'] ?? []),
                         ]);
 
@@ -221,7 +252,7 @@ class TenantResource extends Resource
                         app(TenantProvisioningService::class)->createTenantAdmin($record, $data);
 
                         Notification::make()
-                            ->title('Admin tenant siap dipakai')
+                            ->title('Admin universitas siap dipakai')
                             ->body('Login: ' . $data['email'])
                             ->success()
                             ->send();

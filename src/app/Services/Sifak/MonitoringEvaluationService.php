@@ -3,12 +3,14 @@
 namespace App\Services\Sifak;
 
 use App\Models\Krs;
+use App\Models\Kurikulum;
 use App\Models\Mahasiswa;
 use App\Models\MonitoringIndicatorResult;
 use App\Models\MonitoringOverride;
 use App\Models\MonitoringRule;
 use App\Models\MonitoringSnapshot;
 use App\Models\SidangRegistration;
+use App\Models\SidangRequirement;
 use App\Models\SidangRevision;
 use App\Models\TugasAkhir;
 use Illuminate\Support\Facades\DB;
@@ -88,6 +90,8 @@ class MonitoringEvaluationService
     private function evaluateRule(Mahasiswa $mahasiswa, MonitoringSnapshot $snapshot, MonitoringRule $rule): ?MonitoringIndicatorResult
     {
         return match ($rule->code) {
+            'SKS_LULUS_LOW' => $this->evaluateSksLulus($mahasiswa, $snapshot, $rule),
+            'SEMPRO_ELIGIBLE_NOT_REGISTERED' => $this->evaluateSemproEligibility($mahasiswa, $snapshot, $rule),
             'KRS_NOT_FINAL' => $this->evaluateKrs($mahasiswa, $snapshot, $rule),
             'SKS_PROGRESS_GAP' => $this->evaluateSksGap($mahasiswa, $snapshot, $rule),
             'IPK_LOW' => $this->evaluateIpk($mahasiswa, $snapshot, $rule),
@@ -99,6 +103,59 @@ class MonitoringEvaluationService
             'CPL_PLO_GAP' => $this->evaluateCplGap($mahasiswa, $snapshot, $rule),
             default => null,
         };
+    }
+
+    /**
+     * SKS lulus kurang dari 50% kurikulum pada semester 6 (ambang dalam persen pada rule tenant).
+     */
+    private function evaluateSksLulus(Mahasiswa $mahasiswa, MonitoringSnapshot $snapshot, MonitoringRule $rule): MonitoringIndicatorResult
+    {
+        $totalSks = $this->curriculumSks($mahasiswa);
+        $ratio = round(((int) $mahasiswa->sks_lulus / max(1, $totalSks)) * 100, 2);
+
+        if ((int) $mahasiswa->semester < (int) config('sifak_flow.m3.sks_check_semester', 6)) {
+            return $this->result($snapshot, $rule, 'not_applicable', $ratio, "Pemeriksaan SKS lulus dimulai semester 6 (saat ini {$mahasiswa->semester}).", $mahasiswa);
+        }
+
+        $status = $this->statusFromLowIsBad($ratio, (float) $rule->warning_value, (float) $rule->threshold_value);
+
+        return $this->result($snapshot, $rule, $status, $ratio, "SKS lulus {$mahasiswa->sks_lulus} dari {$totalSks} SKS kurikulum ({$ratio}%).", $mahasiswa);
+    }
+
+    /**
+     * SKS sudah cukup untuk Sempro tetapi belum ada pendaftaran Sempro.
+     */
+    private function evaluateSemproEligibility(Mahasiswa $mahasiswa, MonitoringSnapshot $snapshot, MonitoringRule $rule): MonitoringIndicatorResult
+    {
+        $minSks = (int) (SidangRequirement::query()
+            ->where('code', 'MIN_SKS')
+            ->whereHas('type', fn ($query) => $query->where('code', 'like', '%SEMPRO%'))
+            ->first()?->validation_rule['min_sks'] ?? 0);
+
+        $registered = SidangRegistration::query()
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->whereNotIn('status', ['draft', 'cancelled'])
+            ->whereHas('type', fn ($query) => $query->where('code', 'like', '%SEMPRO%'))
+            ->exists();
+
+        if ($minSks <= 0 || (int) $mahasiswa->sks_lulus < $minSks || $registered) {
+            $explanation = $registered ? 'Mahasiswa sudah mendaftar Sempro.' : "SKS lulus {$mahasiswa->sks_lulus} belum mencapai syarat Sempro ({$minSks}).";
+
+            return $this->result($snapshot, $rule, $registered ? 'green' : 'not_applicable', (int) $mahasiswa->sks_lulus, $explanation, $mahasiswa);
+        }
+
+        $status = (int) $mahasiswa->semester >= (float) $rule->threshold_value ? 'red' : 'yellow';
+
+        return $this->result($snapshot, $rule, $status, (int) $mahasiswa->sks_lulus, "SKS lulus {$mahasiswa->sks_lulus} sudah memenuhi syarat Sempro ({$minSks}) tetapi belum mendaftar Sempro.", $mahasiswa);
+    }
+
+    private function curriculumSks(Mahasiswa $mahasiswa): int
+    {
+        return (int) (Kurikulum::query()
+            ->where('program_studi_id', $mahasiswa->program_studi_id)
+            ->where(fn ($query) => $query->where('is_active', true)->orWhere('status', 'active'))
+            ->latest('year')
+            ->value('total_sks') ?: config('sifak_flow.m4.default_total_sks', 144));
     }
 
     private function evaluateKrs(Mahasiswa $mahasiswa, MonitoringSnapshot $snapshot, MonitoringRule $rule): MonitoringIndicatorResult

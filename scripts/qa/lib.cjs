@@ -11,7 +11,7 @@ const qaDir = path.join(root, 'docs', 'qa');
 
 // SIFAK_PORT dipakai bila Nginx SIFAK tidak berjalan di 443 (mis. port 443 dipakai proyek lain).
 const PORT = process.env.SIFAK_PORT ? `:${process.env.SIFAK_PORT}` : '';
-const TENANT = `https://fasilkom.sifakueu.test${PORT}`;
+const TENANT = `https://ueu.sifakueu.test${PORT}`;
 const CENTRAL = `https://sifakueu.test${PORT}`;
 // URL yang ditulis di manual selalu tanpa port.
 const display = (url) => (PORT ? url.replace(PORT, '') : url);

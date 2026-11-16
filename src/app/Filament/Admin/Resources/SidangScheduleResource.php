@@ -24,7 +24,9 @@ class SidangScheduleResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')->searchable()->preload()->required(),
+            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->registration_number ?: ('Draft #' . $record->getKey() . ' — ' . ($record->mahasiswa?->name ?? '-')))
+                ->searchable()->preload()->required(),
             Forms\Components\DatePicker::make('tanggal')->required(),
             Forms\Components\TimePicker::make('jam_mulai')->seconds(false)->required(),
             Forms\Components\TimePicker::make('jam_selesai')->seconds(false)->required(),

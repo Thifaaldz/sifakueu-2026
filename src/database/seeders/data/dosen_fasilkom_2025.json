@@ -1,0 +1,3930 @@
+{
+ "sumber": "profiling-dosen-2025 (daftar_dosen.csv + profil_dosen.db)",
+ "mata_kuliah": {
+  "IF": [
+   "Algoritma dan Pemrograman",
+   "Aljabar Linier dan Matriks",
+   "Analisis dan Perancangan Sistem Informasi",
+   "Arsitektur Berbasis Layanan",
+   "Arsitektur Enterprise",
+   "Bahasa Pemrograman",
+   "Basis Data",
+   "Big Data",
+   "Cyber Security",
+   "Dasar Sistem Informasi",
+   "Data Mining",
+   "Data Warehouse",
+   "Desain dan Analisis Algoritma",
+   "Game Development",
+   "Interaksi Manusia Komputer",
+   "Internet of Things",
+   "Isu Sosial dan Keprofesian Teknologi Informasi",
+   "Jaringan Komputer",
+   "Jaringan Komputer Lanjut",
+   "Jaringan Mobile",
+   "Kalkulus 1",
+   "Kalkulus 2",
+   "Kapita Selekta Informatika",
+   "Keamanan Informasi",
+   "Kecerdasan Artifisial",
+   "Kriptografi",
+   "Machine Learning",
+   "Manajemen Proyek Perangkat Lunak",
+   "Matematika Diskrit",
+   "Metodologi Penelitian",
+   "Mobile Application and Technology",
+   "Organisasi dan Arsitektur Komputer",
+   "Organisasi dan Manajemen",
+   "Pemrograman Berorientasi Objek",
+   "Pemrograman Mobile",
+   "Pemrograman Web",
+   "Pendidikan Agama",
+   "Pengembangan Perangkat Lunak",
+   "Pengolahan Citra",
+   "Perancangan Aplikasi Mobile",
+   "Rekayasa Perangkat Lunak",
+   "Sistem Basis Data Terdistribusi",
+   "Sistem Operasi",
+   "Software Quality Assurance",
+   "Statistik",
+   "Struktur Data"
+  ],
+  "SI": [
+   "Algoritma dan Pemrograman",
+   "Aljabar Linier dan Matriks",
+   "Analisis dan Perancangan Sistem Informasi",
+   "Analisis Kebutuhan Informasi",
+   "Analisis Resiko Sistem Informasi",
+   "Arsitektur Enterprise",
+   "Audit dan Kendali Sistem Informasi",
+   "Basis Data",
+   "Big Data",
+   "Dasar Sistem Informasi",
+   "Data Mining",
+   "Data Warehouse",
+   "E-Bisnis",
+   "Evaluasi Sistem Informasi",
+   "Implementasi Sistem Informasi",
+   "Infrastruktur dan Manajemen Layanan TI",
+   "Integrasi dan Kustomisasi ERP",
+   "Intelegensia Bisnis",
+   "Interaksi Manusia Komputer",
+   "Internet of Things",
+   "Isu Sosial dan Keprofesian Sistem Informasi",
+   "IT untuk Pemulihan Bencana",
+   "Jaminan dan Keamanan Informasi",
+   "Jaringan Komputer",
+   "Kapita Selekta Sistem Informasi",
+   "Manajemen Pengetahuan",
+   "Manajemen Proyek Sistem Informasi",
+   "Manajemen Sumber Daya Informasi",
+   "Masyarakat Virtual",
+   "Matematika Diskrit",
+   "Metode Sampling dan Survei SI",
+   "Metodologi Penelitian",
+   "Organisasi dan Arsitektur Komputer",
+   "Organisasi dan Manajemen",
+   "Pemodelan Proses Bisnis",
+   "Pemrograman Berorientasi Objek",
+   "Pemrograman Web",
+   "Pendidikan Agama",
+   "Rekayasa Layanan",
+   "Rekayasa Perangkat Lunak",
+   "Sistem Informasi Enterprise",
+   "Sistem Operasi",
+   "Statistik",
+   "Struktur Data"
+  ],
+  "MIK": [
+   "Manajemen Informasi",
+   "Metodologi Penelitian",
+   "Rekayasa Perangkat Lunak",
+   "Topik dalam Artificial Inteligence",
+   "Topik dalam Business Intelligence",
+   "Topik dalam Data Mining",
+   "Topik dalam Enterprise Architecture",
+   "Topik dalam Enterprise Information System",
+   "Topik dalam Image Processing",
+   "Topik dalam Information Retrieval",
+   "Topik dalam IT Governance",
+   "Topik dalam Knowledge Governance",
+   "Topik dalam Mobile Application",
+   "Topik dalam Risk Management",
+   "Topik dalam Wireless dan Mobile Technology",
+   "Topik dalam Pemrograman"
+  ]
+ },
+ "dosen": [
+  {
+   "name": "ACENG SALIM, S.T, M.T",
+   "prodi": "SI",
+   "scholar_id": "2DMHSskAAAAJ",
+   "h_index": 4,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 16
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 6
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 5
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Struktur Data",
+    "Arsitektur Enterprise",
+    "Basis Data",
+    "Metode Sampling dan Survei SI",
+    "Jaminan dan Keamanan Informasi"
+   ],
+   "publikasi": [
+    "Management Information in Rural Area: A Case Study of Rancasalak Village in Garut, Indonesia",
+    "Pengaruh temperatur terhadap kondisi anastesi pada bawal tawar Colossoma macropomum dan lobster tawar Cherax quadricarinatus",
+    "Sintesis Hidrogel Superabsorben Berbasis Akrilamida Dan Asam Akrilat Pada Kondisi Atmosfer",
+    "PERANCANGAN ROADMAP FASE INISIASI DAN IDENTIFIKASI KONDISI UNTUK IMPLEMENTASI IT GOVERNANCE DI PERUSAHAAN TEKNOLOGI",
+    "Development of assessment method for information technology and business"
+   ]
+  },
+  {
+   "name": "ADI WIDIANTONO, S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "ndoQJxoAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 10
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Basis Data",
+    "Kapita Selekta Informatika",
+    "Organisasi dan Arsitektur Komputer"
+   ],
+   "publikasi": [
+    "Hybrid SQL dan NoSQL Database Sebuah Studi Literatur"
+   ]
+  },
+  {
+   "name": "AGUNG MULYO WIDODO, ST, M.Sc, Ph.D",
+   "prodi": "MIK",
+   "scholar_id": "uEe5I-4AAAAJ",
+   "h_index": 9,
+   "i10_index": 9,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 9
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 8
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Networking",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Metodologi Penelitian",
+    "Rekayasa Perangkat Lunak",
+    "Topik dalam Data Mining",
+    "Topik dalam Information Retrieval",
+    "Topik dalam Knowledge Governance"
+   ],
+   "publikasi": [
+    "AlexNet convolutional neural network for disease detection and classification of tomato leaf",
+    "Green accounting and intellectual capital effect on firm value moderated by business strategy",
+    "Comparative analysis of nij and nist methods for microsd investigations: A technopreneur approach",
+    "Penggunaan Data Penginderaan Jauh dan Sistem Informasi Geografis untuk Pembuatan Prototipe Perangkat Lunak Simulasi Penyebaran Kebakaran Hutan",
+    "Identifikasi outlier menggunakan teknik data mining clustering untuk analisis data tracer study pada fakultas ilmu komputer universitas esa unggul",
+    "Utilizing random forest algorithm for sentiment prediction based on Twitter data",
+    "Komparasi fungsi hash MD5 dan SHA256 dalam keamanan gambar dan teks",
+    "Port-to-Port Expedition Security Monitoring System Based on a Geographic Information System",
+    "Reconfigurable Intelligent Surface-Aided Cooperative NOMA with p-CSI Fading Channel toward 6G-Based IoT System",
+    "Implementasi Flutter Pada Aplikasi Presensi Karyawan Berbasis Mobile",
+    "Rancang Bangun Sistem Penggajian Karyawan Menggunakan Metode Rapid Application Development (RAD)",
+    "Performansi K-NN, J48, Naive Bayes dan Regresi Logistik sebagai Algoritma Pengklasifikasi Diabetes"
+   ]
+  },
+  {
+   "name": "AGUS HERWANTO, ST, M.M",
+   "prodi": "PJJIF",
+   "scholar_id": "apOyvRkAAAAJ",
+   "h_index": 6,
+   "i10_index": 5,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 7
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 3
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Sistem Operasi",
+    "Rekayasa Perangkat Lunak",
+    "Pengembangan Perangkat Lunak",
+    "Pemrograman Web",
+    "Pemrograman Berorientasi Objek",
+    "Organisasi dan Manajemen",
+    "Organisasi dan Arsitektur Komputer",
+    "Manajemen Proyek Perangkat Lunak",
+    "Kecerdasan Artifisial",
+    "Jaringan Mobile",
+    "Jaringan Komputer",
+    "Kapita Selekta Informatika",
+    "Struktur Data",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Data Warehouse",
+    "Bahasa Pemrograman",
+    "Dasar Sistem Informasi",
+    "Interaksi Manusia Komputer",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Peluang Bisnis Baru Di Industri 5.0 Dengan IOT, AI, Dan Cloud Computing",
+    "Pelatihan Pengenalan Search Dan Collecting Metadata Ter-Indeks Dimensions AI Sinkronisasi Dengan Mendeley",
+    "Pemanfaatan Media Sosial Sebagai Media Promosi Dalam Pemasaran Produk Pada Koperasi Tahu Dan Tempe",
+    "Penggunaan Media Sosial TikTok Sebagai Media Promosi Pemasaran Dalam Bisnis Online",
+    "Perancangan Sistem Pengendali Kebutuhan Akuarium Ikan Berbasis Internet Of Things",
+    "PENERAPAN INTERNET OF THINGS (IOT) UNTUK MERANCANG SISTEM KEAMANAN PADA BRANKAS MENGGUNAKAN ESP32-CAM DAN KEYPAD",
+    "Sistem pendukung keputusan service level agreement (sla) klain asuransi kesehatan dengan metode regresi linear dan metode kmeans",
+    "Blockchain concept in Jakarta smart transportation payment",
+    "Tiktok affiliate, a new marketing channel for brands",
+    "Aplikasi Manajemen Rumah Makan Berbasis Website Menggunakan QR-Code Studi Kasus “Rumah Makan Padang Buaran–Narogong Bekasi”",
+    "Sistem Pendukung Keputusan Pemilihan Perguruan Tinggi Swasta Program Studi Teknik Informatika Di Propinsi DKI Jakarta Dengan Metode AHP Dan Promethee",
+    "Game Edukasi Pembelajaran Metamorfosis Pada Hewan Berbasis Android (Studi Kasus: SDN KotaBaru 6)",
+    "PENERAPAN CHATBOT BERBASIS FLOWISE PADA APLIKASI MARKETPLACE BARANG BEKAS DI KOMPLEK MASNAGA KELURAHAN JAKAMULYA MENGGUNAKAN FRAMEWORK NEXTJS",
+    "Effectiveness of digital strategic branding for msmes using tiktok"
+   ]
+  },
+  {
+   "name": "ANIK HANIFATUL AZIZAH, S.Kom, M.IM",
+   "prodi": "SI",
+   "scholar_id": "kpsx9lIAAAAJ",
+   "h_index": 14,
+   "i10_index": 17,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 8
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 8
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Manajemen Proyek Sistem Informasi",
+    "Jaminan dan Keamanan Informasi",
+    "Isu Sosial dan Keprofesian Sistem Informasi",
+    "Organisasi dan Arsitektur Komputer",
+    "Organisasi dan Manajemen",
+    "Pemodelan Proses Bisnis",
+    "Infrastruktur dan Manajemen Layanan TI",
+    "Implementasi Sistem Informasi",
+    "Metode Sampling dan Survei SI",
+    "Kapita Selekta Sistem Informasi",
+    "Rekayasa Layanan",
+    "Dasar Sistem Informasi",
+    "Manajemen Pengetahuan",
+    "Sistem Informasi Enterprise",
+    "Audit dan Kendali Sistem Informasi",
+    "Arsitektur Enterprise",
+    "Analisis Resiko Sistem Informasi",
+    "Analisis Kebutuhan Informasi",
+    "Sistem Operasi",
+    "Metodologi Penelitian"
+   ],
+   "publikasi": [
+    "Analisis Perancangan Sistem Informasi Pusat Studi Pada Fakultas Ilmu Komputer Universitas Esa Unggul",
+    "Analisis Perancangan Sistem Informasi Pusat Studi Pada Fakultas Ilmu Komputer Universitas Esa Unggul. Sebatik, 25 (2), 345–356",
+    "Evaluasi Kesuksesan Penerapan Sistem Elektronik Kinerja (E-Kinerja) Menggunakan Enhanced Information System Success Model di Kecamatan Benda Tangerang",
+    "Towards achieving the efficiency in zakat management system: interaction design for optimization in Indonesia",
+    "Critical failure factors in enterprise resource planning (ERP) implementation: case study of PT. Toyota astra motor Indonesia",
+    "The evaluation of finance module implementation of enterprise resource planning (ERP) for employee performance",
+    "Analysis of critical success factors (CSF) in enterprise resource planning (ERP) implementation using extended technology acceptance model (TAM) at trading and distribution company",
+    "Analisis kesuksesan pengguna tangerang live menggunakan information system success model (issm)",
+    "Analisis Faktor Kepercayaan Terhadap Teknologi Pada Keinginan Masyarakat Dalam Mengadopsi E-Voting",
+    "Analysis of user acceptance of ERP system on after sales function using unified theory of acceptance and use of technology (UTAUT) model",
+    "Development of the means of engagement (MOE) model in the context of enterprise resource planning (ERP) for user acceptance level",
+    "Implementation of enterprise resource planning (ERP) using integrated model of extended technology acceptance model (TAM) 2: case study of PT. Toyota Astra motor",
+    "Analysis of critical success factors on ERP implementation in PT. Toyota Astra Motor using extended information system success model"
+   ]
+  },
+  {
+   "name": "ARI PAMBUDI, S.Kom, M.Kom",
+   "prodi": "SI",
+   "scholar_id": "1emy4AEAAAAJ",
+   "h_index": 6,
+   "i10_index": 6,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [],
+   "publikasi": [
+    "STANDAR KONSELING DAN BIMBINGAN KARIR",
+    "Analisis Dan Perancangan Sistem Informasi Kesiswaan Berbasis Sms Gateway",
+    "Perancangan Sistem Komunitas Seni Dan Konten Digital Melalui Platform Berbasis Laman",
+    "Analisis Keamanan Sistem Informasi Akademik Dengan Web Penetration Testing",
+    "Perilaku pengendalian diri pada perilaku manajemen keuangan personal berdasarkan pada teori planned behavior menggunakan pendekatan partial least square",
+    "The digital revolution of startup matchmaking: Ai and computer science synergies",
+    "Trust and acceptance of e-banking technology: Effect of mediation on customer relationship management performance",
+    "Implementasi model perangkat lunak pelayanan informasi kegiatan belajar mengajar tingkat SLTA dengan berbasis operating system Android",
+    "STANDAR LAYANAN KESEHATAN BAGI MAHASISWA",
+    "Analisis kebutuhan stakeholder dalam rangka mengembangkan model tata kelola teknologi informasi dengan kerangka kerja cobit-5 pada perguruan tinggi",
+    "A bibliometric analysis of entrepreneurship education publications using the dimensions database"
+   ]
+  },
+  {
+   "name": "ARIEF ICHWANI, ST, MT",
+   "prodi": "IF",
+   "scholar_id": "nUOmBrIAAAAJ",
+   "h_index": 5,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 7
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Struktur Data",
+    "Sistem Operasi",
+    "Organisasi dan Manajemen",
+    "Pemrograman Web",
+    "Sistem Basis Data Terdistribusi",
+    "Metodologi Penelitian",
+    "Basis Data",
+    "Bahasa Pemrograman",
+    "Arsitektur Berbasis Layanan",
+    "Analisis dan Perancangan Sistem Informasi"
+   ],
+   "publikasi": [
+    "Keamanan Data Rekam Medis Elektronik Menggunakan Teknik Kriptografi: Literature Review",
+    "Pelatihan Penggunaan Aplikasi Open-Source Dimensions AI Untuk Eksplorasi Data Literasi Reference Manager",
+    "Sistem Informasi Penjualan Berbasis Website dengan Pendekatan Metode Prototype",
+    "Sistem Informasi Wisata Berbasis Website Menggunakan Metode Prototype",
+    "Rancang Bangun Sistem Pickup Menggunakan Pendekatan Rapid Application Development (RAD)",
+    "Penyuluhan Manajemen Usaha, Kemasan dan Pemasaran Produk Makanan Olahan Ikan Untuk Meningkatkan Kesejahteraan",
+    "Performansi K-NN, J48, Naive Bayes dan Regresi Logistik sebagai Algoritma Pengklasifikasi Diabetes",
+    "PENGUKURAN TINGKAT KAPABILITAS MANAJEMEN RISIKO SISTEM INFORMASI KOPERASI SYARIAH MENGGUNAKAN FRAMEWORK COBIT 5",
+    "Perancangan dan Implementasi Aplikasi Kasir Berbasis Web dengan Spring Boot (Studi Kasus: CV Mulia Tetap Jaya)",
+    "Perancangan Dan Implementasi Sistem Pelayanan Pelanggan Di Coffe Shop Berbasis Web (Studi Kasus Kopi To’I (Tempat Orang Ikhtiar))",
+    "Sistem informasi layanan e-konseling psikologi untuk mahasiswa berbasis website dengan metode prototype",
+    "Evaluasi Sistem Informasi Media Online Menggunakan Metode Technology Acceptance Model (TAM)",
+    "Pengembangan Sistem Pemesanan dan Konsultasi Bengkel Bubut Motor Berbasis Scrum untuk Efisiensi Layanan",
+    "Aplikasi E-Commerce Pakaian Berbasis Android Menggunakan Metode Prototype",
+    "Evaluasi user experience aplikasi mobile SATUSEHAT menggunakan HEART Metrics",
+    "Tata Kelola Teknologi Informasi Domain APO12 Menggunakan Framework COBIT 5",
+    "Internet Of Things Monitoring Sistem Deteksi Gas Carbon Monoksida (CO) Pada Kabin Mobil",
+    "Sistem Pemantauan Level Keasaman dan Total Dissolved Solids Limbah Cair Berbasis Internet of Things (IoT)"
+   ]
+  },
+  {
+   "name": "ARY PRABOWO, S.Komp., M.Kom.",
+   "prodi": "IF",
+   "scholar_id": "gdzs3CMAAAAJ",
+   "h_index": 0,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 10
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 4
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Desain dan Analisis Algoritma",
+    "Sistem Basis Data Terdistribusi",
+    "Organisasi dan Manajemen",
+    "Machine Learning",
+    "Internet of Things",
+    "Struktur Data",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Identifikasi Pemalsuan Kumis Kucing dari Babadotan dan Tekelan menggunakan Machine Learning",
+    "Identification of Java Tea Adulteration by Babadotan and Tekelan using Machine Learning"
+   ]
+  },
+  {
+   "name": "ASTRID CHRISAFI, S.S, M.Hum",
+   "prodi": "IF",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "AZIFA HABIBA, S.Kom., M.Kom.",
+   "prodi": "IF",
+   "scholar_id": "w55XxHsAAAAJ",
+   "h_index": 2,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Big Data",
+    "Desain dan Analisis Algoritma",
+    "Data Warehouse",
+    "Struktur Data",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Hubungan E-Business Dan SCM Dalam Manajemen Internal PT Tsabita Cake & Bakery",
+    "Evaluasi Tata Kelola Keamanan Sistem Informasi Menggunakan Framework Cobit 5 Pada Pt. Tsabita Cake",
+    "The Effect of Chi Square Feature Selection on the Naïve Bayes Algorithm on the Analysis of Indonesian Society's Sentiment About Face-to-Face Learning During the Covid-19 Pandemic"
+   ]
+  },
+  {
+   "name": "BAMBANG IRAWAN, S.Kom, M.Kom, Ph.D",
+   "prodi": "MIK",
+   "scholar_id": "7ZqK06oAAAAJ",
+   "h_index": 13,
+   "i10_index": 15,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Metodologi Penelitian",
+    "Topik dalam Wireless dan Mobile Technology"
+   ],
+   "publikasi": [
+    "Sistem Sirkulasi Air Pada Teknik Budidaya Bioflok Menggunakan Mikrokontroler Arduino Uno R3",
+    "Kapasitas organisasi dan pelayanan publik",
+    "Empowering Micro Small and Medium Enterprises (MSMEs) to Improve Global Economic Welfare",
+    "Peningkatan Pengetahuan Dan Keterampilan Dalam Penyusunan Karya Tulis Ilmiah Terakreditasi Sinta",
+    "A cooperative evaluation approach based on blockchain technology for IoT application",
+    "Collaborative governance in mangrove ecotourism policy on Bintan Island Coastal approach of Penta Helix"
+   ]
+  },
+  {
+   "name": "BAYU SULISTIYANTO IPUNG SUTEJO, S.Kom., M.Kom",
+   "prodi": "IF",
+   "scholar_id": "6quR78UAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 0
+    }
+   ],
+   "mengajar": [],
+   "publikasi": [
+    "Evaluation of SPBE Management Domain of Tangerang City Government Based on Regulation of the Minister of PAN-RB Number 59 of 2020",
+    "Risk Management Domain Application Plan Electronic Based Governance System (SPBE) Case Study: Tangerang Government Communications and Informatics Service."
+   ]
+  },
+  {
+   "name": "BINASTYA ANGGARA SEKTI, ST, MM",
+   "prodi": "SI",
+   "scholar_id": "o9NYgC8AAAAJ",
+   "h_index": 7,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 9
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 5
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 3
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Struktur Data",
+    "Infrastruktur dan Manajemen Layanan TI",
+    "Metodologi Penelitian",
+    "Metode Sampling dan Survei SI",
+    "Manajemen Sumber Daya Informasi",
+    "Manajemen Proyek Sistem Informasi",
+    "Manajemen Pengetahuan",
+    "Kapita Selekta Sistem Informasi",
+    "Jaminan dan Keamanan Informasi",
+    "Aljabar Linier dan Matriks",
+    "Rekayasa Layanan",
+    "Interaksi Manusia Komputer",
+    "Intelegensia Bisnis",
+    "Organisasi dan Manajemen",
+    "Integrasi dan Kustomisasi ERP",
+    "Implementasi Sistem Informasi",
+    "Evaluasi Sistem Informasi",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Analisis Kebutuhan Informasi",
+    "Analisis Resiko Sistem Informasi",
+    "Arsitektur Enterprise",
+    "Basis Data",
+    "Pemodelan Proses Bisnis",
+    "Sistem Operasi",
+    "Dasar Sistem Informasi",
+    "Sistem Informasi Enterprise",
+    "Rekayasa Perangkat Lunak",
+    "E-Bisnis"
+   ],
+   "publikasi": [
+    "Pentingnya Keamanan Data Dalam Era Digital: Refleksi Terhadap Serangan Hacker Pada Pusat Data Nasional Indonesia",
+    "Identifikasi outlier menggunakan teknik data mining clustering untuk analisis data tracer study pada fakultas ilmu komputer universitas esa unggul",
+    "Comparative analysis of nij and nist methods for microsd investigations: A technopreneur approach",
+    "Analisis dan Implementasi Proses Bisnis Penjualan dan Pengelolaan Inventory Berbasis ERP Odoo",
+    "PERANCANGAN SISTEM INFORMASI MANAJEMEN PROYEK: SISTEM PENGGAJIAN KARYAWAN",
+    "Jejak Digital dan Jiwa Remaja: Pengaruh Media Sosial terhadap Kesehatan Mental",
+    "Quantum-resistant cryptography",
+    "Stability Analysis to Select the Stable and High Yielding of Black Soybean (Glycine max (L) Merril) in Indonesia",
+    "Analisis Dan Desain UI/UX Pada Web Company Profile Dengan Metode Human Centered Design",
+    "Perancangan Sistem Informasi Stok Barang berbasis Web dengan Metode FIFO",
+    "Riset Teknologi Informasi",
+    "Perancangan sistem informasi akademik mobile dengan Scrum framework",
+    "Performansi K-NN, J48, Naive Bayes dan Regresi Logistik sebagai Algoritma Pengklasifikasi Diabetes",
+    "Rancang Bangun Sistem Aplikasi Konseling Berbasis Web Untuk Sekolah",
+    "Analisis dampak Teknologi AI terhadap Kualitas dan Aksesibilitas Pendidikan di Era Digital",
+    "Implementasi Algoritma “Particle Swarm Optimization”(PSO) Penjadwalan Belajar Mengajar",
+    "Pengantar Kecerdasan Buatan untuk Pemula"
+   ]
+  },
+  {
+   "name": "DEWI SETIOWATI, A.Md., S.Pd., M.Tr.Kom.",
+   "prodi": "IF",
+   "scholar_id": "5VB9LmEAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 9
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 4
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 4
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Pemrograman Web",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Interaksi Manusia Komputer",
+    "Pemrograman Berorientasi Objek",
+    "Data Mining",
+    "Data Warehouse",
+    "Bahasa Pemrograman"
+   ],
+   "publikasi": [
+    "Aplikasi Seefit Controlling Calories dengan Fitur Drink dan Exercise Record untuk Mendapatkan Kondisi Tubuh Ideal",
+    "Perbedaan Hasil Belajar Mahasiswa D3 Farmasi Menggunakan Media Pembelajaran Ed-Apko Dan Tanpa Media Ed-Apko Di Jurusan D3 Farmasi Akademi Farmasi Surabaya",
+    "A Blockchain System For Digital Sertificate Verification On E-Learning",
+    "Aplikasi Three Tier Sistem Informasi Manajemen Kepegawaian Menggunakan Model Prototype",
+    "Advanced Cyber Defense for Space Missions and Operations: Concepts and Applications: Concepts and Applications",
+    "Risk Assessment and Management for Space Operations",
+    "Code Unity : Coding Festival “Coding for the Future: Innovate, Collaborate, and Create”"
+   ]
+  },
+  {
+   "name": "DIAH ARYANI, ST, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "-6Lm1NQAAAAJ",
+   "h_index": 14,
+   "i10_index": 20,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Struktur Data",
+    "Rekayasa Perangkat Lunak",
+    "Matematika Diskrit",
+    "Organisasi dan Manajemen",
+    "Aljabar Linier dan Matriks",
+    "Kapita Selekta Informatika",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Pengembangan Perangkat Lunak",
+    "Metodologi Penelitian",
+    "Dasar Sistem Informasi",
+    "Basis Data",
+    "Software Quality Assurance",
+    "Arsitektur Berbasis Layanan",
+    "Analisis dan Perancangan Sistem Informasi"
+   ],
+   "publikasi": [
+    "Pelatihan Pemanfaatan Google Classroom untuk Mendukung Kegiatan Pembelajaran Daring saat Pandemi COVID 19 di SMPIT Insan Rabbani",
+    "Pemanfaatan Aplikasi Gamifikasi Wordwall Di Era Pandemi Covid-19 Untuk Meningkatkan Proses Pembelajaran Daring",
+    "Prototype sistem absensi dengan metode face recognition berbasis arduino pada smk negeri 5 kabupaten tangerang",
+    "Cloud computing: Teori dan implementasinya dalam dunia bisnis dan pemasaran",
+    "Aplikasi Web Pengiriman Dan Penerimaan Sms Dengan Gammu Sms Engine Berbasis Php",
+    "Aplikasi Augmented Reality Geometri Sekolah Dasar Untuk Bangun Datar dan Ruang Menggunakan Metode Marker Based Tracking",
+    "Model pengembangan aplikasi mobile e-dakwah di masa pandemi covid-19 dengan metode prototyping",
+    "Perancangan Android Package Mobile Web pada Sistem Penilaian di Perguruan Tinggi",
+    "Prototype alat pengantar makanan berbasis Arduino Mega",
+    "Desain Aplikasi Tracer Study Berbasis Web Menggunakan Laravel Framework",
+    "Perancangan Smart Door Lock Menggunakan Voice Recognition Berbasis Rapberry Pi 3",
+    "Prototype Robot Cerdas Pemotong Rumput Berbasis Raspberry Pi B+ Menggunakan Web Browser",
+    "Comparative analysis of on-page and off-page white hat search engine optimization (seo) techniques on website popularity",
+    "Asset management using a web-based accounting online system to maintain value of company assets",
+    "Pelatihan Aplikasi Game Edukasi Kahoot Untuk Meningkatkan Motivasi Belajar Siswa Di Era Pandemi Covid 19",
+    "Pelatihan Aplikasi Game Edukasi Kahoot Untuk Meningkatkan Motivasi Belajar Siswa Di Era Pandemi Covid 19. Terang, 4 (1), 116–124",
+    "Implementasi Metode Design Thinking Pada Desain User Interface (UI) Dan User Experience (UX) Website Education Marketplace"
+   ]
+  },
+  {
+   "name": "DIANA NOVITA, ST, MM",
+   "prodi": "PJJIF",
+   "scholar_id": "sitH5FIAAAAJ",
+   "h_index": 10,
+   "i10_index": 12,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Data Warehouse",
+    "Sistem Operasi",
+    "Pemrograman Berorientasi Objek",
+    "Organisasi dan Manajemen",
+    "Manajemen Proyek Perangkat Lunak",
+    "Kapita Selekta Informatika",
+    "Aljabar Linier dan Matriks",
+    "Struktur Data",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Dasar Sistem Informasi",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Penggunaan Media Sosial TikTok Sebagai Media Promosi Pemasaran Dalam Bisnis Online",
+    "Pengaruh Kepemimpinan Dan Pengawasan Terhadap Disiplin Kerja Pegawai Rumah Sakit Jiwa Tampan, Pekanbaru",
+    "Tiktok Ads, Digitalmarketing Baru Untukmemperluas Pasar Dan Meningkatkan Valuemerek Dagang (Studi Kasus: Ramadan 2020)",
+    "Pemanfaatan Google Bisnisku Sebagai Upaya Meningkatkan Rangking Bisnis Lokal (Studi Kasus: UMKM Gresik, Jawa Timur)",
+    "Menumbuhkan jiwa wirausaha kawula mudadi era milenial melalui pendekatan inside-out",
+    "Manajemen risiko kepatuhan pada perbankan syariah di Indonesia. EKSISBANK: Ekonomi Syariah dan Bisnis Perbankan, 3 (1), 49–65",
+    "Analisis Tingkat Akurasi Model Altman Z-Score, Indeks Kepailitan, Dan Indeks in05 Sebagai Prediktor Kebangkrutan Pada Perusahaan Manufaktur Yang Terdaftar Di Bursa Efek Indonesia Tahun 2011–2015",
+    "Analisis Customer Satisfaction Pada Transportasi Online Berbasis Android Dengan Menggunakan Metode BLACKBOX Customer",
+    "Influence of brand image and word of mouth communication on purchase decision in Tiktok shop",
+    "Pengaruh Literasi Keuangan, Inklusi Keuangan dan Financial Technology terhadap Kinerja UMKM di Kabupaten Brebes (Studi Kasus Pelaku Paguyuban UMKM Remojong Brebes)",
+    "Effectiveness of digital strategic branding for msmes using tiktok"
+   ]
+  },
+  {
+   "name": "Dr. BUDI TJAHJONO, S.Kom, M.Kom",
+   "prodi": "MIK",
+   "scholar_id": "UDCG7e0AAAAJ",
+   "h_index": 6,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 12
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Manajemen Informasi",
+    "Metodologi Penelitian",
+    "Rekayasa Perangkat Lunak",
+    "Topik dalam Enterprise Information System",
+    "Topik dalam Information Retrieval",
+    "Topik dalam Knowledge Governance"
+   ],
+   "publikasi": [
+    "Identifikasi Nilai Sistem Informasi menggunakan Metode Hermeneutic",
+    "Analisis Dan Perancangan Sistem Informasi Pemasangan Jaringan Listrik Baru Pada PT PLN (Persero) Area Pelayanan Sepatan",
+    "Desain Pengembangan Bahan Ajar Digital Berbantuan Aplikasi Animaker Pada Mata Kuliah Pendidikan TIK (Teknologi Informasi dan Komunikasi)",
+    "The Development of Collaborative Learning in The Frame work of Learning Developmnet HE 4.0",
+    "Digital Marketing Innovation for MSMEs through ChatGPT Integration and Management Information Systems: A Technological Transformation Approach for Competitive Advantage",
+    "Rancang Bangun Perangkat Komunikasi Adaptif untuk Pengembangan QoS (Quality of Service) Infrastruktur Internet of Things (IoT)",
+    "RISK MANAGEMENT OF INFORMATION SYSTEM IN DISKOMINFO STATISTIC AND ENCODING USING NIST SP 800-30",
+    "Design And Build A Room Security System Based On Internet Of Things (IOT)",
+    "Design And Development Of A Baby Sleep Monitoring System Based On Internet Of Things (Iot)",
+    "Sosialisasi Paten Aplikasi Online Bagi Inventor Dalam Pengusulan Patent Sederhana dengan Menggunakan Laman 4 Portal Global Sebagai Perlindungan Hak Kekayaan Intelektual di Universitas Esa Unggul Jakarta",
+    "DISRUPTIVE INNOVATION (INOVASI MENGGANGGU): PENGARUH KEPEMIMPINAN TRANSFORMASIONAL DAN BUDAYA ORGANISASI"
+   ]
+  },
+  {
+   "name": "Dr. GERRY FIRMANSYAH, S.T., M.Kom",
+   "prodi": "MIK",
+   "scholar_id": "te_vokMAAAAJ",
+   "h_index": 10,
+   "i10_index": 10,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 7
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 6
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 4
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Topik dalam Enterprise Architecture",
+    "Topik dalam Information Retrieval",
+    "Topik dalam IT Governance",
+    "Topik dalam Mobile Application",
+    "Topik dalam Risk Management",
+    "Topik dalam Wireless dan Mobile Technology"
+   ],
+   "publikasi": [
+    "Sebuah Tinjauan Literatur Secara Sistematis Pada Enterprise Architecture Framework (EAF)",
+    "Analisa Dan Perancangan Arsitektur Enterprise Menggunakan the Open Group Architecture Framework (Togaf): Studi Kasus Koperasi Syariah Benteng Mikro Indonesia (Kopsyah Bmi)",
+    "Kolaborasi dalam Metode Problem Base Learning Dengan Aplikasi Trello Studi Kasus_ Matakuliah E-Busniness Program Kampus Merdeka",
+    "Audit of information technology governance on school operational cost flow in smkn west jakarta using cobit 2019",
+    "Data interoperability model in integrated public service applications based on government service bus (Case study: Tangerang Regency Communication and Information Office)",
+    "The design of Indonesia e-Government (SPBE) governance in Tangerang City",
+    "Tinjauan literatur secara sistematis pada self-service business intelligence",
+    "Fraud detection in credit card transactions using HDBSCAN, UMAP and SMOTE methods",
+    "Predicting risk matrix in software development projects using bert and k-means",
+    "Implementasi objek detection dan tracking menggunakan deep learning untuk pengolahan citra digital",
+    "Analysis of Data Mining Applications for Determining Credit Eligibility Using Classification Algorithms C4. 5, Naïve Bayes, K-NN, and Random Forest",
+    "Clustering of Child Stunting Data in Tangerang Regency Using Comparison of K-Means, Hierarchical Clustering and DBSCAN Methods"
+   ]
+  },
+  {
+   "name": "Dr. HANI DEWI ARIESSANTI, S.Kom, M.Kom",
+   "prodi": "PJJIF",
+   "scholar_id": "FPBQwasAAAAJ",
+   "h_index": 10,
+   "i10_index": 11,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Interaksi Manusia Komputer",
+    "Rekayasa Perangkat Lunak",
+    "Pengembangan Perangkat Lunak",
+    "Organisasi dan Manajemen",
+    "Metodologi Penelitian",
+    "Manajemen Proyek Perangkat Lunak",
+    "Jaringan Komputer",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Internet of Things",
+    "Keamanan Informasi",
+    "Data Warehouse",
+    "Dasar Sistem Informasi",
+    "Big Data"
+   ],
+   "publikasi": [
+    "Pengaruh gamifikasi pada idu (ilearning education) dalam meningkatkan motivasi belajar mahasiswa",
+    "Pelatihan Pemanfaatan Google Classroom untuk Mendukung Kegiatan Pembelajaran Daring saat Pandemi COVID 19 di SMPIT Insan Rabbani",
+    "Pemanfaatan Aplikasi Gamifikasi Wordwall Di Era Pandemi Covid-19 Untuk Meningkatkan Proses Pembelajaran Daring",
+    "Sistem Informasi Profil Mahasiswa pada Penilaian Penguji Pessta+ di Perguruan Tinggi",
+    "Implementation of E-Commerce Website to Increase Online Sales of Case Study of Baby Wise BSD Tangerang",
+    "Concept of gamification in adaptation of snake ladder online representation education covid-19",
+    "The Effect of Gamification on iDu (iLearning Education) in Improving Student Learning Motivation",
+    "Model Sistem Lost and Found Pada Pencarian Bagasi di Maskapai Penerbangan",
+    "Sistem Pembuangan Sampah Otomatis Berbasis IOT Menggunakan Mikrokontroler pada SMAN 14 Kab. Tangerang",
+    "Systematic Literature Review Strategy Gamification Through Snake Ladder Game",
+    "Implementation of recording system regular spending cost based software online accounting for record expenditures on the company",
+    "Pemanfaatan Aplikasi Gamifikasi Wordwall Di Era Pandemi Covid-19 Untuk Meningkatkan Proses Pembelajaran Daring. Terang, 4 (1), 83–90",
+    "Pengaman Brankas Menggunakan Voice dengan Media Bluetooth Berbasis Mikrokontrller Atmega 328",
+    "Penerapan iDu iLearning Plus berbasis gamification sebagai media pembelajaran jarak jauh pada perguruan tinggi",
+    "Snake and digital ladder applications involving the behavior of children applying the health protocols"
+   ]
+  },
+  {
+   "name": "Dr. HASYIM GAUTAMA, ST. M.Sc",
+   "prodi": "IF",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "Dr. NENDEN SITI FATONAH, S.Si., M.Kom.",
+   "prodi": "IF",
+   "scholar_id": "RR6mHjsAAAAJ",
+   "h_index": 6,
+   "i10_index": 4,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 7
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 4
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Data Mining",
+    "Dasar Sistem Informasi",
+    "Aljabar Linier dan Matriks",
+    "Organisasi dan Manajemen",
+    "Interaksi Manusia Komputer",
+    "Machine Learning",
+    "Metodologi Penelitian",
+    "Analisis dan Perancangan Sistem Informasi"
+   ],
+   "publikasi": [
+    "Analysis of Tuberculosis Disease Case Growth From Medical Record Data, Viewed Through Clustering Algorithms (Case Study: Islamic Hospital Bogor)",
+    "Data interoperability model in integrated public service applications based on government service bus (Case study: Tangerang Regency Communication and Information Office)",
+    "Identification of Acute Lymphoblastic Leukemia Subtypes in Touching Cells Based on Enhanced Edge Detection.",
+    "MEMBANGUN APLIKASI SISTEM PAKAR MENGGUNAKAN METODE CERTAINTY FACTORY DALAM MENDIAGNOSA TUBERCULOSIS STUDI KASUS DI PUSKESMAS PALMERAH",
+    "Analisa Perbandingan Algoritma Clustering Untuk Pemetaan Status Gizi Balita Di Puskesmas Pasir Jaya",
+    "Pelatihan pembuatan video pembelajaran berbasis multimedia dengan metode Community Based Participatory Action Research (CBPAR)",
+    "Penerapan Deteksi Bencana Banjir Menggunakan Metode Machine Learning",
+    "Majority voting transfer learning CNN for peanut leaf types identification",
+    "Kajian Efektivitas E-Learning Dalam Mendukung Proses Belajar Mengajar: Studi Kasus Universitas Mercubuana",
+    "Perbandingan Metode Klasifikasi serta Analisis Faktor Akademis Pola Kelulusan Mahasiswa di Perguruan Tinggi",
+    "Analisis Seleksi Fitur untuk Optimasi Metode Klasifikasi k-NN pada Studi Kasus Penilaian Kinerja Karyawan",
+    "Game Edukasi Berbasis Augmented Reality (AR) Menggunakan Metode Marker-Based Tracking dalam Perancangan Aplikasi Tata Surya",
+    "Implementation of the Multimedia Development Life Cycle (MDLC) in solar system application design",
+    "Journal series on governance and management of IT in electronic-based government systems (SPBE) in Indonesia",
+    "Strategic Information System Planning at RSUD Berkah Pandeglang Using the EAP (Enterprise Architecture Planning) Method",
+    "Kalkulator Saintifik Berbasis Kamera"
+   ]
+  },
+  {
+   "name": "Dr. RAHMAT BUDIARSA, S.Kom",
+   "prodi": "IF",
+   "scholar_id": "wDKi4WAAAAAJ",
+   "h_index": 2,
+   "i10_index": 1,
+   "bidang": [
+    {
+     "bidang": "Networking",
+     "skor": 7
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 5
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 4
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 3
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Data Mining",
+    "Machine Learning",
+    "Struktur Data"
+   ],
+   "publikasi": [
+    "Face recognition for occluded face with mask region convolutional neural network and fully convolutional network: a literature review",
+    "Face recognition with occluded face using improve intersection over union of region proposal network on Mask region convolutional neural network."
+   ]
+  },
+  {
+   "name": "Dr. RIYA WIDAYANTI, S.Kom, MMSI.",
+   "prodi": "SI",
+   "scholar_id": "ryddOT4AAAAJ",
+   "h_index": 16,
+   "i10_index": 23,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 11
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 8
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 3
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Networking",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    }
+   ],
+   "mengajar": [],
+   "publikasi": [
+    "Implementation of e-business information system in indonesia: Prospects and challenges",
+    "Improving recommender systems using hybrid techniques of collaborative filtering and content-based filtering",
+    "Business modeling innovation using artificial intelligence technology",
+    "pemanfaatan media sosial untuk penyebaran informasi kegiatan sekolah menengah kejuruan Pasundan Tangerang",
+    "Implementasi Kebijakan Merdeka Belajar Kampus Merdeka (Mbkm) Di Program Sistem Informasi Fakultas Ilmu Komputer Universitas Esa Unggul",
+    "Bantuan Sosial Untuk Masyarakat Yang Terkena Dampak Ekonomi Selama Covid-19 di Garut",
+    "Kolaborasi dalam Metode Problem Base Learning Dengan Aplikasi Trello Studi Kasus_ Matakuliah E-Busniness Program Kampus Merdeka",
+    "Trust and acceptance of e-banking technology: Effect of mediation on customer relationship management performance",
+    "The Impact of Blockchain Technology in Higher Education Quality Improvement",
+    "Analisis kesuksesan pengguna tangerang live menggunakan information system success model (issm)"
+   ]
+  },
+  {
+   "name": "Dr. VITRI TUNDJUNGSARI, ST., M.Sc., M.M",
+   "prodi": "MIK",
+   "scholar_id": "BVVSU0YAAAAJ",
+   "h_index": 10,
+   "i10_index": 11,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 8
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 7
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Topik dalam Data Mining"
+   ],
+   "publikasi": [
+    "Business intelligence with social media and data mining to support customer satisfaction in telecommunication industry",
+    "Open health data development for machine learning-based resource sharing: Indonesia case study",
+    "Public Health Surveillance to Promote Clean and Healthy Life Behaviours Using Big Data Approach (An Indonesian Case Study)",
+    "Diagnostic decision support system of chronic kidney disease using support vector machine",
+    "Mobile Learning Design Using Gamification for Teaching and Learning in Algorithms and Programming Language",
+    "Designing fuzzy expert system to identify child intelligence",
+    "Supporting collaborative emergency response system with reputation-based trust peer-to-peer file sharing",
+    "Standardization of Information Security Management in the Banking Sector using the ISO 27001: 2022 Framework",
+    "Building Public Trust through Public Participation Using e-Governance",
+    "Development of mobile health application for cardiovascular disease prevention",
+    "Android-based application using mobile adhoc network for search and rescue operation during disaster",
+    "Pelatihan Pembuatan Blog untuk Pengembangan Media Pembelajaran di Sekolah Menengah Atas dan Kejuruan"
+   ]
+  },
+  {
+   "name": "Dr. WINDA SUCI LESTARI NASUTION, S.Pd.I., M.Pd.",
+   "prodi": "IF",
+   "scholar_id": "k67tCtQAAAAJ",
+   "h_index": 6,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Metodologi Penelitian",
+    "Aljabar Linier dan Matriks"
+   ],
+   "publikasi": [
+    "UI/UX design web-based learning application using design thinking method",
+    "Aplikasi Penunjang Pembelajaran Berbasis TIK dengan Memanfaatkan SEVIMA Edlink di SMPIT Insan Rabbani",
+    "Membangkitkan UMKM di Tengah Pandemi Covid 19",
+    "MEMBENTUK JIWA ENTREPRENEUR BERKARAKTER INOVATIF DAN KREATIF",
+    "PENANAMAN SIKAP TOLERANSI DAN BUDI PEKERTI LUHUR DI KALANGAN REMAJA PADA SEKOLAH SMA NEGERI 10 BEKASI",
+    "Pemanfaatan teknologi informasi dan komunikasi (TIK) dalam pembelajaran daring di era pandemi di SMPIT Insan Rabbani",
+    "ICT-Based Learning Support Applications By Utilizing Sevima Edlink At SMPIT INSAN RABBANI",
+    "DESIGN AND CONSTRUCTION OF MOBILE-BASED ONLINE MOTORCYCLE SERVICES",
+    "Rancang bangun aplikasi pencarian sarana kebugaran di kabupaten purwakarta menggunakan location based service berbasis android",
+    "Strengthening Organizational Culture, Personality, Trust and Work Motivation in an Effort to Improve Teacher Performance",
+    "Implementation of the Internet of Things (IoT) for Remote Light Control Using Nodemcu Esp8266 and Thingspeak Via Website-Based Internet",
+    "Digitalization of Marketing to Support MSMEs in the Midst of the Covid-19 Pandemic",
+    "Implementation of Operational Management for MSME Business"
+   ]
+  },
+  {
+   "name": "Dra. SRI KLIWATI, M.Kom",
+   "prodi": "SI",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "DWI SARTIKA SIMATUPANG, S.T., M.T.I.",
+   "prodi": "IF",
+   "scholar_id": "JbIT-JMAAAAJ",
+   "h_index": 6,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 8
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Manajemen Proyek Perangkat Lunak",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Sistem Operasi",
+    "Keamanan Informasi",
+    "Rekayasa Perangkat Lunak",
+    "Dasar Sistem Informasi",
+    "Data Mining",
+    "Data Warehouse",
+    "Pengembangan Perangkat Lunak",
+    "Interaksi Manusia Komputer"
+   ],
+   "publikasi": [
+    "Sistem informasi penggajian dan pengupahan berbasis web di PT. patriot intan abadi",
+    "Analisis Sentimen Twitter Terhadap Cyberbullying Menggunakan Metode Support Vector Machine (SVM)",
+    "Sistem monitoring siswa bermasalah berbasis web di smp insan cendekia arrasyid",
+    "Sistem Informasi Geografis Pemetaan Lokasi Tempat Pembuangan Sampah Legal di Sukabumi",
+    "Sistem Informasi Geografis Pemetaan Destinasi Wisata di Kabupaten Sukabumi Berbasis Web",
+    "Buku Ajar Jaringan Komputer dan Keamanan",
+    "Pentingnya Pemanfaatan Teknologi Informasi Dalam Bidang Pendidikan Di Desa Mekar Asih",
+    "Sistem Informasi Pemasaran Perumahan Pusaka Bumi Menggunakan View 360 Berbasis WEB",
+    "Pengembangan Data Warehouse untuk Mengetahui Tren Aktivitas Trouble Ticket",
+    "Modelling Of Data Warehouse With Making The Trend To Make Decision In Company XYZ",
+    "Jurnal Computer Science and Information Technology (CoSciTech)",
+    "Sistem Monitoring Dan Kontrol Tanaman Pada Greenhouse Berbasis Android Menggunakan Fuzzy Sugeno",
+    "PEMOGRAMAN WEB",
+    "Perbandingan Rest Api Menggunakan Node Js Dan Php Pada Aplikasi Pemilihan Umum",
+    "Implementation of Deep Neural Network in the Design of Ethereum Blockchain Scam Token Detection Applications",
+    "Adaptasi Teknologi dengan Pembuatan Game Sederhana di SD Negeri Lapang Cikembar",
+    "Analisis sentimen terhadap berita hoaks lowongan kerja dengan metode naive bayes"
+   ]
+  },
+  {
+   "name": "HABIBULLAH AKBAR, S.Si, M.Sc, Ph.D",
+   "prodi": "MIK",
+   "scholar_id": "UN80ApgAAAAJ",
+   "h_index": 13,
+   "i10_index": 19,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 4
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 4
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Metodologi Penelitian",
+    "Topik dalam Artificial Inteligence",
+    "Topik dalam Business Intelligence",
+    "Topik dalam Data Mining",
+    "Topik dalam Image Processing"
+   ],
+   "publikasi": [
+    "Early detection of diabetes mellitus using feature selection and fuzzy support vector machine",
+    "Driver drowsiness detection based on face feature and PERCLOS",
+    "E-learning effectiveness analysis in developing countries: East nusa tenggara, Indonesia perspective",
+    "Optimizing alexnet using swarm intelligence for cervical cancer classification",
+    "Image processing algorithm in machine vision approach for industrial inspection",
+    "Evaluasi Kinerja Tata Kelola Teknologi Informasi Terhadap Tools Internal Framework Cobit 2019",
+    "Webcam based system for press part industrial inspection",
+    "PC based weight scale system with load cell for product inspection",
+    "An adaptive learning system based on knowledge level for English learning",
+    "Challenges and recommendation of the information technologies application in hazardous medical waste management amidst pandemic Covid-19"
+   ]
+  },
+  {
+   "name": "HENDRY GUNAWAN, S.Kom,MM",
+   "prodi": "IF",
+   "scholar_id": "_UCqE28AAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Pemrograman Berorientasi Objek",
+    "Organisasi dan Manajemen",
+    "Keamanan Informasi",
+    "Jaringan Komputer Lanjut",
+    "Jaringan Komputer",
+    "Jaringan Mobile",
+    "Interaksi Manusia Komputer",
+    "Desain dan Analisis Algoritma",
+    "Dasar Sistem Informasi",
+    "Sistem Operasi"
+   ],
+   "publikasi": [
+    "Pemodelan Hasil Elisitasi Kebutuhan Sistem Penjualan Online Menggunakan Metode Knowledge Acquisition in Automated Specification",
+    "Peningkatan Kualitas Pelayanan di XYZ Indonesia untuk Area Pelayanan Home Service"
+   ]
+  },
+  {
+   "name": "HERMANSYAH, S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "IKSAN RAMADHAN, , S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "j1TuOHYAAAAJ",
+   "h_index": 1,
+   "i10_index": 1,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Desain dan Analisis Algoritma",
+    "Pemrograman Web",
+    "Organisasi dan Arsitektur Komputer",
+    "Metodologi Penelitian",
+    "Struktur Data",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Pemanfaatan Web Crawler Dalam Mengumpulkan Informasi Melalui Internet"
+   ]
+  },
+  {
+   "name": "IMAM SUTANTO, S.Kom, M.Kom",
+   "prodi": "PJJIF",
+   "scholar_id": "Ca1YsFkAAAAJ",
+   "h_index": 2,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 8
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Networking",
+     "skor": 4
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Jaringan Mobile",
+    "Sistem Operasi",
+    "Perancangan Aplikasi Mobile",
+    "Organisasi dan Arsitektur Komputer",
+    "Jaringan Komputer"
+   ],
+   "publikasi": [
+    "Penerapan easy intrusion detction system (easyids) sebagai pemberi peringatan dini kepada administrator sistem Jaringan: studi kasus PT. PLN Persero Distribusi Jakarta Raya dan Tangerang",
+    "Aplikasi Konsultasi Pelayanan Pengobatan Gangguan Mental Anak Berbasis Website (Studi Kasus: Apotek Segar Sehat Jakarta)",
+    "E-learing service issues and challenges: An exploratory study",
+    "Optimization Distance Learning Computer of Network with Hierarchical Token Bucket Per Connection Queue (PCQ) Queue Tree",
+    "COMPUTER OF NETWORK OPTIMIZATION WITH HIERARCHICAL TOKEN BUCKET FOR SUPPORT DISTANCE LEARNING"
+   ]
+  },
+  {
+   "name": "Ir. ANDRIYANTI ASIANTO, M.Kom",
+   "prodi": "SI",
+   "scholar_id": "KdgtCoUAAAAJ",
+   "h_index": 2,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 11
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Data Mining",
+    "Data Warehouse",
+    "Sistem Informasi Enterprise"
+   ],
+   "publikasi": [
+    "The design of Indonesia e-Government (SPBE) governance in Tangerang City",
+    "Journal series on governance and management of IT in electronic-based government systems (SPBE) in Indonesia"
+   ]
+  },
+  {
+   "name": "Ir. NIXON ERZED, MT.",
+   "prodi": "IF",
+   "scholar_id": "YIQjJLQAAAAJ",
+   "h_index": 7,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 10
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Dasar Sistem Informasi",
+    "Sistem Operasi",
+    "Pengembangan Perangkat Lunak",
+    "Pemrograman Berorientasi Objek",
+    "Keamanan Informasi",
+    "Aljabar Linier dan Matriks",
+    "Desain dan Analisis Algoritma",
+    "Struktur Data",
+    "Analisis dan Perancangan Sistem Informasi"
+   ],
+   "publikasi": [
+    "Analisis Minat Pelanggan Terhadap Produk Pakaian Dengan Implementasi Algoritma Apriori (Studi Kasus Toko XYZ)",
+    "Permainan Kartu Remi 41 Dengan Menggunakan Algoritma Linear Congruential Generator (LCG) Sebagai Pembangkit Angka Random",
+    "Implementasi Teknologi OCR dan Model LLM untuk Otomatisasi Pengisian Formulir Berdasarkan Dokumen Sertifikat untuk Universitas Esa Unggul Bekasi.",
+    "Perancangan Sistem Informasi Stok Barang berbasis Web dengan Metode FIFO",
+    "Riset Teknologi Informasi",
+    "Rancang Bangun Sistem Penggajian Karyawan Menggunakan Metode Rapid Application Development (RAD)",
+    "Implementasi Flutter Pada Aplikasi Presensi Karyawan Berbasis Mobile",
+    "Effectiveness of digital strategic branding for msmes using tiktok",
+    "Identifikasi outlier menggunakan teknik data mining clustering untuk analisis data tracer study pada fakultas ilmu komputer universitas esa unggul",
+    "Utilizing random forest algorithm for sentiment prediction based on Twitter data",
+    "Evaluating the Effectiveness of Center of Internet Security Benchmark for Hardening Linux Servers Against Cyber Attacks",
+    "Perancangan Aplikasi Website Survei Minat Mahasiswa Terhadap Organisasi Kemahasiswaan di Universitas Esa Unggul Kampus Bekasi",
+    "Aplikasi Pertolongan Pertama Pada Kerusakan Yamaha Vixion Menggunakan Android",
+    "Ke Mana Arah Pendidikan IT Indonesia",
+    "Mobile application based parking system control and monitoring model with motor vehicle parking",
+    "Exploring the Metaverse: Foundations of Social Interaction and Community Building",
+    "Prototype Green Energy System for Real Estate Housing Development Based Internet of Everything"
+   ]
+  },
+  {
+   "name": "Ir. NIZIRWAN ANWAR, MT, IPM, ASEAN.Eng., APEC Eng.",
+   "prodi": "IF",
+   "scholar_id": "FOwZ8hUAAAAJ",
+   "h_index": 14,
+   "i10_index": 18,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 12
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 3
+    },
+    {
+     "bidang": "Networking",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Keamanan Informasi",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Sistem Operasi",
+    "Sistem Basis Data Terdistribusi",
+    "Pengembangan Perangkat Lunak",
+    "Pemrograman Mobile",
+    "Pemrograman Berorientasi Objek",
+    "Organisasi dan Arsitektur Komputer",
+    "Metodologi Penelitian",
+    "Kriptografi",
+    "Aljabar Linier dan Matriks",
+    "Jaringan Komputer Lanjut",
+    "Struktur Data",
+    "Cyber Security",
+    "Desain dan Analisis Algoritma",
+    "Bahasa Pemrograman"
+   ],
+   "publikasi": [
+    "Sistem Informasi Penjualan Berbasis Website dengan Pendekatan Metode Prototype",
+    "Komparatif Performance Model Keamanan Menggunakan Metode Algoritma AES 256 bit dan RSA",
+    "Komparasi fungsi hash MD5 dan SHA256 dalam keamanan gambar dan teks",
+    "Rancang Bangun Sistem Penggajian Karyawan Menggunakan Metode Rapid Application Development (RAD)",
+    "Learning Math through Mobile Gamefor Primary School Students",
+    "Data Mining Menggunakan Metode Algoritma Apriori Pada Vending Machine Product Display",
+    "Perfecting A Video Game with Game Metrics",
+    "Implementasi Flutter Pada Aplikasi Presensi Karyawan Berbasis Mobile",
+    "Peningkatan Pengetahuan Mahasiswa Melalui Edukasi Online Gizi dan Imunitas Saat Pandemic Covid-19",
+    "Utilizing random forest algorithm for sentiment prediction based on Twitter data",
+    "Applying data science to analyze and improve student learning outcomes in educational environments",
+    "Quantum Cryptography Enhances Business Communication Security",
+    "Port-to-Port Expedition Security Monitoring System Based on a Geographic Information System",
+    "Rancang Bangun Aplikasi Penjualan Buket Bunga Berbasis Web",
+    "Analysis of attacks on private cloud computing services that implicate denial of services (DoS)",
+    "Comparative analysis of nij and nist methods for microsd investigations: A technopreneur approach"
+   ]
+  },
+  {
+   "name": "Ir. SAWALI WAHYU, S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "H4BlbEQAAAAJ",
+   "h_index": 6,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 8
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 4
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Game Development",
+    "Sistem Basis Data Terdistribusi",
+    "Perancangan Aplikasi Mobile",
+    "Pemrograman Web",
+    "Pemrograman Mobile",
+    "Mobile Application and Technology",
+    "Metodologi Penelitian",
+    "Keamanan Informasi",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Struktur Data",
+    "Data Warehouse",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Peran Public Speaking dalam Kepemimpinan dan Teknologi Informasi dengan Neuro Linguistic Programming",
+    "Aplikasi Mobile Pengenalan Tata Surya dan Galaksi Bimasakti Menggunakan Multimedia Development Life Cycle",
+    "Pengembangan Game Edukasi Pendidikan Agama Buddha Berbasis Progressive Web Apps dengan Model Gamifikasi dan GDLC",
+    "Penerapan Metode Game Development Life Cycle Pada Pengembangan Aplikasi Game Pembelajaran Budi Pekerti",
+    "SKANIKA: Sistem Komputer dan Teknik Informatika Penerapan Metode Game Development Life Cycle Pada Pengembangan Aplikasi Game Pembelajaran Budi Pekerti",
+    "Penerapan Model Rapid Application Development pada Aplikasi Marketplace Kebutuhan Bahan Pangan Dengan ReactJS",
+    "Perancangan dan Implementasi Konsep Replikasi Data Berbasis Sistem Basis Data Terdistribusi pada Aplikasi E-Library",
+    "Perancangan Model Arsitektur Sistem Informasi Monitoring Keuangan Warga Menggunakan Enterprise Architecture Planning",
+    "Perancangan Model User Experience (UX) Pada Aplikasi Mobile Pendaftaran Pasien di Puskesmas dengan Pendekatan Design Thinking dan Usability Testing",
+    "APLIKASI MOBILE PEMBUKTIAN KUNJUNGAN MEDICAL REPRESENTATIVE DI PT. GUARDIAN PHARMATAMA MENGGUNAKAN METODE MOBILE DEVELOPMENT",
+    "Perancangan Konsep Dan Evaluasi Desain User Experience Pada Aplikasi Mobile Penyedia Tempat Layanan Fitness Dengan Pendekatan User-Centered Design",
+    "E-learing service issues and challenges: An exploratory study",
+    "Sebuah Tinjauan Literatur Secara Sistematis Pada Enterprise Architecture Framework (EAF)",
+    "Pemanfaatan teknologi informasi dan komunikasi (TIK) dalam pembelajaran daring di era pandemi di SMPIT Insan Rabbani",
+    "Analisis Sentimen Menerapkan Lexicon-Learning Based Untuk Melihat Opini Masyarakat Mengenai Protokol Kesehatan Dan Perkembangan Vaksin Covid-19 Di Indonesia Menggunakan Dataset Twitter",
+    "Implementation of E-Govqual and IPA Models in Evaluating the Quality of Online Licensing System Services",
+    "Implementasi Konsep Enterprise Resource Planning Pada Bengkel Mobil dengan Menggunakan Odoo (Studi Kasus: UD. Sumber Motor)",
+    "Utilization of the business process maturity model as a proposed architectural planning of business model concept"
+   ]
+  },
+  {
+   "name": "JEFRY SUNUPURWA ASRI, S.Kom., M.Kom.",
+   "prodi": "IF",
+   "scholar_id": "fzCJZDAAAAAJ",
+   "h_index": 5,
+   "i10_index": 1,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 3
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 0
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Struktur Data",
+    "Arsitektur Berbasis Layanan",
+    "Bahasa Pemrograman",
+    "Basis Data",
+    "Jaringan Komputer",
+    "Perancangan Aplikasi Mobile",
+    "Machine Learning",
+    "Pemrograman Web",
+    "Desain dan Analisis Algoritma",
+    "Pemrograman Mobile",
+    "Pemrograman Berorientasi Objek"
+   ],
+   "publikasi": [
+    "Implementasi objek detection dan tracking menggunakan deep learning untuk pengolahan citra digital",
+    "Pengujian Keamanan Website dengan Metode Penetration Testing (Studi Kasus: Universitas Esa Unggul)",
+    "Analisis Sentimen Menerapkan Lexicon-Learning Based Untuk Melihat Opini Masyarakat Mengenai Protokol Kesehatan Dan Perkembangan Vaksin Covid-19 Di Indonesia Menggunakan Dataset Twitter",
+    "Penerapan Clean Arsitektur Menggunakan Mobile Platform Berbasis Flutter Untuk Aplikasi Layanan Kapal",
+    "Perancangan Aplikasi Antrean Makanan Berbasis Cross-Platform Dengan Framework Flutter (Studi Kasus Rm. Padang Buaran)",
+    "RANCANG BANGUN SISTEM POINT OF SALES (POS) BERBASIS WEB UNTUK EVALUASI KINERJA DAN PERHITUNGAN PROFITABILITAS SALESMAN PADA PT LAPI LABORATORIES",
+    "Membangun Konsep Teknis Aplikasi dan Pemanfaatan Metode dalam Penulisan Tugas Akhir Fakultas Ilmu Komputer",
+    "Perancangan Konsep Dan Evaluasi Desain User Experience Pada Aplikasi Mobile Penyedia Tempat Layanan Fitness Dengan Pendekatan User-Centered Design",
+    "Pelatihan Pengenalan Search Dan Collecting Metadata Ter-Indeks Dimensions AI Sinkronisasi Dengan Mendeley",
+    "OPTIMISASI VIRTUAL GEOMETRY GROUP UNTUK KLASIFIKASI CITRA DIGITAL PADA KANKER SERVIKS.",
+    "INTRODUCING THE INDONESIAN GOVERNMENT ENTERPRISE ARCHITECTURE"
+   ]
+  },
+  {
+   "name": "KARTINI, S.Kom, MMSI",
+   "prodi": "SI",
+   "scholar_id": "dVr6ldMAAAAJ",
+   "h_index": 2,
+   "i10_index": 1,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Implementasi Sistem Informasi",
+    "Rekayasa Perangkat Lunak",
+    "Pemrograman Web",
+    "Pemrograman Berorientasi Objek",
+    "Pemodelan Proses Bisnis",
+    "Organisasi dan Arsitektur Komputer",
+    "Metode Sampling dan Survei SI",
+    "Aljabar Linier dan Matriks",
+    "Intelegensia Bisnis",
+    "Isu Sosial dan Keprofesian Sistem Informasi",
+    "Struktur Data",
+    "Dasar Sistem Informasi",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Seminar dan Penyuluhan Pikih Medsos : Muslimah & Internet",
+    "Strategi Pembangunan Dan Pengembangan Desa Wisata Berbasis Teknologi Informasi",
+    "Analisis dan Perancangan Sistem Peningkatan Pelayanan Customer dengan Pembayaran Terpadu Berbasis Elektronik",
+    "Pengembangan Sistem Sales Activity Monitoring Berbasis Web dengan Implementasi Big Data dan Model Simple Additive Weighting",
+    "Analisis Proses Discovery to Redisain Sistem E-Commerce",
+    "A systematic review through intellectual based blockchain-intermediary",
+    "Correlated Naïve Bayes Algorithm to Determine Healing Rate of Hepatitis Patients",
+    "Memodelkan Proses Bisnis Pembayaran Transaksi Terpadu berbasis Digital",
+    "BISNIS PROSES REDISAIN SISTEM CRM BERBASIS WEB CV.XYZ",
+    "Sistem Layanan Pemesanan Kalibrasi Berbasis Web: Studi Kasus PT. Global Quality Indonesia",
+    "ANALISIS DAN PERANCANGAN PROSES BISNIS PRESENSI BUSINESS BANCASSURANCE  PT. ABC FINANCIAL  &  BANK MITRA",
+    "DeskripsiPemantauan Status Cairan Infus dan Informasi Suhu Tubuh Berbasis Internet of Things",
+    "Analisis, Perancangan Layanan Terpadu e-Mall multi_mitra teknologi SOA menghadapi Pandemi COVID-19",
+    "Pendampingan indentifikasi kebutuhan untuk Pembangunan Sistm Sertifikasi Profesi",
+    "Empat opsi yang bisa di coba untuk memulai bisnis online pada media sosial : Instagram,FB,Youtube,Line&WA Group"
+   ]
+  },
+  {
+   "name": "MAIMUN, ST, M.T",
+   "prodi": "IF",
+   "scholar_id": "wrx8LRIAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Cyber Security",
+     "skor": 7
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 3
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Networking",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Cyber Security",
+    "Manajemen Proyek Perangkat Lunak",
+    "Pengembangan Perangkat Lunak"
+   ],
+   "publikasi": [
+    "The microphone array sensor attack on keyboard acoustic emanations: Side-channel attack",
+    "Pengembangan Konsekuensi Positif Dari Kontrol Deterensi Pada Metode Anti Pembajakan Perangkat Lunak"
+   ]
+  },
+  {
+   "name": "MASMUR TARIGAN, S.T, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "r1zytiYAAAAJ",
+   "h_index": 4,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Jaringan Mobile",
+    "Jaringan Komputer",
+    "Sistem Operasi",
+    "Sistem Basis Data Terdistribusi",
+    "Perancangan Aplikasi Mobile",
+    "Pengembangan Perangkat Lunak",
+    "Pemrograman Mobile",
+    "Pemrograman Berorientasi Objek",
+    "Organisasi dan Arsitektur Komputer",
+    "Metodologi Penelitian",
+    "Manajemen Proyek Perangkat Lunak",
+    "Keamanan Informasi",
+    "Aljabar Linier dan Matriks",
+    "Struktur Data",
+    "Interaksi Manusia Komputer",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Arsitektur Berbasis Layanan",
+    "Bahasa Pemrograman",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Pengembangan Sistem Stock Opname Berbasis Mobile Application Using SDLC Methode",
+    "Aplikasi Scheduller Team Meeting Berbasis Mobile Dengan Menggunakan Push Notification",
+    "Membangun Mobile Apps Job Order Berbasis Android Pada PT. Modern Gravure Indonesia",
+    "Perancangan Sistem Monitoring Detak Jantung Bagi Penderita Kardiovaskular Berbasis Internet of Things",
+    "Prototype pengembangan sistem pencatatan stok barang dengan teknologi RFID",
+    "Peringatan Otomatis Pada Internet of Things Sistem Deteksi Smart Motion",
+    "IMPLEMENTASI APPSHEET DALAM PEMBUATAN APLIKASI CHECKLIST BERBASIS MOBILE PT MIDI UTAMA INDONESIA TBK",
+    "IMPLEMENTASI METODE CONVOLUTIONAL NEURAL NETWORK UNTUK KLASIFIKASI PENYAKIT DAUN MANGGA MENGGUNAKAN ARSITEKTUR EFFICIENTNETV2-S DAN RESNET50",
+    "Pengukuran dan Pendataan Toluene dengan Akses RFID Berbasis NodeMCU ESP8266 Termonitor Web",
+    "Sistem Pakar Diagnosa Penyakit Dan Hama Tanaman Monstera Obliquae Metode Fuzzy Tsukamoto Berbasis Android",
+    "Review optimasi energi pada protokol internet of things (studi awal perancangan sistem tracking Kendaraan Berbasis internet of things)",
+    "Internet of Things",
+    "Model Moda Layanan Sistem Transportasi Internet of Vehicle",
+    "Web Scraping Methods on Odoo Framework to Collect Rupiah Exchange Rate From Bank Indonesia Website",
+    "Pengukuran Dan Pendataan Zat Cair Toluene Dengan Akses Rfid Berbasis Nodemcu Esp8266 Yang Termonitor Melalui Web",
+    "Building attendance application with location based service technology and waterfall method to overcome long attendance queues and reduce the risk of exposure to Covid-19",
+    "The Internet of Things: Real-Time Monitoring System for Production Machine"
+   ]
+  },
+  {
+   "name": "MUHAMAD HADI ARFIAN, S.Kom, MM",
+   "prodi": "IF",
+   "scholar_id": "RAd1nGIAAAAJ",
+   "h_index": 4,
+   "i10_index": 1,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 6
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 4
+    },
+    {
+     "bidang": "Networking",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Sistem Operasi",
+    "Pemrograman Web",
+    "Pemrograman Mobile",
+    "Machine Learning",
+    "Jaringan Mobile",
+    "Jaringan Komputer",
+    "Struktur Data"
+   ],
+   "publikasi": [
+    "Pelatihan Pengenalan Search Dan Collecting Metadata Ter-Indeks Dimensions AI Sinkronisasi Dengan Mendeley",
+    "PELATIHAN HAK CIPTA MOTIF BATIK PEKALONGAN GUNA MEMBANGUN KESADARAN DAN PERLINDUNGAN INOVASI BATIK PEKALONGAN",
+    "Personal Branding Strategi Untuk Memenangkan Pasar",
+    "Analisis Sentimen Pada Media Sosial Menggunakan Metode Support Vector Machine",
+    "PENERAPAN TEKNOLOGI AUGMENTED REALITY (AR) DALAM PEMBELAJARAN KOSA KATA BAHASA INGGRIS",
+    "Implementasi VPN Antar Cabang Menggunakan Teknologi SDWAN Fortigate Dengan Metode Load Balance",
+    "Perancangan Model Sistem Pengajuan Cuti Pegawai Berbasis Laman Dengan Metode Rapid Application Development",
+    "PERANCANGAN SISTEM MANAGEMENT E-APPROVAL BERBASIS WEB DI PT. ARWANA CITRAMULIA TBK MENGGUNAKAN REACTJS",
+    "Pengembangan Aplikasi Web Gamas Untuk Monitoring Gangguan Jaringan Real-Time Berbasis Metodologi Rapid Application Development",
+    "Pengujian Keamanan Website dengan Metode Penetration Testing (Studi Kasus: Universitas Esa Unggul)",
+    "Hoax News Detection Using Passive Aggressive Classifier And TfidfVectorizer",
+    "Pelatihan Penggunaan Aplikasi Open-Source Dimensions AI Untuk Eksplorasi Data Literasi Reference Manager",
+    "DETERMINANTS OF TURNOVER INTENTION IN INFORMATION TECHNOLOGY WORKERS",
+    "Workshop Bibliometrik Menginterpretasikan “Clustering and Counting” Metadata Publikasi Periode 2017–2022 (title words;“Internet of Things”)"
+   ]
+  },
+  {
+   "name": "MUHAMAD SOBRI, S.SI, M.T",
+   "prodi": "SI",
+   "scholar_id": "OjJDR4UAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 1
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 0
+    }
+   ],
+   "mengajar": [],
+   "publikasi": [
+    "Implementasi dan Analisa Manajemen Bandwith dengan Captive Portal di SMK Assa’adatul Abadiyah",
+    "Perancangan Sistem Informasi Akreditasi Dengan Metode Rapid Application Develpoment (RAD)"
+   ]
+  },
+  {
+   "name": "MUNAWAR, S.TP, MM, Ph.D.",
+   "prodi": "MIK",
+   "scholar_id": "S2_XsCQAAAAJ",
+   "h_index": 8,
+   "i10_index": 8,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 13
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 7
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Manajemen Informasi",
+    "Metodologi Penelitian",
+    "Topik dalam Business Intelligence",
+    "Topik dalam Knowledge Governance"
+   ],
+   "publikasi": [
+    "Pemodelan Visual dengan UML",
+    "Komparatif Performance Model Keamanan Menggunakan Metode Algoritma AES 256 bit dan RSA",
+    "Towards data quality into the data warehouse development",
+    "Comparative study of data quality dimensions for data warehouse development: A survey",
+    "Extract Transform Loading (ETL) Based Data Quality for Data Warehouse Development",
+    "Risk Management in Software Development Projects - Systematic Literature Review",
+    "Criticism of the Risk Management Process in Scrum Methodology",
+    "Predicting Risk Matrix in Software Development Projects using BERT and K-Means",
+    "PERBANDINGAN PREDIKSI KEBERLANJUTAN POLIS ASURANSI DENGAN MENGGUNAKAN ALGORITMA NAIVE BAYES, KNN, DAN SVM",
+    "Studi Komparasi Naive Bayes, K-Nearest Neighbor, dan Random Forest untuk Prediksi Calon Mahasiswa yang Diterima atau Mundur"
+   ]
+  },
+  {
+   "name": "NUGROHO BUDHISANTOSA, ST. MMSI.",
+   "prodi": "IF",
+   "scholar_id": "qcIbjOoAAAAJ",
+   "h_index": 3,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 9
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 4
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 3
+    },
+    {
+     "bidang": "Networking",
+     "skor": 2
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Organisasi dan Arsitektur Komputer",
+    "Cyber Security",
+    "Jaringan Mobile",
+    "Jaringan Komputer",
+    "Internet of Things",
+    "Interaksi Manusia Komputer",
+    "Kriptografi",
+    "Keamanan Informasi",
+    "Sistem Operasi"
+   ],
+   "publikasi": [
+    "ANALISIS FORENSIK KOMPUTER PADA TIMESTAMPS SISTEM BERKAS NTFS",
+    "IbM Sekolah Yang Memanfaatkan Teknologi Informasi dan  Komunikasi Untuk Pengembangan Pembelajaran",
+    "Komparatif performance model keamanan menggunakan metode Algoritma AES 256 bit dan RSA",
+    "Sustainable Cybersecurity in the AI Era: Innovations in Green Computing and Security",
+    "OPTIMASI CAKUPAN WIRELESS ACCESS POINT PADA  MALL SUMARECON BEKASI",
+    "Pengembangan Aplikasi Supply Chain Management Berbasis Web Untuk Optimalisasi Manajemen Persediaan Di Toko Agen Sinar Jaya",
+    "FORENSIK KOMPUTER HUMAN INTERFACE DEVICE BADUSB BERBASIS MICROCONTROLLER ATMEGA32U4 ARDUINO LEONARDO PADA REGISTRY SISTEM OPERASI MICROSOFT WINDOWS 7",
+    "Penerapan Internet of Things Pada Kandang Jangkrik Berbasis Arduino Uno R3",
+    "Development of e-learning for English class",
+    "The Development and The effectiveness of English E-learning",
+    "Pengenalan Konsep Promosi Berbasis Teknologi Informasi",
+    "PENGUKURAN KELAYAKAN KINERJA APLIKASI ENGLISH GATE BERBASIS FLASH PADA INTRANET DENGAN LAYANAN WEB APACHE YANG DIJALANKAN PADA SERVER RASPBERRY PI 3 MENGGUNAKAN APLIKASI …",
+    "Workshop Kolaborasi PkM: Mind Mapping Riset Multi Disiplin Berbasis Metadata Dimensions AI dan Inciteful",
+    "Emerging Innovations in AI and Green Computing for Cybersecurity",
+    "Cerdas Menggunakan Media Sosial Dalam Menanggulangi Penyebaran Berita Palsu"
+   ]
+  },
+  {
+   "name": "NYOMAN PUTRA ANTARA, S.Pd.M.Si",
+   "prodi": "IF",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "POPONG SETIAWATI, S.Kom.MMSI",
+   "prodi": "PJJIF",
+   "scholar_id": "eGCmjikAAAAJ",
+   "h_index": 4,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 3
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Interaksi Manusia Komputer",
+    "Software Quality Assurance",
+    "Sistem Operasi",
+    "Perancangan Aplikasi Mobile",
+    "Pengembangan Perangkat Lunak",
+    "Pemrograman Web",
+    "Organisasi dan Manajemen",
+    "Organisasi dan Arsitektur Komputer",
+    "Manajemen Proyek Perangkat Lunak",
+    "Aljabar Linier dan Matriks",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Struktur Data",
+    "Dasar Sistem Informasi",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Bahasa Pemrograman"
+   ],
+   "publikasi": [
+    "Analisa Dan Perancangan Sistem Penghitung Zakat",
+    "Rancang Bangun Aplikasi Game Edukasi Huruf, Angka Dan Gambar Pada Sekolah Mutiara Bagi Bangsa",
+    "Rancang Bangun Sistem Pemilahan dan Pengangkutan Sampah Wilayah Provinsi DKI Jakarta Berbasis Website Dengan Metode Prototype",
+    "Analisa Dan Perancangan Sistem Informasi Penyedia Lowongan Pekerjaan Yang Direkomendasi Berdasarkan Standar Kompetensi Kerja Nasional Indonesia (Skkni)",
+    "Implementasi Metode Design Thinking Pada Desain User Interface (UI) Dan User Experience (UX) Website Education Marketplace",
+    "Aplikasi E-Commerce Pakaian Berbasis Android Menggunakan Metode Prototype",
+    "Penerapan Framework Laravel Pada Desain Sistem Informasi Akademik SMK Fajar Sentosa",
+    "Perancangan Sistem Informasi Akademik Berbasis Website (Studi Kasus: SMK Negri 5 Kota Bekasi)",
+    "APLIKASI MANAJEMEN UANG KAS KELAS BERBASIS MOBILE DENGAN FRAMEWORK FLUTTER",
+    "RANCANG BANGUN APLIKASI MANAJEMEN KELAS LATIHAN BERBASIS MOBILE (STUDI KASUS: DUO SHINE FITNESS)",
+    "PERANCANGAN CHATBOT BERBASIS ARTIFICIAL INTELLIGENCE DENGAN MENGGUNAKAN PYTHON UNTUK MANAJEMEN HUBUNGAN PELANGGAN DI RUDY SALON & SPA",
+    "APLIKASI PENGHITUNG ZAKAT PERTERNAKAN BERBASIS JAVA NETBEANS",
+    "Menggunakan Xception, Transfer Learning, dan Permutasi untuk Meningkatkan Klasifikasi Ketidaksempurnaan Permukaan Baja: using Xception, transfer learning, and permutation to improve the classification of steel surface imperfections",
+    "PREDICTING SOLAR POWER GENERATION: A MACHINE LEARNING APPROACH FOR GRID STABILITY AND EFFICIENCY"
+   ]
+  },
+  {
+   "name": "QORI HALIMATUL HIDAYAH, S.Pd., M.Kom.",
+   "prodi": "SI",
+   "scholar_id": "YRIb3ngAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 11
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Implementasi Sistem Informasi",
+    "Sistem Operasi",
+    "Sistem Informasi Enterprise",
+    "Rekayasa Layanan",
+    "Pemrograman Web",
+    "Pemrograman Berorientasi Objek",
+    "Manajemen Proyek Sistem Informasi",
+    "Kapita Selekta Sistem Informasi",
+    "Isu Sosial dan Keprofesian Sistem Informasi",
+    "Internet of Things",
+    "IT untuk Pemulihan Bencana",
+    "Analisis Kebutuhan Informasi",
+    "Data Warehouse",
+    "Analisis Resiko Sistem Informasi"
+   ],
+   "publikasi": [
+    "Analisis Dan Perancangan Keamanan Frontend Dalam Aplikasi Web: XSS dan CSRF",
+    "Sistem dashboard untuk visualisasi data pendapatan dan pengeluaran berbasis web PT. XYZ",
+    "Workshop Kolaborasi PkM Mini: Mapping Topik Riset Multi-Disiplin dengan Integrasi Aplikasi Carrot2, Dillinger, dan Xmind",
+    "Aplikasi Three Tier Sistem Informasi Manajemen Kepegawaian Menggunakan Model Prototype",
+    "SISTEM EVALUASI KINERJA PRODUKSI PADI DENGAN METODE DATA ENVELOPMENT ANALYSIS",
+    "Analisis Pengaruh Dimensi PIECES terhadap Kepuasa Pelanggan pada Layanan Fotografi Otomotif di Jakarta",
+    "PERANCANGAN SISTEM REPOSITORY BERBASIS WEBSITE MENGGUNAKAN METODE PROTOTYPE PADA BIRO PENGEMBANGAN KERJASAMA INSTITUSI UNIVERSITAS ESA UNGGUL",
+    "Optimalisasi Manajemen Perpusatakaan: Sistem Basis Data Terdistribusi Menggunakan Metode Rapid Application Development (RAD)",
+    "System of Performance Evaluation of Rice Paddy Production with Data Envelopment Analysis",
+    "UTAUT Analysis of E-learning Users: A Case Study at ABC University",
+    "PENGUKURAN TATA KELOLA TEKNOLOGI INFORMASI MENGGUNAKAN FRAMEWORK COBIT 5 DOMAIN BAI PADA FUNGSI NON-ERP SOLUTION PT XYZ: MEASUREMENT OF INFORMATION TECHNOLOGY GOVERNANCE USING THE COBIT 5 FRAMEWORK DOMAINS BAI IN NON-ERP SOLUTION FUNCTIONS PT XYZ",
+    "PENERAPAN MULTIMEDIA MENGGUNAKAN METODE PROBLEM POSING UNTUK MENINGKATKAN HASIL BELAJAR SISWA PADA MATA PELAJARAN JARINGAN DASAR DI SMK"
+   ]
+  },
+  {
+   "name": "RADEN TEDDY ISWAHYUDI, S.T., M.Kom.",
+   "prodi": "IF",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "RANNY MEILISA, S.Kom., M.Pd.T.",
+   "prodi": "IF",
+   "scholar_id": "KVRBg7cAAAAJ",
+   "h_index": 10,
+   "i10_index": 10,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 4
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Keamanan Informasi",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Basis Data",
+    "Dasar Sistem Informasi",
+    "Sistem Basis Data Terdistribusi",
+    "Organisasi dan Arsitektur Komputer"
+   ],
+   "publikasi": [
+    "Pengembangan media pembelajaran matematika berbasis android berbantuan smart apps creator dalam meningkatkan kemampuan pemecahan masalah",
+    "Pengaruh return on equity (ROE) dan debt to equity ratio (DER) terhadap nilai perusahaan (PBV) pada perusahaan manufaktur sub sektor logam dan sejenisnya yang terdaftar di BEI",
+    "The impact of gadgets on student learning outcomes: A case study in Indonesia Junior High School students",
+    "ANALISIS KINERJA KEUANGAN MENGGUNAKAN CURRENT RATIO (CR), RETURN ON ASSET (ROA) DAN DEBT TO ASSET RATIO (DAR) PADA PT GOLDEN PLANTATION TBK",
+    "PENGARUH CASH RATIO DAN CURRENT RATIO TERHADAP NET PROFIT MARGIN: STUDI KASUS PADA PERUSAHAAN MANUFAKTUR SUBSEKTOR SEMEN DAN KERAMIK YANG TERDAFTAR DI BURSA EFEK INDONESIA",
+    "Pengembangan Model Pembelajaran Flipped Classroom Pada Mata Kuliah Algoritma dan Struktur Data",
+    "PRAKTIKALITAS MEDIA PEMBELAJARAN BERBASIS AUGMENTED REALITY PADA PEMBELAJARAN IPA SISWA SEKOLAH DASAR",
+    "Penerapan Aplikasi Digital dalam Penyusunan Laporan Keuangan UMKM Desa Tamiang",
+    "PELATIHAN PENERAPAN APLIKASI CLASSPOINT UNTUK GURU SEBAGAI MEDIA PEMBELAJARAN PEMBUATAN KUIS INTERAKTIF DI KELAS",
+    "Sosialisasi Upaya Pengenalan dan Pengembangan Usaha Mikro Kecil Menengah (UMKM) Desa Sukajaya",
+    "TECHNICAL GUIDANCE ON THE DEVELOPMENT OF BNSP LEARNING METHODOLOGY AND CERTIFICATION FOR EDUCATORS IN SERANG CITY",
+    "The Development of Augmented Reality to Improve Critical Thinking and Digital Literacy Skills of Elementary School Students",
+    "The Development of Augmented Reality to Improve Critical Thinking and Digital Literacy Skills of Elementary School Students. DWIJA CENDEKIA: Jurnal Riset Pedagogik, 6 (3), 688",
+    "Android-Based Mathematics Learning Media Assisted by Smart Apps Creator on Self-Regulated Learning.",
+    "Android-Based Mathematics Learning Media Assisted by Smart Apps Creator on Self-Regulated Learning Title",
+    "Distance learning in an educational perspective in indonesia during the covid-19 pandemic"
+   ]
+  },
+  {
+   "name": "RATNA YULIKA GO, S.Kom., M.T.I.",
+   "prodi": "IF",
+   "scholar_id": "yRbk0z8AAAAJ",
+   "h_index": 3,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 7
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 6
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 3
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Data Mining",
+    "Organisasi dan Arsitektur Komputer",
+    "Aljabar Linier dan Matriks",
+    "Organisasi dan Manajemen",
+    "Interaksi Manusia Komputer",
+    "Desain dan Analisis Algoritma",
+    "Data Warehouse",
+    "Dasar Sistem Informasi",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "IMPLEMENTASI ROUGH SET DAN COSINE SIMILARITY UNTUK PREDIKSI KELULUSAN MAHASISWA",
+    "PKM Kelompok UMKM Dodol Al-Barokah Dalam Inovasi Produk Pitadol Dan Eco Friendly Packaging Berbasis Limbah Pengrajin Bambu Di Bojonggede Bogor",
+    "Prediction of anthropogenic greenhouse gas emissions via manure management in Indonesia and alternative policies for Indonesian livestock development",
+    "Data Quality Measurement To Improve Sqa Application In Pt Xyz",
+    "MAXIMIZING THE COLLECTION AND DISTRIBUTION OF ZAKAT AND INFAQ (A CASE STUDY ON LAZ ZAKAT SUKSES).",
+    "The Role of LP3H in Increasing the economic Value through Assistance with Halal Certification",
+    "Challenges of Agile Software Development in the Banking Sector: A Systematic Literature Review",
+    "User Behavior and Interaction Patterns",
+    "UTAUT Analysis of E-learning Users: A Case Study at ABC University",
+    "Identification Critical Success Factors of Geographic Information System Development in Indonesia with AHP Approach",
+    "ENHANCE FOOD SECURITY SUPPORT AFTER COVID-19 RANCABUNGUR VILLAGE, BOGOR REGENCY"
+   ]
+  },
+  {
+   "name": "RYAN PUTRA LAKSANA, S.Kom., M.M.",
+   "prodi": "SI",
+   "scholar_id": "Gq_algwAAAAJ",
+   "h_index": 3,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [],
+   "publikasi": [
+    "ANALISIS PENGARUH KUALITAS JARINGAN 4G DI KAWASAN PERKANTORAN DAN PENDIDIKAN PADA WILAYAH KOTA TANGERANG",
+    "Workshop Kolaborasi PkM Mini: Mapping Topik Riset Multi-Disiplin dengan Integrasi Aplikasi Carrot2, Dillinger, dan Xmind",
+    "The influece of service quqlity on customer sastisfcation and customer trust and impaction repurcase intention and site revition",
+    "Pengaruh teknologi Internet of Things (IoT) terhadap efisiensi energi di smart home",
+    "Analisis Parameter QOS (Quality of Service) Pada Jaringan Internet Di Perpustakaan Universitas Esa Unggul Tangerang",
+    "The ANALISIS KEPUASAN PENGGUNA APLIKASI MOBILE CRYPTOCURRENCY PINTU MENGGUNAKAN METODE END-USER COMPUTING SATISFACTION (EUCS)",
+    "OPTIMALISASI KUALITAS JARINGAN MOBILE BERBASIS 5G UNTUK MENDUKUNG KEANDALAN DALAM KINERJA IOT",
+    "Pengembangan aplikasi penjadwalan digital untuk Sekolah Bhinneka Tunggal Ika berbasis mobile",
+    "Workshop Pengenalan Aplikasi CPU OS Simulator untuk Penjadualan First-Come First-Served (FCFS)",
+    "ANALISIS KECEPATAN INTERNET SELULER DI INDONESIA BERDASARKAN REGIONAL",
+    "Local Cloud Design for Ease of Management and Security of Sensitive Data in Business Organizations",
+    "Implementasi Kontrol Akses pada Folder'System Volume Information'untuk Mencegah Kehilangan Berkas di Windows 10"
+   ]
+  },
+  {
+   "name": "SURYANI, S.Si, M.Si",
+   "prodi": "IF",
+   "scholar_id": "P7kf1WQAAAAJ",
+   "h_index": 0,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Information Systems",
+     "skor": 7
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 0
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Aljabar Linier dan Matriks",
+    "Kalkulus 1",
+    "Kalkulus 2"
+   ],
+   "publikasi": [
+    "ANALISIS DINAMIK MODEL EPIDEMI SIRS DENGAN MODIFIKASI TINGKAT KEJADIAN INFEKSI NONMONOTON DAN PENGOBATAN",
+    "Perbedaan Rata-Rata Hasil Belajar Mahasiswa pada Pembelajaran Kalkulus II Antara Kelas Luring dan Daring",
+    "Pengembangan Dashboard dailytracker untuk Pendukung Business Intelligence pada Perusahaan Asuransi XYZ"
+   ]
+  },
+  {
+   "name": "TAUFIK RENDI ANGGARA, S.Si, M.T.",
+   "prodi": "IF",
+   "scholar_id": "yP-BQgoAAAAJ",
+   "h_index": 2,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Jaringan Mobile",
+    "Data Warehouse",
+    "Sistem Operasi",
+    "Sistem Basis Data Terdistribusi",
+    "Perancangan Aplikasi Mobile",
+    "Pemrograman Mobile",
+    "Manajemen Proyek Perangkat Lunak",
+    "Keamanan Informasi",
+    "Internet of Things",
+    "Struktur Data",
+    "Arsitektur Berbasis Layanan",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Water, Sanitation, and Hygiene in Indonesia School: Facilities and Infrastructure Availability",
+    "STRATEGI IMPLEMENTASI SIEM UNTUK MENGURANGI RISIKO TERHADAP KEBOCORAN INFORMASI",
+    "Edukasi Perilaku Hidup Bersih Dan Sehat (PHBS) Dan Praktik Cuci Tangan Pakai Sabun (CTPS) Pada Siswa SD",
+    "KAJIAN MENGENAI E-COMMERCE SEBAGAI STRATEGI DALAM MENCIPTAKAN PRODUK BERBASIS TEKNOLOGI INFORMASI YANG BARU PADA INDUSTRI 4.0",
+    "Analisa Teknologi Informasi dalam Mekanisme Pemasangan Iklan Sebagai Jaminan Pendapatan dengan Pendekatan Teori Computational Advertising (Studi Kasus Detikcom)",
+    "Spatial Analysis of Children’s Diarrhea in Urban Areas",
+    "A Case Study of Implementation Strategy for Performance Optimization in Distributed Cluster System",
+    "Assessment Of Environmental Quality In Urban Schools Classrooms in Bekasi, Indonesia",
+    "Optimalisasi Keberlanjutan Water, Sanitation and Hygiene In School (WINs) dalam Meningkatkan Kesehatan dan Lingkungan Yang Bersih di Sekolah",
+    "Assessment Of Environmental Quality In Urban Schools Classrooms in Bekasi, Indonesia: This title will be presented on Friday, December 15, 2023 at 15.45-15.55 GMT+ 7.",
+    "Pencegahan Food Loss And Waste Dengan Pemberdayaan Masyarakat Mencapai Sustainable Public Procurement (SPP) Di Kota Bekasi"
+   ]
+  },
+  {
+   "name": "THEODORA MARIA PUTRI KOMUL, S.Kom., MM.",
+   "prodi": "IF",
+   "scholar_id": "S_m2uZIAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 11
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 2
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Dasar Sistem Informasi",
+    "Organisasi dan Arsitektur Komputer",
+    "Organisasi dan Manajemen",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Interaksi Manusia Komputer",
+    "Manajemen Proyek Perangkat Lunak",
+    "Metodologi Penelitian",
+    "Rekayasa Perangkat Lunak",
+    "Arsitektur Berbasis Layanan",
+    "Analisis dan Perancangan Sistem Informasi"
+   ],
+   "publikasi": [
+    "Peningkatan Layanan It Melalui Optimasi Aplikasi Android Pelaporan Keluhan Dengan Konsep Algoritma Priority Scheduling: Studi Kasus Pt Infomedia Nusantara",
+    "Implementasi Sistem Informasi Pemesanan Tiket Wisata Pulau Seribu Dan Trip Fishing Berbasis Website Menggunakan Midtrans Pada Km Sumber Rezeki Jakarta",
+    "Rancangan Album Elektronik Keberkasan Di Era Digital Menuju Good Faculty Governance (Studi Kasus: Fakultas Ilmu Komputer Universitas Esa Unggul)",
+    "Pemanfaatan Data Warehouse dalam Mengatasi Tantangan Pengelolaan Informasi di Manajemen Klinik",
+    "Penerapan Data Warehouse dalam Meningkatkan EfisiensiSistem Informasi Manajemen Klinik di PT Jaga AnugrahaGiat Asa, Tbk",
+    "Rancangan Website Edukasi Pendidikan Kewarganegaraan Dengan Teknik YouTube API (Studi Kasus: SDN Kutajaya 1)",
+    "LAPORAN AKHIR PROGRAM PENELITIAN",
+    "Model Rekayasa Informasi Penerimaan Peserta Didik Baru (PPDB) Berbasis Web (Studi Ka@sus Sekolah Menengah Atas Mardi Waluya Cibinong)",
+    "Implementasi Aplikasi Laundry Berbasis Machine Learning Untuk Otomatisasi Pengelolaan Nota Transaksi (Studi Kasus Laundry Mamamu)",
+    "IMPLEMENTASI APLIKASI LAUNDRY BERBASIS MACHINE LEARNING UNTUK OTOMATISASI PENGELOLAAN NOTA TRANSAKSI (STUDI KASUS LAUNDRY MAMAMU)"
+   ]
+  },
+  {
+   "name": "TRI ISMARDIKO WIDYAWAN, S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "OZqYutwAAAAJ",
+   "h_index": 1,
+   "i10_index": 0,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 10
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 7
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 4
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Basis Data",
+    "Dasar Sistem Informasi",
+    "Game Development",
+    "Sistem Basis Data Terdistribusi",
+    "Struktur Data"
+   ],
+   "publikasi": [
+    "Pengamanan Pesan Steganografi dengan Metode LSB Berlapis Enkripsi dalam PHP",
+    "Application of Scrum Methodology on Medical Record Development"
+   ]
+  },
+  {
+   "name": "YULHENDRI, ST, M.T",
+   "prodi": "SI",
+   "scholar_id": "zTQAMmcAAAAJ",
+   "h_index": 7,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 4
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 4
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Manajemen Sumber Daya Informasi",
+    "Masyarakat Virtual",
+    "Metode Sampling dan Survei SI",
+    "Jaringan Komputer",
+    "Interaksi Manusia Komputer",
+    "Intelegensia Bisnis",
+    "Integrasi dan Kustomisasi ERP",
+    "Infrastruktur dan Manajemen Layanan TI",
+    "Organisasi dan Arsitektur Komputer",
+    "Manajemen Proyek Sistem Informasi",
+    "Kapita Selekta Sistem Informasi",
+    "Pemrograman Web",
+    "Data Mining",
+    "Dasar Sistem Informasi",
+    "Rekayasa Perangkat Lunak",
+    "Basis Data",
+    "Audit dan Kendali Sistem Informasi",
+    "Sistem Informasi Enterprise",
+    "Analisis Resiko Sistem Informasi",
+    "Sistem Operasi",
+    "Analisis dan Perancangan Sistem Informasi",
+    "IT untuk Pemulihan Bencana"
+   ],
+   "publikasi": [
+    "ANALISIS MANAJEMEN RISIKO TEKNOLOGI INFORMASI PADA PT JAKARTA NOTEBOOK MENGGUNAKAN FRAMEWORK ISO 31000",
+    "Manajemen Risiko Sistem Informasi Mengacu pada NIST SP 800-30 dan NIST SP 800-53 rev.5",
+    "Evaluasi Tata Kelola Teknologi Informasi Menggunakan Framework COBIT 5 Pada PT SJA",
+    "Implementasi Metode Scrum Pada Pembangunan Sistem Informasi Monitoring Progress Proyek Berbasis Web (Studi Kasus: PT Quatra Engineering Mandiri)",
+    "The Development of Collaborative Learning in The Frame work of Learning Developmnet HE 4.0",
+    "Tren Bisnis Digital (Optimasi & Optimalisasi Usaha Berbasis Digitalisasi)",
+    "Sistem Pendukung Keputusan Pemilihan Saham Dengan Metode Electre",
+    "Pemanfaatan Odoo Untuk Implementasi HRIS Di Perusahaan Roti Menggunakan Metode ASAP",
+    "Sistem Pendukung Keputusan Pemilihan E – Wallet Terbaik Dengan Menggunakan Metode Analytical Hierracy Process (AHP)",
+    "Workshop Aplikasi Internal SDM dengan mengintegrasikan KNIME dan Appsheet di KPP PMA Satu Kalibata",
+    "Penilaian Risiko TI Pada Website DosenIT Dengan Framework ISO 31000 Dan ISO 27002",
+    "Sistem Pemantauan Level Keasaman dan Total Dissolved Solids Limbah Cair Berbasis Internet of Things (IoT)",
+    "PENGEMBANGAN TATA KELOLA TI UNTUK PENGELOLAAN SISTEM INFORMASI TERINTEGRASI DI PERGURUAN TINGGI MELALUI PENENTUAN KEBIJAKAN, ATURAN, PEDOMAN, dan PROSEDUR",
+    "Diagnosa Kebutuhan Gizi Penderita Penyakit Degeneratif Menggunakan Sistem Pakar Berbasis Web",
+    "IMPLEMENTASI DIGITAL DASHBOARD UNTUK MENGONTROL WILAYAH RT/RW",
+    "Design And Development Of A Baby Sleep Monitoring System Based On Internet Of Things (IoT)",
+    "Design And Build A Room Security System Based On Internet Of Things (IOT)"
+   ]
+  },
+  {
+   "name": "ALIVIA YULFITRI, S.Si, M.T.",
+   "prodi": "SI",
+   "scholar_id": "GzY1QkAAAAAJ",
+   "h_index": 7,
+   "i10_index": 6,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 19
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 9
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 4
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 3
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Pemodelan Proses Bisnis",
+    "Manajemen Proyek Sistem Informasi",
+    "Analisis Resiko Sistem Informasi",
+    "Arsitektur Enterprise",
+    "Sistem Informasi Enterprise",
+    "Interaksi Manusia Komputer",
+    "Dasar Sistem Informasi"
+   ],
+   "publikasi": [
+    "Penerapan Teknik Prototyping pada Layanan Keanggotaan Untuk Bisnis Klub Olahraga",
+    "Pemodelan Pengukuran Untuk Mengurangi Kesenjangan Digital Di Indonesia Studi Kasus : SMU Negeri Kotamadya Bandung",
+    "Pengujian sistem pendukung keputusan menggunakan black box testing studi kasus e-Wisudawan di Institut Sains dan Teknologi Al-Kamal",
+    "PENERAPAN SISTEM CLOUD MANAJEMEN BANK SAMPAH DI PERUMAHAN TAMAN NURI KELURAHAN SINDANG SARI KABUPATEN TANGERANG",
+    "Modeling operational model of data governance in government: Case study: Government agency X in Jakarta",
+    "Analisis Aktivitas Data Governance Pranata Komputer Berdasarkan DAMA-DMBOK 2",
+    "Analisis Data Governance Maturity Menggunakan Standford Data Governance Maturity",
+    "Evaluation of e-Service Quality Impacts Customer Satisfaction: One-Gate Integrated Service Application in Indonesian Weather Agency",
+    "Identifikasi jenis jerawat berdasarkan tekstur menggunakan GLCM dan backpropagation",
+    "Penerapan algoritma GLCM dan KNN dalam pengenalan jenis jerawat",
+    "Aplikasi Monitoring Penderita Kardiovaskular dan Obesitas Berbasis Mobile Internet of Things (MIoT)",
+    "Implementasi Algoritma “Particle Swarm Optimization”(PSO) Penjadwalan Belajar Mengajar",
+    "Implementasi Kontrol Akses pada Folder'System Volume Information'untuk Mencegah Kehilangan Berkas di Windows 10",
+    "Analisis Data Governance Maturity Menggunakan Standford Data Governance Maturity Analysis of Governance Maturity Data Using Standford Data Governance Maturity",
+    "The role of data governance in a high-level approach of data migration to open data",
+    "Determinants of knowledge sharing among civil servants and the moderating effects of leadership styles"
+   ]
+  },
+  {
+   "name": "BADIE UDDIN, S.T., S.Kom., M.Kom",
+   "prodi": "SI",
+   "scholar_id": "dR_JCbgAAAAJ",
+   "h_index": 5,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 7
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 3
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Manajemen Proyek Sistem Informasi",
+    "Data Warehouse",
+    "Interaksi Manusia Komputer",
+    "Aljabar Linier dan Matriks",
+    "Integrasi dan Kustomisasi ERP",
+    "Infrastruktur dan Manajemen Layanan TI",
+    "Masyarakat Virtual",
+    "Evaluasi Sistem Informasi",
+    "Pemrograman Berorientasi Objek",
+    "Metodologi Penelitian",
+    "Dasar Sistem Informasi",
+    "Metode Sampling dan Survei SI",
+    "Kapita Selekta Sistem Informasi",
+    "Sistem Informasi Enterprise",
+    "Analisis Resiko Sistem Informasi",
+    "Analisis Kebutuhan Informasi",
+    "Manajemen Pengetahuan",
+    "Internet of Things"
+   ],
+   "publikasi": [
+    "Penyuluhan Sistem Informasi Posyandu sebagai Upaya Mewujudkan Bebas Stunting",
+    "Perancangan dan Implementasi Sistem Informasi Penjualan pada CV. Cihanjuang Inti Teknik",
+    "Sistem Informasi Pengelolaan Arsip Digital (SIPAD) Berbasis Web Studi Kasus: Bagian Kepegawaian Politeknik TEDC Bandung",
+    "Blockchain-Based Framework for Enhancing Data Security in IoT Systems",
+    "Perancangan dan Implementasi Alat Rekam Data Stock Opname Berbasis Single Board Computer (SBC)",
+    "Pelatihan dan Sosialisasi Laporan Pajak dengan Aplikasi e–SPT PPh untuk Mahasiswa dan Alumni STIEB Perdana Mandiri",
+    "Aplikasi Pemesanan Catering Menggunakan SMS Gateway Berbasis Web",
+    "Literasi dan sosialisasi undang-undang perpajakan harmonisasi peraturan perpajakan (HPP) bagi pelaku usaha, pengajar, siswa dan mahasiswa di kota Cimahi",
+    "Evaluasi Penerapan Manajemen Layanan Ti Menggunakan Kerangka Kerja It Infrastructure Library (Itil) Sub Domain Service Desk, Incident Management, Dan Problem Management",
+    "Peran Media Sosial TikTok dalam Membentuk Perilaku Remaja: Tinjauan dari Perspektif Teknologi Informasi",
+    "Aplikasi Sistem Ujian Berbasis Web dan Mobile Pada SMK Perintis Kabupaten Bandung Provinsi Jawa Barat",
+    "Aplikasi Sistem Antrian Layanan Teller Pada BANK BRI KC Tanjung Duren Jakarta Barat"
+   ]
+  },
+  {
+   "name": "MALABAY, S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "Xj3psz4AAAAJ",
+   "h_index": 8,
+   "i10_index": 7,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 1
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 0
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Perancangan Aplikasi Mobile",
+    "Manajemen Proyek Perangkat Lunak",
+    "Organisasi dan Manajemen",
+    "Pemrograman Berorientasi Objek",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Pengembangan Perangkat Lunak",
+    "Desain dan Analisis Algoritma",
+    "Dasar Sistem Informasi",
+    "Rekayasa Perangkat Lunak",
+    "Bahasa Pemrograman",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Metodologi Penelitian"
+   ],
+   "publikasi": [
+    "Peningkatan Status Kesehatan Dengan Senam Rhytmic Auditory Stimulation Dan Gizi Seimbang Lansia Di Desa Kohod",
+    "Integrasi Aplikasi Berbasis Website Dan QR-Code Untuk Mengelola Stok Barang di UMKM Frozen Food",
+    "Perencanaan Strategi Dan Implementasi Sistem Penjualan Umkm Go-Digital Berbasis Web (Studi Kasus Umkm Eskimo)",
+    "Perancangan Konsep Dan Evaluasi Desain User Experience Pada Aplikasi Mobile Penyedia Tempat Layanan Fitness Dengan Pendekatan User-Centered Design",
+    "Analisis Dan Perancangan Aplikasi Perkembangan Kemajuan Belajar Siswa Pada Taman Kanak Kanak Roudlotul Qur’an",
+    "Analisis Pengembangan Aplikasi Web Untuk Profil Perusahaan",
+    "Perancangan Sistem Informasi Penyewaan Perangkat Elektronik Berbasis Website Dengan Menggunakan Teknologi Progressive Web App",
+    "Rancang Bangun Manajemen Sistem Informasi Jual Beli Produk Nugget (Studi Kasus: Toko Nugget Taman Narogong)",
+    "Implementasi Metode Scrum Pada Pembangunan Sistem Informasi Monitoring Progress Proyek Berbasis Web (Studi Kasus: PT Quatra Engineering Mandiri)",
+    "Pelatihan Pemanfaatan Google Classroom untuk Mendukung Kegiatan Pembelajaran Daring saat Pandemi COVID 19 di SMPIT Insan Rabbani",
+    "Perancangan Sistem Informasi Pada Bengkel Cahaya Motor Berbasis Web",
+    "Malabay,“Analisis Pengembangan Aplikasi Web untuk Profil Perusahaan,”",
+    "Correlated Naïve Bayes Algorithm to Determine Healing Rate of Hepatitis Patients",
+    "Pembuatan Game Zombie Smasher dengan Unity berbasis Android",
+    "Aplikasi Kasir Katering Mama Suci Berbasis Android"
+   ]
+  },
+  {
+   "name": "ANANDA PUTRIANI, S.Pd., M.Pd.",
+   "prodi": "IF",
+   "scholar_id": "_ClcL6sAAAAJ",
+   "h_index": 3,
+   "i10_index": 1,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 8
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Metodologi Penelitian"
+   ],
+   "publikasi": [
+    "Pembelajaran berdiferensiasi pada mata pelajaran bahasa indonesia materi menulis puisi di tingkat SMP",
+    "Analisis Kesalahan Penggunaan Ejaan Pada Situs Berita Online Kapanlagi. com di Media Sosial Facebook",
+    "Analisis Gaya Bahasa Hiperbola Perspektif Fungsi Dalam Novel Bumi Manusia Karya Pramoedya Ananta Toer Dan Penerapannya Pada Pembelajaran Karya Sastra Di SMA",
+    "Dampak Korupsi Pembangunan Pasar Terhadap Lapangan Pekerjaan Dan Perekonomian Dikelurahan Gebang Raya",
+    "Penggambaran Karakter Tokoh Siswa Indonesia dalam Naskah Skenario Film Yowis Ben 1 Karya Bayu Skak, Bagus Bramanti, dan Gea Rexy",
+    "PENGEMBANGAN INSTRUMEN LITERASI MEMBACA AUTENTIK BERBANTUAN APLIKASI QUIZIZZ",
+    "Budaya Bersalaman sebagai Pengembangan Materi Lintas Budaya Bagi Penutur Asing di Indonesia",
+    "Peran Pajak dalam Meningkatkan Pembangunan Pendidikan di SMKN 7 Tangerang",
+    "A Legal Review about “Demi Kita Program”: The Concept and Its Application for Indonesia Families",
+    "MALAY LANGUAGE AND CULTURE IN THE PERSPECTIVE OF INDONESIAN: ANALYSIS OF LANGUAGE AND CULTURAL DYNAMICS",
+    "The perversion of local novel morality and its implementation of learning faces a demographic bonus",
+    "Analisis Implementasi Profil Pelajar Pancasila Dampak Korupsi Bantuan Sosial Terhadap Kasus Kelaparan di Desa Curug Sangereng Tahun 2021",
+    "DEVELOPMENT OF REFLECTIVE E-MODULES LOADED WITH SPEAKING STRATEGIES FOR LEGAL ARGUMENT MATERIAL",
+    "Analisis Tuturan Deddy Corbuzier dalam Podcast “Smart People” di Media Youtube",
+    "Problematika Guru dalam Implementasi Pembelajaran Bahasa Indonesia Kurikulum 2013 di SDN 01 V Koto Timur Kabupaten Padang Pariaman pada Semester 1 Tahun 2015"
+   ]
+  },
+  {
+   "name": "INDRIANI NOOR HAPSARI, ST, MT",
+   "prodi": "SI",
+   "scholar_id": null,
+   "h_index": null,
+   "i10_index": null,
+   "bidang": [],
+   "mengajar": [],
+   "publikasi": []
+  },
+  {
+   "name": "MUHAMAD BAHRUL ULUM, S.Kom, M.Kom, S. Kom",
+   "prodi": "IF",
+   "scholar_id": "GB_9iNkAAAAJ",
+   "h_index": 9,
+   "i10_index": 9,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 6
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 6
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 2
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Interaksi Manusia Komputer",
+    "Sistem Operasi",
+    "Rekayasa Perangkat Lunak",
+    "Perancangan Aplikasi Mobile",
+    "Pengembangan Perangkat Lunak",
+    "Pemrograman Mobile",
+    "Pemrograman Berorientasi Objek",
+    "Organisasi dan Arsitektur Komputer",
+    "Metodologi Penelitian",
+    "Jaringan Mobile",
+    "Jaringan Komputer",
+    "Struktur Data",
+    "Desain dan Analisis Algoritma",
+    "Arsitektur Berbasis Layanan",
+    "Bahasa Pemrograman",
+    "Basis Data"
+   ],
+   "publikasi": [
+    "Identifikasi jenis jerawat berdasarkan tekstur menggunakan GLCM dan backpropagation",
+    "Aplikasi Pembelajaran Huruf Hijaiyah Dan Game Edukasi Berbasis Android",
+    "Analisis Perancangan Sistem Informasi Pusat Studi Pada Fakultas Ilmu Komputer Universitas Esa Unggul",
+    "Implementasi merdeka belajar kampus merdeka (mbkm) di fakultas ilmu komputer universitas esa unggul",
+    "Comparative analysis of nij and nist methods for microsd investigations: A technopreneur approach",
+    "Rancang Bangun Sistem Penggajian Karyawan Menggunakan Metode Rapid Application Development (RAD)",
+    "Perancangan Sistem Monitoring Detak Jantung Bagi Penderita Kardiovaskular Berbasis Internet of Things",
+    "Pelatihan Multimedia dalam Menunjang Pembelajaran Daring",
+    "Aplikasi DonasiKu Berbasis Android",
+    "Pengembangan Aplikasi Penjadwalan Konten Instagram Otomatis bagi Pelaku UMKM dengan Flutter Framework",
+    "Utilizing random forest algorithm for sentiment prediction based on Twitter data",
+    "Desain Internet Of Things (IoT) Untuk Optimasi Produksi Pada Agroindustri Karet",
+    "Deteksi Banjir Area Perkotaan Berbasis Citra Digital Convolutional Neural Network (Vgg19)",
+    "An Application design thinking in the internal quality audit system",
+    "Rancang Bangun Sistem Monitoring Kualitas Air Pada Budidaya Ikan Hias Air Tawar Berbasis Iot (Internet of Things)"
+   ]
+  },
+  {
+   "name": "NOVIANDI, S.Kom, M.Kom",
+   "prodi": "IF",
+   "scholar_id": "aLyMFX4AAAAJ",
+   "h_index": 5,
+   "i10_index": 3,
+   "bidang": [
+    {
+     "bidang": "Internet of Things",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 5
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 5
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 2
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Algoritma dan Pemrograman",
+    "Big Data",
+    "Isu Sosial dan Keprofesian Teknologi Informasi",
+    "Pengolahan Citra",
+    "Desain dan Analisis Algoritma",
+    "Data Mining",
+    "Data Warehouse",
+    "Basis Data",
+    "Analisis dan Perancangan Sistem Informasi",
+    "Metodologi Penelitian"
+   ],
+   "publikasi": [
+    "Perbandingan Manhattan dan Euclidean Distance Untuk Pengelompokan Penyakit Jantung Menggunakan Algoritma K-Means",
+    "PERANCANGAN PELAYANAN AUDIT SISTEM KESELAMATAN DAN KESEHATAN KERJA",
+    "IMPLEMENTASI ALGORITMA DECISION TREE C4.5 UNTUK PREDIKSI PENYAKIT DIABETES",
+    "Peran Internet of Things Dalam Analisa Data Dan Bisnis",
+    "Evaluation of optima regional health information system with HOT-Fit on technology aspects approach in Johar Baru Health Center Jakarta",
+    "Pelatihan pembuatan video pembelajaran berbasis multimedia dengan metode Community Based Participatory Action Research (CBPAR)",
+    "Evaluasi dan pengembangan sistem laporan stok barang menggunakan enterprise resource planning (ERP)",
+    "SENTIMENT ANALISIS UNTUK IDENTIFIKASI KEPUASAN MASYARAKAT TERHADAP KENAIKAN BBM MENGGUNAKAN ALGORITMA NAÏVE BAYES",
+    "Game Edukasi Berbasis Augmented Reality (AR) Menggunakan Metode Marker-Based Tracking dalam Perancangan Aplikasi Tata Surya",
+    "APLIKASI RUKUN WARGA BERBASIS ANDROID DENGAN MENGGUNAKAN FRAMEWORK FLUTTER",
+    "Hoax News Detection Using Passive Aggressive Classifier And TfidfVectorizer",
+    "Implementation of the Multimedia Development Life Cycle (MDLC) in solar system application design",
+    "Clustering Villages Based on Distance and Accessibility to Health Facilities Using the K-Means Method",
+    "Decision Support System for Internet Service Provider Selection with Weight Product Method"
+   ]
+  },
+  {
+   "name": "SANDFRENI, S.SI, M.T",
+   "prodi": "SI",
+   "scholar_id": "M1OqBEkAAAAJ",
+   "h_index": 8,
+   "i10_index": 8,
+   "bidang": [
+    {
+     "bidang": "Software Engineering",
+     "skor": 7
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 6
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 4
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 2
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 2
+    },
+    {
+     "bidang": "Data Science",
+     "skor": 2
+    },
+    {
+     "bidang": "Networking",
+     "skor": 1
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 1
+    }
+   ],
+   "mengajar": [
+    "E-Bisnis",
+    "Organisasi dan Arsitektur Komputer",
+    "Sistem Operasi",
+    "Analisis Kebutuhan Informasi",
+    "Manajemen Proyek Sistem Informasi",
+    "Rekayasa Perangkat Lunak",
+    "Basis Data",
+    "Pemrograman Berorientasi Objek",
+    "Evaluasi Sistem Informasi",
+    "Implementasi Sistem Informasi"
+   ],
+   "publikasi": [
+    "Menyelaraskan Perencanaan Strategi Teknologi Informasi yang Didasarkan pada Strategi Manajamen Teknologi Informasi dan Strategi Bisnis",
+    "Analisis Perancangan Sistem Informasi Pusat Studi Pada Fakultas Ilmu Komputer Universitas Esa Unggul",
+    "Analisis Efektivitas Penggunaan Portal Resmi Merdeka Belajar Kampus Merdeka Menggunakan Model Delone and Mclean",
+    "Analisis Perancangan Sistem Informasi Pusat Studi Pada Fakultas Ilmu Komputer Universitas Esa Unggul. Sebatik, 25 (2), 345–356",
+    "Implementasi Kebijakan Merdeka Belajar Kampus Merdeka (Mbkm) Di Program Sistem Informasi Fakultas Ilmu Komputer Universitas Esa Unggul",
+    "Pemodelan Hasil Elisitasi Kebutuhan Sistem Penjualan Online Menggunakan Metode Knowledge Acquisition in Automated Specification",
+    "Penerapan metode organization goal-oriented requirements engineering (OGORE) Untuk Pembangunan Sistem Pendaftaran Klinik FISIOTERAPI",
+    "Pengaruh implementasi kegiatan merdeka belajar kampus merdeka (MBKM) terhadap mahasiswa di program studi sistem informasi fakultas ilmu komputer universitas esa unggul",
+    "Capability level assessment of IT governance in PTP Mitra Ogan: COBIT 5 framework for BAI 04 process",
+    "Roadmap Analysis of Artificial Intelligence Engineering Method",
+    "The Implementation of Soft System Methodology (SSM) for Systems Development in Organizations (Study Case: The Development of Tourism Information System in Palembang City)"
+   ]
+  },
+  {
+   "name": "SILVIA RATNA JUWITA, S.Pd, M.Pd",
+   "prodi": "IF",
+   "scholar_id": "qjJ9-BsAAAAJ",
+   "h_index": 5,
+   "i10_index": 2,
+   "bidang": [
+    {
+     "bidang": "Data Science",
+     "skor": 6
+    },
+    {
+     "bidang": "Internet of Things",
+     "skor": 5
+    },
+    {
+     "bidang": "Artificial Intelligence",
+     "skor": 4
+    },
+    {
+     "bidang": "Information Systems",
+     "skor": 3
+    },
+    {
+     "bidang": "Software Engineering",
+     "skor": 1
+    },
+    {
+     "bidang": "Networking",
+     "skor": 0
+    },
+    {
+     "bidang": "Enterprise Architecture",
+     "skor": 0
+    },
+    {
+     "bidang": "Cyber Security",
+     "skor": 0
+    }
+   ],
+   "mengajar": [
+    "Metodologi Penelitian"
+   ],
+   "publikasi": [
+    "TINDAK TUTUR EKSPRESIF DAN KOMISIF DALAM DEBAT CALON PRESIDEN REPUBLIK INDONESIA 2014: STUDI ANALISIS WACANA",
+    "PENGEMBANGAN TINDAK TUTUR ILOKUSI DALAM AKTIVITAS PEMBELAJARAN DOSEN PENGAMPU PELAKSANA AKADEMIK MATA KULIAH UNIVERSITAS (PAMU)",
+    "Kesalahan Berbahasa Penulisan Artikel Ilmiah",
+    "Struktur Mikro Sintaksis Takarir Instagram Ridwan Kamil dan Ganjar Pranowo",
+    "Normalisasi LGBT Era Modernisasi Persfektif Hukum Syari’ah, HAM, dan Keluarga Syari’ah",
+    "Improving the Quality of Education Through Value Co-Creation: A Case Study on Technology-Based Study Programs",
+    "KEMAMPUAN PENGAJARAN GURU DALAM MENUNJANG PENGEMBANGAN PENDIDIKAN YANG BERKELANJUTAN",
+    "Penguatan Civic Skills Melalui Pendidikan Kewarganegaraan Dalam Menumbuhkan Partisipasi Mahasiswa Sebagai Warga Negara",
+    "Preservation of Indonesian language Buttonscarves and Erigo in public spaces (Implementation of Law Number 24 of 2009 and PERMENDAG No. 73/M-Dag/Per/9/2015)",
+    "Artificial intelligence technology embedded in high school science learning: A study of teacher perception",
+    "Crisis Communication Strategy as a Solution to Bridge the Peace Agreement Between Kopassus and OPM in West Papua",
+    "KESALAHAN BERBAHASA PENULISAN TUGAS MAHASISWA PEMBELAJARAN ONLINE LEARNING MASA PANDEMI COVID-19",
+    "Analysis of Student Engagement in Project Based Learning in The Merdeka Curriculum",
+    "Peningkatan Kualitas Pembelajaran IPA di SMK Negeri 12 Kabupaten Tangerang Melalui Pemanfaatan Kecerdasan Buatan",
+    "STEM education planning based on contextual issues sustainable development goals (SDGs)"
+   ]
+  }
+ ]
+}

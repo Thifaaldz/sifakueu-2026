@@ -55,4 +55,4 @@ fi
 
 echo "==> Selesai."
 echo "Central : https://admin.${BASE_DOMAIN}/admin"
-echo "Tenant  : https://fasilkom.${BASE_DOMAIN}/admin"
+echo "Tenant  : https://ueu.${BASE_DOMAIN}/admin"

@@ -38,7 +38,9 @@ class FasilkomAcademicSeeder extends Seeder
 {
     public function run(): void
     {
-        $tenant = Tenant::query()->where('slug', 'fasilkom')->firstOrFail();
+        // Tenant = Universitas Esa Unggul; studi kasus: Fakultas Ilmu Komputer
+        // dengan prodi Teknik Informatika dan Sistem Informasi.
+        $tenant = Tenant::query()->where('slug', config('sifak.default_tenant_slug', 'ueu'))->firstOrFail();
         app(TenantContext::class)->set($tenant);
 
         $fakultas = Fakultas::updateOrCreate(
@@ -46,9 +48,9 @@ class FasilkomAcademicSeeder extends Seeder
             [
                 'name' => 'Fakultas Ilmu Komputer',
                 'short_name' => 'FASILKOM',
-                'email' => 'fasilkom@sifak.local',
-                'phone' => '021-000000',
-                'address' => 'Kampus SIFAK',
+                'email' => 'fasilkom@esaunggul.ac.id',
+                'phone' => '021-5674223',
+                'address' => 'Universitas Esa Unggul, Jl. Arjuna Utara No. 9, Kebon Jeruk, Jakarta Barat',
                 'status' => 'active',
             ]
         );
@@ -75,7 +77,7 @@ class FasilkomAcademicSeeder extends Seeder
 
         $informatika = ProgramStudi::updateOrCreate(
             ['tenant_id' => $tenant->id, 'code' => 'IF'],
-            ['fakultas_id' => $fakultas->id, 'name' => 'Informatika', 'degree' => 'S1', 'status' => 'active']
+            ['fakultas_id' => $fakultas->id, 'name' => 'Teknik Informatika', 'degree' => 'S1', 'status' => 'active']
         );
 
         $sistemInformasi = ProgramStudi::updateOrCreate(
@@ -141,7 +143,7 @@ class FasilkomAcademicSeeder extends Seeder
             ['tenant_id' => $tenant->id, 'code' => 'KUR-IF-2026'],
             [
                 'program_studi_id' => $informatika->id,
-                'name' => 'Kurikulum Informatika 2026',
+                'name' => 'Kurikulum Teknik Informatika 2026',
                 'year' => 2026,
                 'start_year' => 2026,
                 'end_year' => null,
@@ -331,15 +333,21 @@ class FasilkomAcademicSeeder extends Seeder
         );
 
         collect([
+            // Validasi otomatis M1 (Tabel 4.2): SKS lulus minimum, IPK, MK prasyarat, kelengkapan berkas.
             [$sempro, 'MAHASISWA_AKTIF', 'Mahasiswa aktif', 'system', 'master', []],
             [$sempro, 'MIN_SKS', 'Minimal SKS Sempro', 'system', 'master', ['min_sks' => 90]],
-            [$sempro, 'PEMBIMBING_VALID', 'Pembimbing valid', 'system', 'M7', []],
-            [$sempro, 'BERKAS_ADMIN', 'Berkas administrasi Sempro', 'manual', 'M1', []],
+            [$sempro, 'MIN_IPK', 'Minimal IPK Sempro', 'system', 'master', ['min_ipk' => 2.0]],
+            [$sempro, 'PRASYARAT_MK', 'Mata kuliah prasyarat Sempro', 'system', 'M4', ['courses' => []]],
+            [$sempro, 'PEMBIMBING_VALID', 'Pembimbing telah menyetujui (acc)', 'system', 'M7', []],
+            [$sempro, 'BERKAS_ADMIN', 'Kelengkapan berkas Sempro', 'system', 'M1', []],
             [$sidangTa, 'MAHASISWA_AKTIF', 'Mahasiswa aktif', 'system', 'master', []],
             [$sidangTa, 'MIN_SKS', 'Minimal SKS Sidang TA', 'system', 'master', ['min_sks' => 120]],
-            [$sidangTa, 'TA_READY', 'Dokumen TA lengkap di M7', 'system', 'M7', []],
-            [$sidangTa, 'TA_FINAL_DOCUMENT', 'Dokumen final TA tersedia', 'system', 'M7', []],
-            [$sidangTa, 'BERKAS_ADMIN', 'Berkas administrasi Sidang TA', 'manual', 'M1', []],
+            [$sidangTa, 'MIN_IPK', 'Minimal IPK Sidang TA', 'system', 'master', ['min_ipk' => 2.0]],
+            [$sidangTa, 'PRASYARAT_MK', 'Mata kuliah prasyarat Sidang TA', 'system', 'M4', ['courses' => []]],
+            [$sidangTa, 'PEMBIMBING_VALID', 'Pembimbing telah menyetujui (acc)', 'system', 'M7', []],
+            [$sidangTa, 'TA_READY', 'Seluruh bab TA disetujui di M7', 'system', 'M7', []],
+            [$sidangTa, 'TA_FINAL_DOCUMENT', 'Dokumen utuh TA telah dikompilasi', 'system', 'M7', []],
+            [$sidangTa, 'BERKAS_ADMIN', 'Kelengkapan berkas Sidang TA', 'system', 'M1', []],
         ])->each(function (array $row, int $index) use ($tenant) {
             SidangRequirement::updateOrCreate(
                 ['tenant_id' => $tenant->id, 'sidang_type_id' => $row[0]->id, 'code' => $row[1]],

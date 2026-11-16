@@ -45,6 +45,35 @@ class NotificationService
         ]);
     }
 
+    /**
+     * Notifikasi in-app sekaligus surel melalui antrean (kebutuhan M1–M7: "notifikasi in-app dan surel").
+     *
+     * @param  iterable<int|User|null>  $recipients
+     */
+    public function notifyMany(
+        iterable $recipients,
+        string $type,
+        string $title,
+        string $message,
+        Model|string|null $reference = null,
+        array $payload = [],
+        bool $email = true
+    ): int {
+        $sent = 0;
+
+        foreach (collect($recipients)->map(fn ($recipient) => $recipient instanceof User ? $recipient->id : $recipient)->filter()->unique() as $userId) {
+            $this->create($userId, $type, $title, $message, reference: $reference, payload: $payload);
+
+            if ($email) {
+                $this->queue($this->create($userId, $type, $title, $message, 'email', $reference, $payload));
+            }
+
+            $sent++;
+        }
+
+        return $sent;
+    }
+
     public function queue(SifakNotification $notification): void
     {
         $notification->update([

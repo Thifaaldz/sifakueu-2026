@@ -9,6 +9,8 @@ use App\Models\TaApproval;
 use App\Models\TaComment;
 use App\Models\TaDocument;
 use App\Models\TaDocumentVersion;
+use App\Models\TaProgressLog;
+use App\Models\TugasAkhir;
 use App\Models\TaReview;
 use App\Services\Shared\Audit\AuditService;
 use App\Services\Shared\File\FileService;
@@ -26,8 +28,55 @@ class TaDocumentService
         private readonly NotificationService $notifications,
     ) {}
 
+    /**
+     * Gambar 4.16: mahasiswa menginput daftar isi, daftar pustaka, dan bab 1-5 berbasis template.
+     * Setiap perubahan disimpan sebagai versi baru (tidak menimpa versi lama) dan dicatat pada log revisi.
+     */
+    public function saveContent(TaDocument $document, string $content, ?string $summary = null): TaDocumentVersion
+    {
+        $this->ensureConsultationOpen($document->tugasAkhir);
+
+        if (blank(trim(strip_tags($content)))) {
+            throw ValidationException::withMessages(['content' => 'Isi bagian tidak boleh kosong.']);
+        }
+
+        $current = $document->currentVersion;
+
+        if ($current && $current->content === $content) {
+            throw ValidationException::withMessages(['content' => 'Tidak ada perubahan dibanding versi terakhir.']);
+        }
+
+        $versionNumber = ((int) $document->versions()->max('version_number')) + 1;
+        $version = TaDocumentVersion::create([
+            'tenant_id' => $document->tenant_id,
+            'ta_document_id' => $document->id,
+            'version_number' => $versionNumber,
+            'content' => $content,
+            'submitted_by' => Auth::id(),
+            'change_summary' => $summary ?: 'Perubahan isi ' . ($document->section?->name ?? 'bagian'),
+            'status' => 'draft',
+            'checksum' => hash('sha256', $content),
+        ]);
+
+        $document->update(['current_version_id' => $version->id, 'status' => 'draft']);
+        $this->logRevision($document, $version, 'Versi ' . $versionNumber . ' disimpan: ' . $version->change_summary);
+        $this->audit->record('TA_VERSION_SAVED', 'M7', $version, $current?->only(['id', 'version_number', 'checksum']) ?? [], $version->only(['id', 'version_number', 'checksum']));
+
+        return $version;
+    }
+
+    /**
+     * Template isi bagian sesuai jenis bagian (konfigurasi tenant sifak_m7.templates).
+     */
+    public function templateFor(TaDocument $document): string
+    {
+        return (string) config('sifak_m7.templates.' . ($document->section?->template_type ?? 'chapter'), '');
+    }
+
     public function uploadVersion(TaDocument $document, UploadedFile $file, ?string $summary = null): TaDocumentVersion
     {
+        $this->ensureConsultationOpen($document->tugasAkhir);
+
         $versionNumber = ((int) $document->versions()->max('version_number')) + 1;
         $ta = $document->tugasAkhir;
         $storedFile = $this->files->upload($file, 'ta', $document, [
@@ -53,6 +102,7 @@ class TaDocumentService
             'status' => 'draft',
         ]);
 
+        $this->logRevision($document, $version, 'Versi ' . $versionNumber . ' diunggah' . ($summary ? ': ' . $summary : '.'));
         $this->audit->record('TA_VERSION_UPLOADED', 'M7', $version, [], $version->toArray());
 
         return $version;
@@ -104,6 +154,8 @@ class TaDocumentService
 
     public function requestRevision(TaDocumentVersion $version, Dosen $reviewer, string $summary): TaReview
     {
+        $this->ensureSupervisor($version->document->tugasAkhir, $reviewer);
+
         $review = TaReview::create([
             'tenant_id' => $version->tenant_id,
             'ta_document_version_id' => $version->id,
@@ -122,21 +174,29 @@ class TaDocumentService
             ['source' => 'supervisor', 'started_at' => now()]
         );
 
+        $this->logRevision($version->document, $version, 'Bab dikembalikan untuk direvisi: ' . $summary);
+        $this->notifyStudent($version->document, 'TA_SECTION_REVISION', 'Bab Perlu Direvisi', ($version->document->section?->name ?? 'Bagian') . ' dikembalikan untuk direvisi: ' . $summary);
         $this->audit->record('TA_REVISION_REQUESTED', 'M7', $review, [], $review->toArray());
 
         return $review;
     }
 
-    public function approve(TaDocumentVersion $version, Dosen $approver, ?string $note = null): TaApproval
+    public function approve(TaDocumentVersion $version, Dosen $approver, ?string $note = null, ?float $score = null): TaApproval
     {
         $document = $version->document;
+        $this->ensureSupervisor($document->tugasAkhir, $approver);
+
+        if ($score !== null && ($score < 0 || $score > 100)) {
+            throw ValidationException::withMessages(['score' => 'Nilai bab harus 0-100.']);
+        }
+
         $document->update([
             'status' => 'approved',
             'approved_by' => $approver->id,
             'approved_at' => now(),
         ]);
 
-        $version->update(['status' => 'reviewed']);
+        $version->update(['status' => 'reviewed', 'score' => $score]);
 
         $approval = TaApproval::create([
             'tenant_id' => $document->tenant_id,
@@ -149,8 +209,55 @@ class TaDocumentService
         ]);
 
         $this->progress->recalculate($document->tugasAkhir, 'Section approved: ' . $document->section?->code);
+        $this->logRevision($document, $version, ($document->section?->name ?? 'Bagian') . ' disetujui' . ($score !== null ? ' dengan nilai ' . $score : '') . '.');
+        $this->notifyStudent($document, 'TA_SECTION_APPROVED', 'Bab Disetujui', ($document->section?->name ?? 'Bagian') . ' telah disetujui pembimbing.');
         $this->audit->record('TA_SECTION_APPROVED', 'M7', $approval, [], $approval->toArray());
 
         return $approval;
+    }
+
+    /**
+     * Konsultasi skripsi dimulai setelah pembimbingan disetujui (acc) dosen (Tabel 4.5).
+     */
+    private function ensureConsultationOpen(?TugasAkhir $ta): void
+    {
+        if (! $ta || ! $ta->supervisionApproved()) {
+            throw ValidationException::withMessages(['ta' => 'Konsultasi skripsi belum dibuka: pembimbing belum menyetujui (acc) pembimbingan.']);
+        }
+
+        if (in_array($ta->status, ['final', 'finalized', 'archived'], true)) {
+            throw ValidationException::withMessages(['ta' => 'Dokumen TA sudah final dan tidak dapat diubah.']);
+        }
+    }
+
+    private function ensureSupervisor(?TugasAkhir $ta, Dosen $dosen): void
+    {
+        if ($ta && ! in_array($dosen->id, array_filter([$ta->pembimbing_1_id, $ta->pembimbing_2_id]), true)) {
+            throw ValidationException::withMessages(['reviewer' => 'Hanya dosen pembimbing yang dapat menilai dan menyetujui bab.']);
+        }
+    }
+
+    private function logRevision(TaDocument $document, TaDocumentVersion $version, string $note): void
+    {
+        $ta = $document->tugasAkhir;
+
+        TaProgressLog::create([
+            'tenant_id' => $document->tenant_id,
+            'tugas_akhir_id' => $document->tugas_akhir_id,
+            'progress_type' => 'revision_log',
+            'old_status' => $ta?->status,
+            'new_status' => $ta?->status,
+            'progress_percent' => (float) ($ta?->progress_percent ?? 0),
+            'note' => '[' . ($document->section?->code ?? 'SECTION') . ' v' . $version->version_number . '] ' . $note,
+            'actor_id' => Auth::id(),
+            'created_at' => now(),
+        ]);
+    }
+
+    private function notifyStudent(TaDocument $document, string $type, string $title, string $message): void
+    {
+        if ($userId = $document->tugasAkhir?->mahasiswa?->user_id) {
+            $this->notifications->create($userId, $type, $title, $message, reference: $document);
+        }
     }
 }

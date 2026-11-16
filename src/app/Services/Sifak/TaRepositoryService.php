@@ -13,8 +13,9 @@ class TaRepositoryService
 
     public function createOrUpdate(TugasAkhir $ta, array $data = []): RepositoryItem
     {
-        if ($ta->status !== 'finalized' || ! $ta->finalDocumentVersion?->stored_file_id) {
-            throw ValidationException::withMessages(['repository' => 'Repository hanya dapat dibuat untuk dokumen final.']);
+        // Repositori hanya menerima dokumen final, yaitu setelah mahasiswa dinyatakan lulus sidang (M1).
+        if (! in_array($ta->status, ['final', 'finalized', 'archived'], true) || ! $ta->finalDocumentVersion?->stored_file_id) {
+            throw ValidationException::withMessages(['repository' => 'Repositori hanya dapat dibuat untuk dokumen final setelah lulus sidang.']);
         }
 
         $item = RepositoryItem::updateOrCreate(

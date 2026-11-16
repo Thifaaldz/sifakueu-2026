@@ -25,7 +25,11 @@ class SidangScoreResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Select::make('sidang_registration_id')->relationship('registration', 'registration_number')->searchable()->preload()->required(),
+            Forms\Components\Select::make('sidang_registration_id')
+                ->relationship('registration', 'registration_number')
+                // Pendaftaran draft belum bernomor; label null membuat Select gagal dirender.
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->registration_number ?: ('Draft #' . $record->getKey() . ' — ' . ($record->mahasiswa?->name ?? '-')))
+                ->searchable()->preload()->required(),
             Forms\Components\Select::make('examiner_id')
                 ->relationship('examiner', 'name', modifyQueryUsing: fn ($query) => auth()->user()?->hasRole('dosen_penguji') && auth()->user()?->dosen?->id ? $query->whereKey(auth()->user()->dosen->id) : $query)
                 ->default(fn () => auth()->user()?->dosen?->id)
