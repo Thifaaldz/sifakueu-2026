@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>TC_S2_2_Mahasiswa_akses_fitur_Admin</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>62fba10d-da7d-4d50-8cae-100514759981</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,8 @@
+slug,kelas_ep,expected
+univ-c,Valid: huruf kecil + tanda hubung,diterima
+univc2026,Valid: huruf kecil + angka,diterima
+,Invalid: kosong,ditolak
+Univ-C,Invalid: mengandung huruf kapital,ditolak
+univ c,Invalid: mengandung spasi,ditolak
+univ_c!,Invalid: karakter khusus,ditolak
+univ-a,Invalid: slug sudah dipakai Tenant A,ditolak

@@ -1,0 +1,13 @@
+peran,username,path,expected
+Mahasiswa,mahasiswa.fasilkom@sifak.local,/mahasiswa,izin
+Mahasiswa,mahasiswa.fasilkom@sifak.local,/dosen,tolak
+Mahasiswa,mahasiswa.fasilkom@sifak.local,/admin,tolak
+Mahasiswa,mahasiswa.fasilkom@sifak.local,/pimpinan,tolak
+Dosen,dosen.pembimbing.fasilkom@sifak.local,/dosen,izin
+Dosen,dosen.pembimbing.fasilkom@sifak.local,/mahasiswa,tolak
+Dosen,dosen.pembimbing.fasilkom@sifak.local,/admin,tolak
+Dosen,dosen.pembimbing.fasilkom@sifak.local,/pimpinan,tolak
+Admin Fakultas,admin.fasilkom@sifak.local,/admin,izin
+Admin Fakultas,admin.fasilkom@sifak.local,/mahasiswa,tolak
+Admin Fakultas,admin.fasilkom@sifak.local,/dosen,tolak
+Admin Fakultas,admin.fasilkom@sifak.local,/pimpinan,tolak
