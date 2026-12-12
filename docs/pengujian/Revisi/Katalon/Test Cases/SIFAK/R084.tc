@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>deny /admin/tenants</description><name>R084</name><tag/><comment/><testCaseGuid>ecd2a112-ec6d-5e79-bd89-f57364db60e4</testCaseGuid>
+</TestCaseEntity>

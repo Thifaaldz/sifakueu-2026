@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalVariableEntities>
+<description/><name>seeder_ueu</name><tag/><defaultProfile>false</defaultProfile>
+<GlobalVariableEntity><description/><initValue>'https://ueu.sifakueu.test'</initValue><name>URL_TENANT_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'https://univ-b.sifakueu.test'</initValue><name>URL_TENANT_B</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'https://sifakueu.test/admin'</initValue><name>URL_PLATFORM</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'https://ueu.sifakueu.test/api'</initValue><name>API_URL</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ueu'</initValue><name>SLUG_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'univ-b'</initValue><name>SLUG_B</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'mahasiswa.fasilkom@sifak.local'</initValue><name>USER_MHS_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'dosen.fasilkom@sifak.local'</initValue><name>USER_DOSEN_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'kaprodi.fasilkom@sifak.local'</initValue><name>USER_KAPRODI_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'admin.fasilkom@sifak.local'</initValue><name>USER_ADMIN_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'mahasiswa.b.belum.ada@sifak.local'</initValue><name>USER_MHS_B</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'admin@admin.com'</initValue><name>USER_SUPERADMIN</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'password'</initValue><name>PASSWORD_UJI</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ISI-ID-MAHASISWA-TENANT-B'</initValue><name>ID_MHS_B</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ISI-NAMA-MAHASISWA-TENANT-B'</initValue><name>NAMA_MHS_B</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ISI-ID-LOG'</initValue><name>ID_LOG_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ISI-TOKEN-MHS'</initValue><name>TOKEN_MHS_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ISI-TOKEN-ADMIN'</initValue><name>TOKEN_ADMIN_A</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+<GlobalVariableEntity><description/><initValue>'ISI-TOKEN-EXPIRED'</initValue><name>TOKEN_EXPIRED</name><protected>false</protected><valueType>STRING</valueType></GlobalVariableEntity>
+
+</GlobalVariableEntities>

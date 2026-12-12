@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSuiteEntity>
+<description/><name>Fitur_D</name><tag/><isRerun>false</isRerun><mailRecipient/><numberOfRerun>0</numberOfRerun><pageLoadTimeout>30</pageLoadTimeout><pageLoadTimeoutDefault>true</pageLoadTimeoutDefault><testSuiteGuid>c8363ab8-2894-5bc3-8593-792a2eb7c8a2</testSuiteGuid>
+<testCaseLink><guid>96587528-632a-5442-8091-b76aeeb963d9</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R045</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>22b7d58b-a5c7-5141-a049-b27e4462fe80</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R046</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>1a35e567-d3b2-5093-9ebd-2c39e3f911b5</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R047</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>c515b2c0-38d8-59a4-b348-ba056ee4f761</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R048</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>ee9d634e-f6a9-5ded-8d28-b6a0bc17ff31</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R049</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>2e93c048-2ae9-57a1-8a2d-5c684a32a862</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R050</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>4e5bc6ed-a7c7-5f14-b1e2-296e12d80d78</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R051</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>28dcf1c8-9bbc-5c7f-8230-1003a73552b0</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R052</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>b6328755-1a09-5a78-b146-2024cafabe84</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R053</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>b27a25b2-ae4b-5eaa-bace-886805be76e0</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R054</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>34a60636-0458-54e1-b366-40bb6218dde2</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R055</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>47a117c7-b999-50a3-929b-761dc2b5dc08</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R056</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>c18bd64a-fe2e-528e-a97c-c66d366d45fa</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R087</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>f31803da-3b19-59e0-bd08-3a8581340f4c</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R088</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+
+</TestSuiteEntity>

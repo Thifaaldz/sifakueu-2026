@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>deny /admin/krs</description><name>R083</name><tag/><comment/><testCaseGuid>c5ce17e6-30e7-50b4-bee9-66ca3c5e8511</testCaseGuid>
+</TestCaseEntity>

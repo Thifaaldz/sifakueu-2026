@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>deny /admin/monitoring-rules</description><name>R085</name><tag/><comment/><testCaseGuid>cb061bd5-b03c-5714-8511-11edde1fb27f</testCaseGuid>
+</TestCaseEntity>

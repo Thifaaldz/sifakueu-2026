@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>redirect /admin/audit-logs</description><name>R098</name><tag/><comment/><testCaseGuid>cde713b5-9a98-5b74-b877-3697572e79f3</testCaseGuid>
+</TestCaseEntity>

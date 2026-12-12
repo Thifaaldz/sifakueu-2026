@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>deny /admin/sidang-scores</description><name>R086</name><tag/><comment/><testCaseGuid>6c355925-895f-5435-b453-58af022c6b75</testCaseGuid>
+</TestCaseEntity>

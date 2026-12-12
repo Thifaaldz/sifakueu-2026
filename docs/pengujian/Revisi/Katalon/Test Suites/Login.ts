@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSuiteEntity>
+<description/><name>Login</name><tag/><isRerun>false</isRerun><mailRecipient/><numberOfRerun>0</numberOfRerun><pageLoadTimeout>30</pageLoadTimeout><pageLoadTimeoutDefault>true</pageLoadTimeoutDefault><testSuiteGuid>f88c04f2-82a9-5749-86f3-70e4141ff75e</testSuiteGuid>
+<testCaseLink><guid>c7e67772-4889-5009-955d-950677f6e71f</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R001</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>e6cc93d3-0886-5bc3-9a79-bdf61342e1e3</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R002</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>cbbc5c26-49e7-5c4a-8452-cc055c26181d</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R003</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>9d888c59-7bd6-5f90-9ed7-8228ea6f178a</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R004</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>6ef22f8a-38ee-52cf-bec5-5f0f0ddc36f8</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R005</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>2cd759b0-710b-5d41-8308-354d93c2310e</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R006</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>2719ea2e-6aa2-57a3-b460-04840c205294</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R007</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>22c790f4-38b3-5f92-9b7e-3712ba921aac</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R008</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>4c1de2a8-1566-58d1-a844-9e5c8edc4529</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R009</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>e411713a-a2ef-58c3-9fa8-2544e6e7384e</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R010</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>5016d138-cb52-58a0-b475-6225352b1873</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R011</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>a0c45d77-bf9f-5b3a-8c2e-e617d3018e3b</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R012</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>c4b416d5-49f3-520d-be35-4b364a324f27</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R013</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>52d4efae-c870-508a-8242-344b280864bb</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R014</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+<testCaseLink><guid>e2cd9550-8d27-5620-806b-8bb43ceb3922</guid><isReuseDriver>false</isReuseDriver><isRun>true</isRun><testCaseId>Test Cases/SIFAK/R015</testCaseId><usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel></testCaseLink>
+
+</TestSuiteEntity>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>audit /admin/audit-logs/{ID_LOG_A}</description><name>R103</name><tag/><comment/><testCaseGuid>765899bb-427a-5c1f-a146-3fff804e0c00</testCaseGuid>
+</TestCaseEntity>

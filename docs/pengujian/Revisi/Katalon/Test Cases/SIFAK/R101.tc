@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+<description>isolate /admin/mahasiswas/{ID_MHS_B}/edit</description><name>R101</name><tag/><comment/><testCaseGuid>c1eff768-97db-5a3d-b782-6f67ea097158</testCaseGuid>
+</TestCaseEntity>
